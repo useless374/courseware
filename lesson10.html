@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>泡泡堂 · 双人对战</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+  .slide{position:absolute;inset:0;padding:70px 140px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:56px;padding-bottom:56px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:40px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:36px;line-height:1.45;color:#1F2937;margin-bottom:24px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:36px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:33px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .cols{display:flex;gap:34px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:26px 30px;
+    font-size:32px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:28px;margin-bottom:10px}
+
+  .sub{font-size:32px;color:#6B7280;line-height:1.5;margin-top:16px}
+
+  .code{font-family:Consolas,"Courier New",monospace;font-size:31px;line-height:1.65;
+    background:#0B121A;border-radius:12px;padding:30px 36px;color:#D7E3EA;
+    white-space:pre-wrap}
+
+  .big{font-size:64px;font-weight:700;color:#E36414;line-height:1.1}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important;user-select:auto!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 110px 0 140px}
+  .cover-left{max-width:820px}
+  .cover-art{width:400px;height:400px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:72px;margin-bottom:24px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:28px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;
+    background:rgba(15,76,92,.85);color:#fff;font-size:34px;line-height:1}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;
+    align-items:center;justify-content:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">图形化编程 · 双人对战</div>
+      <h1>泡泡堂</h1>
+      <div class="sub">一节课做出能对战的游戏<br>2026-11-29 · 周日</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <rect x="46" y="46" width="328" height="328" rx="18" stroke="#E36414" stroke-width="8" opacity=".35"/>
+        <circle cx="150" cy="160" r="34" fill="#E36414" opacity=".9"/>
+        <rect x="216" y="126" width="76" height="76" rx="12" fill="#BFD9DF" opacity=".55"/>
+        <rect x="126" y="216" width="76" height="76" rx="12" fill="#BFD9DF" opacity=".55"/>
+        <circle cx="270" cy="270" r="34" fill="#E36414" opacity=".9"/>
+        <path d="M150 126 l10 -18 M270 236 l10 -18" stroke="#E36414" stroke-width="7" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>本课做四件事</h1>
+    <ul>
+      <li>走：两个角色，各用一套键，四方向移动</li>
+      <li>放：按一下，炸弹出现在脚下，而且只能放一颗</li>
+      <li>炸：炸弹倒计时，到点爆炸</li>
+      <li>赢：炸到对方扣血，血没了才分胜负</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">先玩一局</div>
+    <h1>规则先说清楚</h1>
+    <div class="cols">
+      <div class="card"><b>小红人</b>方向键走<br>空格放炸弹</div>
+      <div class="card"><b>小黄人</b>W A S D 走<br>0 放炸弹</div>
+    </div>
+    <p class="sub">炸弹倒计时结束会炸开；被炸到扣 1 点血，血量归零就输。</p>
+    <p class="hint">玩的时候盯住一件事：炸弹炸开时，它是“怎么知道”碰到人的？</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">拆解</div>
+    <h1>一个游戏，拆成四块</h1>
+    <ul>
+      <li><b>移动</b>——按键决定角色往哪走</li>
+      <li><b>放炸弹</b>——按键生成一个复制体</li>
+      <li><b>爆炸</b>——复制体自己倒计时，到点通知大家</li>
+      <li><b>胜负</b>——记一个数（血量），数到 0 就结束</li>
+    </ul>
+    <p class="sub">四块分开做，每块做完都能单独看到效果。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 移动</div>
+    <h1>四个方向，就是四段“如果”</h1>
+    <div class="code reveal">重复执行：
+  如果 按下 [↑] ：面向 0 度，移动 8 步
+  如果 按下 [↓] ：面向 180 度，移动 8 步
+  如果 按下 [←] ：面向 -90 度，移动 8 步
+  如果 按下 [→] ：面向 90 度，移动 8 步
+  碰到边缘就反弹</div>
+    <p class="sub">小黄人把键换成 W A S D，其余不变。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 放炸弹</div>
+    <h1>炸弹从角色的脚下长出来</h1>
+    <div class="code reveal">当按下 [空格]：
+  如果 已发炸弹 = 0 ：
+    将 已发炸弹 设为 1
+    克隆 [小红-炸弹]
+炸弹（作为克隆体启动时）：
+  移到 [小红人] 的位置
+  显示</div>
+    <p class="hint reveal">坑：位置要用“小红人自己的 x / y”，不能写死坐标，否则炸弹永远在屏幕中间。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 爆炸</div>
+    <h1>倒计时结束，喊一声“炸了”</h1>
+    <div class="code reveal">炸弹（克隆体）：
+  重复 6 次：
+    下一个造型
+    等待 0.3 秒
+  广播 [爆炸]
+  删除此克隆体</div>
+    <p class="sub">6 个造型就是 6 秒倒计时；换到最后一个，就炸。</p>
+    <p class="hint reveal">坑：广播只发一次，放在“重复”里面会连发 6 次。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 炸到人</div>
+    <h1>被炸的人，自己扣血</h1>
+    <div class="code reveal">当接收到 [爆炸]：
+  如果 碰到 [爆炸效果] ：
+    广播 [小红人被炸]
+    等待 1 秒
+
+当接收到 [小红人被炸]：
+  将 小红人血量 增加 -1
+  播放音效 [被炸]</div>
+    <p class="sub">每个角色管自己的血，变量各用各的，别共用一个。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 5 · 胜负</div>
+    <h1>血到 0，游戏才结束</h1>
+    <div class="code reveal">重复执行：
+  如果 小红人血量 ≤ 0 ：
+    广播 [小黄人赢]
+    隐藏
+  如果 小黄人血量 ≤ 0 ：
+    广播 [小红人赢]
+    隐藏</div>
+    <p class="hint reveal">先想清楚：血量归零之后，角色还应该继续动吗？把“停止其他脚本”接上。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>炸不到人，先查这四处</h1>
+    <ul class="reveal">
+      <li>炸弹是不是用角色自己的 x / y 定位</li>
+      <li>“已发炸弹”有没有在爆炸后改回 0</li>
+      <li>广播是不是放在了重复执行里</li>
+      <li>两个人的键位有没有撞车，血量是不是独立变量</li>
+    </ul>
+    <p class="sub">按顺序查，一次只改一处，改完立刻试。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">加料 · 中班</div>
+    <h1>做完基础，再加一层</h1>
+    <div class="cols">
+      <div class="card"><b>砖块地图</b>砖块挡路，炸弹能炸开<br>多画一个角色就行</div>
+      <div class="card"><b>道具</b>威力 +1 / 炸弹 +1<br>用“威力等级”变量</div>
+      <div class="card"><b>三局两胜</b>加一个“胜场”变量<br>谁先到 2 谁赢</div>
+    </div>
+    <p class="sub">一次只加一个系统——加完能玩，再加下一个。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">收尾</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>炸弹为什么不写死坐标，要用角色自己的 x / y？</div>
+    <div class="ans reveal">因为角色会走动；写死坐标，炸弹就永远落在同一个地方。</div>
+    <div class="q"><span class="n">Q2</span>“已发炸弹”这个变量，到底防的是什么？</div>
+    <div class="ans reveal">防止按住键连发——一颗没炸之前，不能放第二颗。</div>
+    <div class="q"><span class="n">Q3</span>两个角色为什么要各用一个血量变量？</div>
+    <div class="ans reveal">共用一个数，扣血会扣到同一个人身上，分不出谁输谁赢。</div>
+  </section>
+
+  <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
+  <div id="rotate" onclick="this.dataset.off=1;this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">图形化编程 · 泡泡堂 · 2026-11-29</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+
+function view(){
+  const v=window.visualViewport;
+  // min 收口：桌面UA模式 innerWidth 会虚胖(1200+)，screen.width 才是设备真实宽
+  const w=Math.min(innerWidth, v?v.width:innerWidth,
+        screen.width||innerWidth);
+  const h=Math.min(innerHeight, v?v.height:innerHeight,
+        screen.height||innerHeight);
+  return {w,h};
+}
+function fit(){
+  const {w,h}=view();
+  const s=Math.min(w/1600,h/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+  const rot=document.getElementById('rotate');
+  if(rot) rot.style.display=(!rot.dataset.off && h>w && w<=1000)?'flex':'none';
+}
+addEventListener('resize',fit);
+addEventListener('orientationchange',()=>setTimeout(fit,200));
+if(window.visualViewport){
+  visualViewport.addEventListener('resize',fit);
+  visualViewport.addEventListener('scroll',fit);
+}
+fit();
+
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); }
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n) n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener('click',()=>{ if(Date.now()-_lastTouch<600) return; reveal(); });
+let _sx=0,_sy=0;
+stage.addEventListener('touchstart',e=>{const t=e.touches[0];_sx=t.clientX;_sy=t.clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  _lastTouch=Date.now();
+  const t=e.changedTouches[0], dx=t.clientX-_sx, dy=t.clientY-_sy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+  else { reveal(); }
+},{passive:true});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+paint();
+</script>
+</body>
+</html>
