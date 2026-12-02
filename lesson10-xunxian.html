@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>智驾小车 第10课 · 巡线小车</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1A1A1A;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 120px;display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+.bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+.kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;margin:6px 0 10px}
+h1{font-size:48px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:34px}
+ul{list-style:none;margin-top:6px}
+li{font-size:35px;line-height:1.45;color:#1F2937;margin-bottom:22px;padding-left:40px;position:relative}
+li:before{content:"\25AA";position:absolute;left:2px;top:-2px;color:#E36414;font-weight:700}
+.q{font-size:35px;line-height:1.45;color:#1F2937;background:#E6F2F4;border-radius:10px;padding:16px 28px;margin-bottom:12px}
+.q .n{color:#E36414;font-weight:700;margin-right:12px}
+.ans{font-size:32px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;border-left:8px solid #E36414;padding:14px 24px;margin:-2px 0 20px 24px;border-radius:0 8px 8px 0}
+.hint{font-size:32px;line-height:1.5;color:#8A6A16;background:#FBF1D8;border-left:8px solid #D9A21B;padding:16px 24px;margin:12px 0;border-radius:0 8px 8px 0}
+.code{font-family:Consolas,"Courier New",monospace;font-size:30px;line-height:1.65;background:#0B121A;border-radius:12px;padding:26px 34px;color:#D7E3EA;white-space:pre-wrap}
+.sub{font-size:31px;color:#6B7280;line-height:1.5;margin-top:16px}
+.sub b{color:#E36414}
+.reveal{color:transparent!important;user-select:none;position:relative;transition:color .25s ease}
+.reveal::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#BCC9CD;font-size:28px;background-color:#F1F6F7;background-image:repeating-linear-gradient(135deg,rgba(15,76,92,.05) 0 12px,transparent 12px 24px);border-radius:8px}
+.reveal.show{color:inherit!important}
+.reveal.show::after{display:none}
+.cover{background:#0F4C5C;flex-direction:row;align-items:center;justify-content:space-between;padding:0 120px 0 150px}
+.cover h1{color:#fff;font-size:76px;margin-bottom:24px}
+.cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:16px;letter-spacing:.1em}
+.cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+#foot{position:absolute;left:60px;bottom:18px;font-size:16px;color:#6B7280}
+#pager{position:absolute;right:60px;bottom:18px;font-size:16px;color:#6B7280}
+#hint{position:absolute;right:60px;bottom:46px;font-size:14px;color:#C2C9CB;letter-spacing:.12em}
+#nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+#nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px}
+#rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+img.shot{max-height:520px;max-width:100%;display:block;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+@media (max-width:900px){#nav{display:flex}}
+@media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style></head>
+<body><div id="stage">
+
+<section class="slide cover on"><div class="bar"></div><div><div class="kicker">智驾小车 · 第 10 课</div><h1>巡线小车</h1><div class="sub">三只朝下的灰度眼睛，跟着黑线走<br>灰度就是发光照地面、看反光强弱<br>中间压线直走 · 偏左往左拐 · 偏右往右拐</div></div><svg width="440" height="440" viewBox="0 0 440 440" fill="none"><path d="M20 340 C80 300 120 380 190 340 S300 300 420 345" stroke="#111" stroke-width="30" stroke-linecap="round"/><g stroke="#BFD9DF" stroke-width="8"><circle cx="105" cy="170" r="38"/><circle cx="220" cy="140" r="38"/><circle cx="335" cy="170" r="38"/></g><g fill="#E36414"><circle cx="105" cy="170" r="10"/><circle cx="220" cy="140" r="10"/><circle cx="335" cy="170" r="10"/></g><g stroke="#E36414" stroke-width="5" stroke-dasharray="3 14" stroke-linecap="round"><path d="M105 212 L105 322"/><path d="M220 182 L220 308"/><path d="M335 212 L335 322"/></g></svg></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">今天</div><h1>五个任务，把黑线走顺</h1><ul><li><b>1 装眼睛</b>：拨对开关、放「使能」积木（就是给眼睛通电），先让三路读数出来</li><li><b>2 屏幕三圆</b>：画三个圆，把三只眼睛看到的状态亮给你看</li><li><b>3 初级巡线</b>：中间压线→前进，左边压线→左转，右边压线→右转</li><li><b>4 单轮转向过急弯（全课核心）</b>：拐弯只让一个轮子动</li><li><b>5 速度优化</b>：直行 150、转弯 120，自己改数找手感</li></ul><p class="hint">核心只有一个：车在急弯里也要贴着黑线，不能冲出去。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">复习 · 第 9 课 自动跟车</div><h1>三个问题</h1><div class="q"><span class="n">Q1</span>上节课小车靠什么知道前车有多远？</div><div class="ans reveal">超声波：发一声、等回声，用时间算出距离，单位是厘米。</div><div class="q"><span class="n">Q2</span>前车很远和很近时，车速公式分别怎么变？</div><div class="ans reveal">差距 = 距离 − 8；差距越大速度越快，差距 ≤ 0 就停车。</div><div class="q"><span class="n">Q3</span>上节课「读传感器→判断→做动作」的骨架，这节课换成什么眼睛？</div><div class="ans reveal">换成车头左、中、右三只朝下的眼睛（灰度传感器，发光看反光），盯着地上的黑线。</div></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">准备 · 接线先查</div><h1>先摊地图，再拨开关</h1><ul><li>地图先摊平：翘边、褶皱会让眼睛看错</li><li>Select P1 拨到「寻线」档：拨成「遥控」就永远读到空</li><li>三路灰度（朝下发光、看反光的眼睛）：左、中、右各一只</li><li>程序第一块放「巡线传感器 使能」：使能就是给眼睛通电</li><li>上课前先充电：电量不齐，同样速度跑出来差一截</li></ul><p class="hint">逐台过三样：开关档位、三路读数、电量。三样都对了再发车。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">概念 · 三只眼睛</div><h1>灰度：发光照地，看反光强弱</h1><ul><li>每只传感器都往下发光，看地面反回来多少光</li><li>黑线吸光，反光弱；白底反光强——一对比就知道脚底下是不是黑线</li><li>左、中、右各一只，等于车头装了三只朝下的眼睛</li></ul><p class="hint">积木已经帮你把反光强弱翻译成「在线上 / 不在线上」，你只要读这个真假，不用自己定分界线。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 1 · 让眼睛通电</div><h1>拨对开关，再放「使能」</h1><div class="code">1. Select P1 拨到「寻线」档（不是「遥控」）
+2. 拖入「Valon 巡线传感器 使能」积木
+3. 上传程序，打开串口监视器（电脑上看回报数字的窗口）
+4. 手指从左到右扫过三只眼睛，看读数跟着变</div><p class="sub">做完这步：三只眼睛都能分清脚底下是黑线还是白底</p><p class="hint">读数是空、永远不变 → 先查两处：开关是不是还在「遥控」档，使能积木是不是漏了。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 2 · 把状态亮出来</div><h1>屏幕画三个圆，一眼看懂</h1><div class="code">循环执行：
+  屏幕 刷全黑                      ← 不清屏会留残影
+  左眼在线上 → x=28 处画实心圆；否则画空心圆
+  中眼在线上 → x=64 处画实心圆；否则画空心圆
+  右眼在线上 → x=100 处画实心圆；否则画空心圆
+  等待 0.03 秒                     ← 屏幕刷新靠它</div><p class="sub">三个圆心横坐标 28 / 64 / 100，半径都填 <b>5</b>；圆的纵坐标和左中右对应，现场确认。</p><p class="hint">手动把黑线挪到左、中、右三个眼睛下面，看对应圆是否亮起；对不上就先调圆的位置。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 3 · 初级巡线</div><h1>三种状态，三个动作</h1><div class="code">speed = 120
+循环执行：
+  如果 &lt;中间 在线上&gt;：前进，速度 speed
+  如果 &lt;左边 在线上&gt;：左转，速度 speed
+  如果 &lt;右边 在线上&gt;：右转，速度 speed</div><p class="sub">中间压着线就直走；偏到哪边，就往哪边拐回来</p><p class="hint">左、右写反车会越走越偏；三条判断一条一条加，加一条跑一次，别一次搭满。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 4 · 全课核心</div><h1>急弯过不去，是圈画得太大</h1><ul><li>普通「前进左转」：两个轮子都动，车身画一个大圈</li><li>单轮转向：一边轮子停住当圆心，另一边推着车身绕它转</li><li>圈变小，同样速度就能拐更急的弯，黑线不容易从眼睛下面溜走</li></ul><svg width="800" height="190" viewBox="0 0 800 190" style="display:block;margin:14px auto 0"><circle cx="180" cy="160" r="10" fill="#0F4C5C"/><path d="M180 160 A 130 130 0 0 1 310 30" stroke="#E36414" stroke-width="7" fill="none" stroke-dasharray="10 10"/><circle cx="310" cy="30" r="10" fill="#E36414"/><text x="190" y="115" font-size="24" fill="#0F4C5C">普通转弯 · 圈大</text><line x1="390" y1="20" x2="390" y2="180" stroke="#E5E7EB" stroke-width="2"/><circle cx="580" cy="160" r="10" fill="#0F4C5C"/><path d="M580 160 A 55 55 0 0 1 635 105" stroke="#E36414" stroke-width="7" fill="none"/><circle cx="635" cy="105" r="10" fill="#E36414"/><text x="650" y="150" font-size="24" fill="#0F4C5C">单轮转向 · 圈小</text></svg><p class="hint">先别急着改程序：让车在急弯上先掉一次线，看清掉在哪，再改。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 4 · 怎么搭</div><h1>右转：右轮走，左轮停</h1><div class="code">循环执行：
+  如果 &lt;中间 在线上&gt;：两个电机都正转，速度 speed
+  如果 &lt;右边 在线上&gt;：
+      右电机 正转 速度 speed
+      左电机 停止
+  如果 &lt;左边 在线上&gt;：          ← 反推，现场实测
+      左电机 正转 速度 speed
+      右电机 停止</div><p class="sub">右转＝右电机正转＋左电机停；左转反过来。电机就是带动轮子的小马达。</p><p class="hint">先架空车轮看转向，左右反了就对调；急弯还掉线，查眼睛高度（现场确认）。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 5 · 速度优化</div><h1>直道踩油门，弯道松一点</h1><div class="code">直行状态：speed = 150
+左转 / 右转状态：speed = 120
+循环里每个判断内先设 speed，再做动作
+试一试：直行 200 / 100，转弯 80，各跑一圈</div><p class="sub">记下你这台车「又快又不掉线」的一组数</p><p class="hint">150 / 120 只是起点，现场调；改完要跑完整一圈，只看一小段不算。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">卡住了看这里</div><h1>五个最常见的坑</h1><ul><li>三路读数全是空 → 开关还在「遥控」档，或漏了「使能」积木</li><li>屏幕圆不亮 / 有残影 → 忘了刷全黑，或 0.03 秒等待没加</li><li>车越走越偏 → 左边、右边的判断写反了</li><li>急弯总是掉线 → 还在用普通转弯，改成单轮转向；再查眼睛高度</li><li>直道冲出去 / 弯道晃 → 直行和转弯速度没分开设，或忘了更新 speed</li></ul></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">收尾</div><h1>三个问题</h1><div class="q"><span class="n">Q1</span>三只眼睛看到的东西，程序怎么变成动作？</div><div class="ans reveal">先读三路「在不在线上」，再按状态选动作：中间→前进，左→左转，右→右转。</div><div class="q"><span class="n">Q2</span>单轮转向为什么能过急弯？</div><div class="ans reveal">停住一只轮子当圆心，另一只推着车身绕小圈，转弯半径变小，同样速度就能拐得更急。</div><div class="q"><span class="n">Q3</span>为什么直行和转弯要用两个速度？</div><div class="ans reveal">直道要快、省时间；弯道要慢，速度太快会冲出去掉线。分开设才兼得。</div></section>
+
+<div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+<div id="rotate" onclick="this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+<div id="foot">智驾小车 第10课 · 巡线小车 · 博世凯 2026-12-04</div>
+<div id="hint">空格 揭晓</div><div id="pager"></div>
+</div>
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],pager=document.getElementById('pager');
+let i=0;
+function view(){slides.forEach((s,k)=>s.classList.toggle('on',k===i));pager.textContent=(i+1)+' / '+slides.length}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));view()}
+function resize(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',resize);resize();view();
+addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(i+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+ if(e.key===' '){e.preventDefault();var r=[...slides[i].querySelectorAll('.reveal')].find(function(x){return !x.classList.contains('show')});if(r){r.classList.add('show')}else{go(i+1)}}
+});
+document.getElementById('prev').onclick=function(){go(i-1)};
+document.getElementById('next').onclick=function(){go(i+1)};
+stage.addEventListener('click',function(e){if(e.clientX>innerWidth*0.6)go(i+1);else if(e.clientX<innerWidth*0.4)go(i-1)});
+</script></body></html>

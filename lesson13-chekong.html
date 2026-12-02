@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>智驾小车 第13课 · 智能车控</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1A1A1A;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#fff;box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+.slide{position:absolute;inset:0;padding:64px 120px;display:none;flex-direction:column;justify-content:center}
+.slide.on{display:flex}
+.bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+.kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;margin:6px 0 10px}
+h1{font-size:48px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:34px}
+ul{list-style:none;margin-top:6px}
+li{font-size:35px;line-height:1.45;color:#1F2937;margin-bottom:22px;padding-left:40px;position:relative}
+li:before{content:"\25AA";position:absolute;left:2px;top:-2px;color:#E36414;font-weight:700}
+.q{font-size:35px;line-height:1.45;color:#1F2937;background:#E6F2F4;border-radius:10px;padding:16px 28px;margin-bottom:12px}
+.q .n{color:#E36414;font-weight:700;margin-right:12px}
+.ans{font-size:32px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;border-left:8px solid #E36414;padding:14px 24px;margin:-2px 0 20px 24px;border-radius:0 8px 8px 0}
+.hint{font-size:32px;line-height:1.5;color:#8A6A16;background:#FBF1D8;border-left:8px solid #D9A21B;padding:16px 24px;margin:12px 0;border-radius:0 8px 8px 0}
+.code{font-family:Consolas,"Courier New",monospace;font-size:30px;line-height:1.65;background:#0B121A;border-radius:12px;padding:26px 34px;color:#D7E3EA;white-space:pre-wrap}
+.sub{font-size:31px;color:#6B7280;line-height:1.5;margin-top:16px}
+.sub b{color:#E36414}
+.compact li{font-size:31px;line-height:1.38;margin-bottom:15px}
+.tight h1{margin-bottom:22px}
+.tight .code{font-size:28px;line-height:1.5;padding:22px 30px}
+.tight .sub{font-size:29px;margin-top:10px}
+.tight .hint{font-size:29px;line-height:1.45;padding:13px 22px;margin:8px 0}
+.reveal{color:transparent!important;user-select:none;position:relative;transition:color .25s ease}
+.reveal::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#BCC9CD;font-size:28px;background-color:#F1F6F7;background-image:repeating-linear-gradient(135deg,rgba(15,76,92,.05) 0 12px,transparent 12px 24px);border-radius:8px}
+.reveal.show{color:inherit!important}
+.reveal.show::after{display:none}
+.cover{background:#0F4C5C;flex-direction:row;align-items:center;justify-content:space-between;padding:0 120px 0 150px}
+.cover h1{color:#fff;font-size:76px;margin-bottom:24px}
+.cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:16px;letter-spacing:.1em}
+.cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+#foot{position:absolute;left:60px;bottom:18px;font-size:16px;color:#6B7280}
+#pager{position:absolute;right:60px;bottom:18px;font-size:16px;color:#6B7280}
+#hint{position:absolute;right:60px;bottom:46px;font-size:14px;color:#C2C9CB;letter-spacing:.12em}
+#nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+#nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px}
+#rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+img.shot{max-height:520px;max-width:100%;display:block;margin:0 auto;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+@media (max-width:900px){#nav{display:flex}}
+@media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style></head>
+<body><div id="stage">
+
+<section class="slide cover on"><div class="bar"></div><div><div class="kicker">智驾小车 第13课 · 本学期最后一节</div><h1>智能车控</h1><div class="sub" style="max-width:900px">把红外遥控器当车钥匙：红键锁车、绿键解锁、碰了就报警</div><div class="sub" style="font-size:22px;margin-top:22px;color:#8FB9C3">2026-12-18 · 博世凯</div></div><svg width="420" height="420" viewBox="0 0 420 420"><rect x="58" y="62" width="150" height="296" rx="28" stroke="#BFD9DF" stroke-width="8" fill="none"/><circle cx="133" cy="132" r="34" fill="#E36414"/><circle cx="133" cy="232" r="34" stroke="#5DBB63" stroke-width="9" fill="none"/><path d="M133 66 L133 98 M133 266 L133 298" stroke="#BFD9DF" stroke-width="6" stroke-linecap="round"/><path d="M236 150 Q266 132 296 150 M236 184 Q280 158 324 184 M236 218 Q296 184 356 218" stroke="#BFD9DF" stroke-width="7" fill="none" stroke-linecap="round" opacity=".65"/><rect x="250" y="274" width="126" height="74" rx="16" stroke="#BFD9DF" stroke-width="8" fill="none"/><circle cx="286" cy="352" r="13" fill="#0F4C5C" stroke="#BFD9DF" stroke-width="5"/><circle cx="342" cy="352" r="13" fill="#0F4C5C" stroke="#BFD9DF" stroke-width="5"/><circle cx="368" cy="306" r="12" fill="#E36414"/><circle cx="350" cy="306" r="12" fill="#5DBB63"/></svg></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">今天 · 4 个任务</div><h1>今天学什么：给车装一把钥匙</h1><div class="q"><span class="n">T1</span>读红外码：按一下，屏幕跳出一串“按键身份证”。</div><div class="q"><span class="n">T2</span>锁车 / 解锁：红键锁车，绿键放行，屏幕和灯要同步。</div><div class="q"><span class="n">T3</span>震动报警：锁车后碰一下，车闪红灯喊“请勿触碰”。</div><div class="q"><span class="n">T4</span>遥控行驶：解锁后前后左右开，每次走 0.3 秒。</div><p class="hint"><b>全课核心</b>：用 <b>lock</b> 变量（一个只记 0 或 1 的开关）把“防盗”和“行驶”两套逻辑管起来。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">复习 · 第 11 课智能避障</div><h1>三个问题</h1><div class="q"><span class="n">Q1</span>上节课小车怎么“左右看”？</div><div class="ans reveal">舵机带超声波转 15 度看左边、150 度看右边，各等一秒再读数。</div><div class="q"><span class="n">Q2</span>左边 20cm、右边 45cm，该往哪边走？</div><div class="ans reveal">往右。比较两边距离，往更远的那一边转，因为那边空间更大。</div><div class="q"><span class="n">Q3</span>往前带一句：第6课红外、第7课加速度，各读什么？</div><div class="ans reveal">红外读“按了哪个键”的码；加速度读被推、被撞时的晃动数值。</div><p class="hint">今天把这两样合起来：红外码当钥匙，加速度当碰车探测器。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">课前准备 · 先查再按</div><h1>六件事，少一件就卡住</h1><ul class="compact"><li>小车开关拨到<b>“遥控”侧</b>；不拨，遥控器怎么按都没反应。</li><li>红外接收头插好，沿用第6课的接线，别插反。</li><li>遥控器逐个试电；没反应先换电池，备 2 节。</li><li>先按红键、再按绿键，把屏幕上的码抄在本子上。</li><li>电机短按一下，启动拓展底座电源，不然车不动。</li><li>桌面留 1 米空间，桌沿用书挡一下，别让车掉下去。</li></ul><p class="hint">遥控器电池型号现场确认。接收头被白墙反射也会读到乱码，用手挡一下接收头上方试试。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">概念 · 1 / 2</div><h1>红外码是身份证，lock 是总开关</h1><ul class="compact"><li><b>红外码</b>：遥控器每个按键发出一串固定数字，接收头读给程序，程序靠它分辨你按了哪个键。</li><li>它用<b>十六进制</b>写——用 0-9 加 A-F 数数的写法，例如 <b>FFA25D</b>。</li><li><b>lock</b> 是一个变量（程序里能记住数字的盒子），只记 0 或 1：1=锁车，0=解锁。</li><li>后面所有分支先看 lock：锁着只能报警，解锁才能开走。</li></ul><div class="code">红键参考码 = FFA25D
+绿键参考码 = FFE21D
+现场读到的码可能不同 → 以你本子上的码为准</div></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">概念 · 2 / 2</div><h1>先记“安静读数”，再比差多少</h1><ul class="compact"><li><b>加速度</b>：车被推、被晃时的晃动读数；放着不动也会有一个不是 0 的小数。</li><li><b>jsd</b> 是基准值——锁车瞬间车安静时的参考读数，像先拍一张“安静照片”。</li><li>差值 = |当前加速度 − jsd|；竖线是取绝对值，不管谁大谁小，只看差多少。</li><li><b>阈值</b>是触发报警的门槛数；本课先用 <b>50</b>，太灵或太钝就现场调。</li></ul><div class="code">锁车瞬间：jsd = 当前加速度
+之后每一圈：差值 = |当前加速度 − jsd|
+差值 &gt; 50 → 报警</div><p class="hint">两套逻辑由 lock 分岔：<b>lock=1</b> 走防盗报警；<b>lock=0</b> 走遥控行驶。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 1 · 读红外码</div><h1>按一下，屏幕跳一串数</h1><div class="code">循环执行：
+  红外值 = 读 [红外接收值]
+  如果 &lt;红外值 ≠ 0&gt;：
+      屏幕第1行 显示 红外值
+      等 0.2 秒
+      屏幕第1行 清空</div><p class="sub">做完这步：按红键记一串，按绿键记一串，抄在本子上。</p><p class="hint">一直显示 0：先看开关是否在“遥控”侧，再看接收头有没有插好、有没有对准。数字糊成一坨，就是显示后忘了清屏。</p></section>
+
+<section class="slide tight"><div class="bar"></div><div class="kicker">任务 2 · 锁车 / 解锁</div><h1>红键上锁，绿键放行</h1><div class="code">循环执行：
+  码 = 读 [红外接收值]
+  如果 &lt;码 = FFA25D&gt;：          ← 红键
+      屏幕第1行 显示 "锁定"
+      红灯亮
+  如果 &lt;码 = FFE21D&gt;：          ← 绿键
+      屏幕第1行 显示 "解锁"
+      绿灯亮
+      屏幕第2行 显示 "READY"</div><p class="sub">READY 就是“准备好了、可以开”。</p><p class="hint">码现场可能不同：用你本子上的红/绿码替换，不要照抄。屏幕和灯要同时变，不能屏幕锁了灯还绿。</p></section>
+
+<section class="slide tight"><div class="bar"></div><div class="kicker">任务 3 · 全课核心 / 第一步</div><h1>先让车记住“我锁了”</h1><div class="code">循环执行：
+  码 = 读 [红外接收值]
+
+  如果 &lt;码 = 红键&gt;：           ← 参考 FFA25D
+      lock = 1
+      jsd = 当前加速度       ← 先放稳、手离开
+      屏幕 "锁定"；红灯亮
+
+  如果 &lt;码 = 绿键&gt;：           ← 参考 FFE21D
+      lock = 0
+      屏幕 "解锁"；绿灯亮；显示 "READY"</div><p class="sub">锁车那一刻的加速度存进 jsd，就是后面判断“有没有被碰”的安静基准。</p><p class="hint">顺序别反：先让车停稳、手离开，再按红键；手还扶着就记基准，之后一定误报。</p></section>
+
+<section class="slide tight"><div class="bar"></div><div class="kicker">任务 3 · 第二步</div><h1>差值超过 50，就闪灯喊话</h1><div class="code">（接在上一页的循环最后）
+  如果 &lt;lock = 1&gt;：
+      差值 = |当前加速度 − jsd|
+      如果 &lt;差值 &gt; 50&gt;：
+          重复 5 次：
+              屏幕第3行 显示 "请勿触碰"
+              红灯亮
+              等 0.5 秒
+              关灯
+          屏幕第3行 清空</div><p class="sub">锁着车轻推一下就报警；绿键解锁后 lock=0，这一整段不再执行。</p><p class="hint">50 是参考阈值，现场调：轻碰就响调大，重推不响调小。报警完要关灯、清屏，否则灯一直亮。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">任务 4 · 解锁后遥控</div><h1>前后左右，按一下走一下</h1><div class="code">如果 &lt;lock = 0&gt;：               ← 不先判断，锁着也能开走
+    如果 &lt;码 = FF02FD&gt;：前进 速度 80
+    如果 &lt;码 = FF9867&gt;：后退 速度 80
+    如果 &lt;码 = 左键码&gt;：左转 速度 80     ← 现场读
+    如果 &lt;码 = 右键码&gt;：右转 速度 80     ← 现场读
+    所有方向：等 0.3 秒 → 停止</div><p class="sub">速度 80、每次 0.3 秒是参考值；场地小就降速或缩短等待。</p><p class="hint">左右键的码官方没给，现场按出来抄进程序。只写前后不写左右，车就只能走直线。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">整合 · 一把钥匙的完整流程</div><h1>锁车 → 报警 → 解锁 → 开走</h1><div class="q"><span class="n">1</span>红键：lock=1，记下 jsd，屏幕“锁定”，红灯亮。</div><div class="q"><span class="n">2</span>碰车：|当前加速度−jsd| &gt; 50，闪红灯 5 次，显示“请勿触碰”。</div><div class="q"><span class="n">3</span>绿键：lock=0，屏幕“解锁”，绿灯亮，显示 READY。</div><div class="q"><span class="n">4</span>遥控：前后左右，每次 0.3 秒后停。</div><p class="hint">lock 像车钥匙的总闸：锁着只能听报警，解锁才能开。</p></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">卡住了看这里</div><h1>五个最常见的坑</h1><ul class="compact"><li>按遥控完全没反应 → 开关没拨到“遥控”侧，先拨过去。</li><li>红键反而解锁 → 红绿码写反，对照本子上的码重填。</li><li>车放歪也报警 → 锁车时没记 jsd 基准；放稳、手离开再按红键。</li><li>轻碰就响 / 重推不响 → 阈值 50 太灵 / 太钝，现场调大或调小。</li><li>锁着车还能开走 → 行驶前忘了先判断 lock=0。</li></ul></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">收尾 · 三个问题</div><h1>今天你掌握了什么</h1><div class="q"><span class="n">Q1</span>红外码是什么？</div><div class="ans reveal">每个按键的身份证：一串十六进制数字，如 FFA25D；程序靠它分辨按了哪个键。</div><div class="q"><span class="n">Q2</span>为什么要记 jsd 基准？</div><div class="ans reveal">车安静放着时读数不一定是 0；记下锁车瞬间的安静读数，之后只比变化，才不会被放歪误报。</div><div class="q"><span class="n">Q3</span>lock 变量管什么？</div><div class="ans reveal">管两套逻辑的总闸：lock=1 走防盗报警，lock=0 才能遥控行驶。</div></section>
+
+<section class="slide"><div class="bar"></div><div class="kicker">本学期最后一节 · 主线回顾</div><h1>传感器读数据 → 程序做判断 → 车做动作</h1><ul class="compact"><li>第6课 红外：读按键码 → 判断按了哪个键 → 车执行动作</li><li>第7课 加速度：读晃动值 → 判断有没有撞 → 报警</li><li>第9课 超声波：读距离 → 判断该追还是停 → 连续调速</li><li>第11课 舵机+超声波：读左右距离 → 判断哪边空 → 往空的一边转</li><li>第13课 红外+加速度：读码和晃动 → 判断锁没锁、有没有被碰 → 报警或开走</li></ul><p class="hint">换的是传感器和动作，不变的是这条主线。以后看到任何智能车，都可以这样拆开看。</p></section>
+
+<div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+<div id="rotate" onclick="this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+<div id="foot">智驾小车 第13课 · 智能车控 · 博世凯 2026-12-18</div>
+<div id="hint">空格 揭晓</div><div id="pager"></div>
+</div>
+<script>
+const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],pager=document.getElementById('pager');
+let i=0;
+function view(){slides.forEach((s,k)=>s.classList.toggle('on',k===i));pager.textContent=(i+1)+' / '+slides.length}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));view()}
+function resize(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',resize);resize();view();
+addEventListener('keydown',function(e){
+ if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(i+1)}
+ if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}
+ if(e.key===' '){e.preventDefault();var r=[...slides[i].querySelectorAll('.reveal')].find(function(x){return !x.classList.contains('show')});if(r){r.classList.add('show')}else{go(i+1)}}
+});
+document.getElementById('prev').onclick=function(){go(i-1)};
+document.getElementById('next').onclick=function(){go(i+1)};
+stage.addEventListener('click',function(e){if(e.clientX>innerWidth*0.6)go(i+1);else if(e.clientX<innerWidth*0.4)go(i-1)});
+</script></body></html>
