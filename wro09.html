@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>古迹文明 · 起点定位专项</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+  .slide{position:absolute;inset:0;padding:64px 110px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;margin:0 0 10px}
+  h1{font-size:48px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:34px}
+  ul{list-style:none;margin-top:6px}
+  li{font-size:33px;line-height:1.5;color:#1F2937;margin-bottom:20px;padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;font-weight:700}
+  .hint{font-size:31px;line-height:1.55;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:16px 0;border-radius:0 8px 8px 0}
+  .q{font-size:33px;line-height:1.5;color:#1F2937;margin-bottom:12px;padding-left:8px}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:18px 26px;margin:10px 0 18px 26px;border-radius:0 8px 8px 0}
+  .cols{display:flex;gap:26px;margin-top:8px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:24px 28px;font-size:30px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:30px;margin-bottom:10px}
+  .card.warn{background:#FBF1D8}
+  .card.warn b{color:#8A6A16}
+  .card.s{font-size:25px;line-height:1.45}
+  .card.s b{font-size:27px}
+  .big{font-size:60px;font-weight:700;color:#E36414;line-height:1.1}
+  .reveal{color:transparent!important;user-select:none;position:relative;transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,rgba(15,76,92,.05) 0 12px,transparent 12px 24px);border-radius:8px}
+  .reveal.show{color:inherit!important;user-select:auto!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;justify-content:space-between;padding:0 110px 0 140px}
+  .cover h1{color:#FFFFFF;font-size:68px;margin-bottom:22px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:28px;line-height:1.6}
+  .cover .bar{background:#E36414}
+
+  /* 4 个靶子 */
+  .maprow{display:flex;gap:30px;margin-top:4px;align-items:center}
+  .mapbox{flex:1.12;min-width:0}
+  .mapbox svg{width:100%;height:auto;display:block;border:1.5px solid #D7E2E5;border-radius:10px;background:#fff}
+  .taskcol{flex:1;display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .taskrow{background:#F2F8F9;border-left:7px solid #E36414;border-radius:0 9px 9px 0;
+    padding:12px 16px;font-size:22.5px;line-height:1.38;color:#1F2937}
+  .taskrow b{color:#0F4C5C}
+  .taskrow .pt{float:right;color:#E36414;font-weight:700;margin-left:10px}
+  .taskrow .from{color:#6B7280;font-size:19.5px}
+
+  /* 验收表 */
+  .tbl{width:100%;border-collapse:collapse;margin-top:4px;font-size:25px}
+  .tbl th{background:#0F4C5C;color:#fff;padding:13px 18px;text-align:left;font-weight:700}
+  .tbl td{padding:15px 18px;border-bottom:1px solid #D7E2E5;line-height:1.4;vertical-align:top}
+  .tbl tr:nth-child(even) td{background:#F2F8F9}
+  .tbl .gate{color:#E36414;font-weight:700;white-space:nowrap}
+  .tbl .pass{color:#3E8E55;font-weight:700}
+
+  /* 流程页时间轴 */
+  .flow{display:flex;gap:16px;margin-top:8px}
+  .step{flex:1;background:#F2F8F9;border-radius:12px;padding:20px 20px;font-size:25px;line-height:1.45}
+  .step .t{display:block;font-size:44px;font-weight:700;color:#E36414;margin-bottom:8px}
+  .step b{color:#0F4C5C}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px;line-height:1}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}#nav button{width:52px;height:52px;font-size:28px;background:rgba(15,76,92,.62)}#pager{bottom:84px;right:22px}#hint{display:none}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <!-- 1 封面 -->
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div>
+      <div class="kicker">WRO 2026 · 古迹文明 · 专项课</div>
+      <h1>起点定位：只攻 4 个 15 分</h1>
+      <div class="sub">两球、两闸，各 15 分，共 60 分<br>这四项最吃角度——起手歪一点，分就没了</div>
+    </div>
+    <svg viewBox="0 0 300 300" style="width:360px;height:360px" fill="none">
+      <path d="M70 240 L70 140 L170 140" stroke="#E36414" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 240 L70 140 L170 140" stroke="#F6B27A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/>
+      <rect x="118" y="176" width="48" height="26" rx="4" fill="#BFD9DF"/>
+      <path d="M166 189 L184 181 L184 197 z" fill="#BFD9DF"/>
+      <path d="M70 240 L118 214" stroke="#BFD9DF" stroke-width="4" stroke-dasharray="8 6"/>
+      <circle cx="70" cy="240" r="8" fill="#E36414"/>
+    </svg>
+  </section>
+
+  <!-- 2 复习三问 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">复习 · 先接上上一课</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>程序没变，两次落点却不一样，先查什么？</div>
+    <div class="ans reveal">先查起点：车摆的位置和车头角度。</div>
+    <div class="q"><span class="n">Q2</span>上一课「一贴一瞄」，贴锁什么、瞄锁什么？</div>
+    <div class="ans reveal">贴锁位置，瞄锁角度。</div>
+    <div class="q"><span class="n">Q3</span>今天为什么还要多一个角片？</div>
+    <div class="ans reveal">贴和瞄靠眼睛，每次差一点；角片靠「推到底」，一个人摆一百次都一样。</div>
+    <div class="hint reveal">上一课练「摆得像」，今天练「摆得死」。</div>
+  </section>
+
+  <!-- 3 今天的 4 个靶子 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">只练 4 项 · 共 60 分</div>
+    <h1 style="font-size:40px;margin-bottom:16px">两球、两闸，各 15 分</h1>
+    <div class="maprow">
+      <div class="mapbox">
+        <svg viewBox="0 0 600 450" font-family="Microsoft YaHei,PingFang SC,sans-serif">
+          <rect x="0" y="0" width="300" height="225" fill="#EFE6D8"/>
+          <rect x="300" y="0" width="300" height="225" fill="#E7EACB"/>
+          <rect x="0" y="225" width="300" height="225" fill="#E2EBCF"/>
+          <rect x="300" y="225" width="300" height="225" fill="#E4EFD6"/>
+          <path d="M318 0 C338 40 352 68 368 96 C382 122 380 150 398 176 C412 196 420 220 420 250 C420 288 410 320 404 342" fill="none" stroke="#8FCFE0" stroke-width="24" stroke-linecap="round"/>
+          <path d="M318 0 C338 40 352 68 368 96 C382 122 380 150 398 176 C412 196 420 220 420 250 C420 288 410 320 404 342" fill="none" stroke="#C6E9F2" stroke-width="14" stroke-linecap="round"/>
+          <path d="M600 122 C562 126 536 150 520 182 C506 206 470 216 440 228 C432 231 426 240 420 250" fill="none" stroke="#8FCFE0" stroke-width="24" stroke-linecap="round"/>
+          <path d="M600 122 C562 126 536 150 520 182 C506 206 470 216 440 228 C432 231 426 240 420 250" fill="none" stroke="#C6E9F2" stroke-width="14" stroke-linecap="round"/>
+          <ellipse cx="450" cy="345" rx="72" ry="58" fill="#A9DCEA"/>
+          <ellipse cx="450" cy="345" rx="38" ry="30" fill="#5FB4D6"/>
+          <text x="450" y="341" text-anchor="middle" font-size="12" font-weight="700" fill="#fff">湖泊</text>
+          <circle cx="300" cy="225" r="74" fill="#FBF7EF" stroke="#0F4C5C" stroke-width="3"/>
+          <text x="300" y="216" text-anchor="middle" font-size="15" font-weight="700" fill="#0F4C5C">博物馆</text>
+          <text x="300" y="237" text-anchor="middle" font-size="12" fill="#0F4C5C">停靠圈</text>
+
+          <circle cx="58" cy="58" r="62" fill="#FFFFFF" fill-opacity=".82" stroke="#E36414" stroke-width="3"/>
+          <text x="58" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#0F4C5C">万神殿</text>
+          <circle cx="542" cy="58" r="62" fill="#FFFFFF" fill-opacity=".82" stroke="#E36414" stroke-width="3"/>
+          <text x="542" y="54" text-anchor="middle" font-size="14" font-weight="700" fill="#0F4C5C">舒什塔尔</text>
+          <circle cx="58" cy="392" r="62" fill="#FFFFFF" fill-opacity=".82" stroke="#E36414" stroke-width="3"/>
+          <text x="58" y="388" text-anchor="middle" font-size="14" font-weight="700" fill="#0F4C5C">奇琴伊察</text>
+          <circle cx="542" cy="392" r="62" fill="#FFFFFF" fill-opacity=".82" stroke="#E36414" stroke-width="3"/>
+          <text x="542" y="388" text-anchor="middle" font-size="14" font-weight="700" fill="#0F4C5C">吴哥窟</text>
+
+          <!-- 两个球 -->
+          <circle cx="146" cy="282" r="21" fill="none" stroke="#E36414" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <circle cx="146" cy="282" r="11" fill="none" stroke="#B45309" stroke-width="3"/>
+          <text x="146" y="256" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">球1 · 15分</text>
+          <circle cx="223" cy="278" r="21" fill="none" stroke="#E36414" stroke-width="2.2" stroke-dasharray="5 4"/>
+          <circle cx="223" cy="278" r="11" fill="none" stroke="#B45309" stroke-width="3"/>
+          <text x="223" y="310" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309">球2 · 15分</text>
+
+          <!-- 两个水闸 -->
+          <g transform="translate(524 172) rotate(28)">
+            <rect x="-20" y="-7" width="40" height="14" rx="2" fill="none" stroke="#E36414" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <rect x="-15" y="-5" width="30" height="10" rx="2" fill="#7A2A44"/>
+            <rect x="-11" y="-1.6" width="22" height="3.2" fill="#EC1C8A"/>
+          </g>
+          <text x="566" y="146" text-anchor="end" font-size="11" font-weight="700" fill="#C2185B">闸1 · 15分</text>
+          <g transform="translate(378 90) rotate(-24)">
+            <rect x="-20" y="-7" width="40" height="14" rx="2" fill="none" stroke="#E36414" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <rect x="-15" y="-5" width="30" height="10" rx="2" fill="#7A2A44"/>
+            <rect x="-11" y="-1.6" width="22" height="3.2" fill="#EC1C8A"/>
+          </g>
+          <text x="318" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="#C2185B">闸2 · 15分</text>
+
+          <!-- 四个出发箭头 -->
+          <defs>
+            <marker id="aG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5"><path d="M0 0 L10 5 L0 10 z" fill="#D64545"/></marker>
+            <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5"><path d="M0 0 L10 5 L0 10 z" fill="#3E8E55"/></marker>
+          </defs>
+          <path d="M100 352 L136 300" fill="none" stroke="#D64545" stroke-width="3.5" marker-end="url(#aG)"/>
+          <path d="M108 366 L212 290" fill="none" stroke="#D64545" stroke-width="3.5" marker-end="url(#aG)"/>
+          <path d="M528 330 L524 196" fill="none" stroke="#3E8E55" stroke-width="3.5" marker-end="url(#aR)"/>
+          <path d="M536 96 L400 92" fill="none" stroke="#3E8E55" stroke-width="3.5" marker-end="url(#aR)"/>
+
+          <!-- 水车 ×2 -->
+          <g fill="none" stroke="#B8860B" stroke-width="1.6">
+            <circle cx="575" cy="30" r="6"/><circle cx="586" cy="78" r="6"/>
+          </g>
+          <text x="586" y="16" text-anchor="end" font-size="9" font-weight="700" fill="#B8860B">水车×2 · 禁碰</text>
+          <rect x="0.5" y="0.5" width="599" height="449" fill="none" stroke="#9CA3AF"/>
+        </svg>
+      </div>
+      <div class="taskcol">
+        <div class="taskrow"><span class="pt">15</span><b>球1 · 下方球门</b><br><span class="from">奇琴伊察出发</span><br>直进推球出框、球落地，倒车回安全区</div>
+        <div class="taskrow"><span class="pt">15</span><b>球2 · 上方球门</b><br><span class="from">奇琴伊察出发</span><br>换一个门，方向和距离重新量</div>
+        <div class="taskrow"><span class="pt">15</span><b>闸1 · 东溪（下方水闸）</b><br><span class="from">吴哥窟出发</span><br>贴溪边上行，把洋红块推离水道，原路回</div>
+        <div class="taskrow"><span class="pt">15</span><b>闸2 · 西北溪弯（上方水闸）</b><br><span class="from">舒什塔尔出发</span><br>推离水道，区内两架水车不能碰</div>
+      </div>
+    </div>
+    <div class="hint" style="margin-top:14px">共同点：球门窄、水道窄，车头方向差一点，球不进、闸推不中。这 60 分是最好拿、也最容易丢的一档。</div>
+  </section>
+
+  <!-- 4 原理 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">方法只有一个动作</div>
+    <h1>两臂同时顶死，位置角度一起锁</h1>
+    <div class="cols">
+      <div class="card">
+        <b>位置（平移）锁死</b>
+        车往前推、往侧推，都推不动——角片的两条边把车卡在直角里。
+      </div>
+      <div class="card">
+        <b>角度（转向）锁死</b>
+        两条边同时贴死，车转不动——车头朝哪，是唯一的。
+      </div>
+    </div>
+    <div class="ans" style="margin-top:22px">不用量、不用瞄。把车推进直角、推到底，每次都是同一个位置、同一个角度。</div>
+    <div class="hint">和「一贴一瞄」的区别：贴和瞄靠眼睛，每次差一点；角片靠「推到底」，差不了。</div>
+  </section>
+
+  <!-- 5 角片制作 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">先做工具 · 2 分钟能搞定</div>
+    <h1 style="font-size:42px">L 角片：三个版本，挑一个</h1>
+    <div class="cols">
+      <div class="card s">
+        <b>① 纸板版</b>
+        两条硬纸板（约 2cm 宽）粘成直角；折两层垫出一点厚度，别让车直接碾过去；底部贴蓝丁胶或双面胶。直角拿一张 A4 纸的角比着剪。
+      </div>
+      <div class="card s">
+        <b>② 积木版（最快）</b>
+        乐高 2×4 积木拼一个 L，直角天生就准；底部贴蓝丁胶，往垫子上一按。两条边长度约半个车长。
+      </div>
+      <div class="card s">
+        <b>③ 可擦笔版（只标位置）</b>
+        水性可擦笔沿角片画一个 L 线，练完擦掉。它只能看位置、挡不住车，当临时记号用。
+      </div>
+    </div>
+    <div class="hint">别用油性笔、别用美纹纸留胶；练完把角片撤走，场地要能恢复原样。直角不准，锁住的角度就不准。一个任务只贴一块 L 就够，不用贴一圈。</div>
+  </section>
+
+  <!-- 6 怎么贴怎么摆 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">角片怎么用</div>
+    <h1>贴在哪、怎么摆</h1>
+    <ul style="margin-top:2px">
+      <li><b>先找发射点：</b>这个任务从哪个安全区出发，就贴在那个区边上；点位沿圆边/边线自己试出来。</li>
+      <li><b>直角朝车：</b>两条边分别对准车的两个面（车尾 + 车侧），车往直角里推。</li>
+      <li><b>推到推不动：</b>两个面同时顶死，松手车不动，就是摆好了。</li>
+      <li><b>手离开再启动：</b>摆好后人不碰车，按启动；跑完回角片，原位再推。</li>
+    </ul>
+    <div class="hint">每项一个角片位；练完在旁边用可擦笔点个小点，下次原位贴上。角片贴好后不许挪——跑歪了先回来重推，不急着改程序。</div>
+  </section>
+
+  <!-- 7 两条练习线 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">一个任务，练两条线</div>
+    <h1>独立练 + 衔接练</h1>
+    <div class="cols">
+      <div class="card">
+        <b>独立练（只练这一段）</b>
+        角片贴发射点 → 只跑「去 + 回」这一段 → 连跑 3 次：<b style="display:inline;font-size:30px">落点一致 + 任务做成</b> → 这一段动作过关。
+      </div>
+      <div class="card warn">
+        <b>衔接练（从出发区跑过来）</b>
+        角片挪回安全区原位 → 从出发区跑完整前段，到该任务 → 看车到任务点还站不站得正 → 3 次成 2 次 → 真正过关。
+      </div>
+    </div>
+    <div class="hint">独立练管「这一段本身做不做成」；衔接练管「前面几段跑完，车还能不能站在这个点上」。比赛不会把你直接放到任务门口。</div>
+  </section>
+
+  <!-- 8 验收四关 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">过关线 · 一关一关来</div>
+    <h1 style="font-size:40px;margin-bottom:18px">每个任务，四关全过才算会</h1>
+    <table class="tbl">
+      <tr><th style="width:190px">关</th><th>怎么练</th><th style="width:520px">过关标准</th></tr>
+      <tr><td class="gate">第 1 关 · 独立练</td><td>角片贴死，只跑这一段</td><td class="pass">连跑 3 次：3 次都做成，落点肉眼一致</td></tr>
+      <tr><td class="gate">第 2 关 · 衔接练</td><td>从出发区跑完整前段到该任务</td><td class="pass">3 次成 2 次</td></tr>
+      <tr><td class="gate">第 3 关 · 撤角片</td><td>撤掉角片，只留淡记号，按比赛方法摆</td><td class="pass">3 次成 2 次</td></tr>
+      <tr><td class="gate">第 4 关 · 全段合练</td><td>撤掉所有标记，按比赛规则摆位</td><td class="pass">全段跑 1 次，任务做成</td></tr>
+    </table>
+    <div class="hint">一次成不算；3 次成 2 次是老规矩。哪关没过就回上一关，不跳关。</div>
+  </section>
+
+  <!-- 9 比赛不贴物 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">从训练到比赛</div>
+    <h1>场上没有角片，用场地自己当角片</h1>
+    <div class="cols">
+      <div class="card s">
+        <b>① 车贴死起始区边框</b>
+        车尾或后轮轴顶住安全区圆边、场地垫外沿的直角，推到推不动为止——这是最硬的位置锁。
+      </div>
+      <div class="card s">
+        <b>② 车体贴边梁</b>
+        车侧贴死场地外围的边梁，车身与边梁平行——至少把一边的角度锁住。
+      </div>
+      <div class="card s">
+        <b>③ 程序兜底：顶边回正</b>
+        程序开头留一小段：先朝固定边梁低速走一点，顶住后回正再出发，用场地把方向撞正。具体时长按你们的车试。
+      </div>
+    </div>
+    <div class="hint">角片是训练用的拐杖：练的时候靠它把点位练准，比赛靠「边框 + 边梁 + 程序兜底」三样。拐杖早晚要扔。</div>
+  </section>
+
+  <!-- 10 课堂流程 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">这节课怎么上</div>
+    <h1 style="font-size:42px">讲 10 分钟，剩下全是练</h1>
+    <div class="flow">
+      <div class="step"><span class="t">10′</span><b>讲 + 演</b><br>为什么是这 4 项；现场用胶带/积木搭一个角片，演示两臂顶死。</div>
+      <div class="step"><span class="t">40′</span><b>独立练</b><br>两球两闸分组，角片连跑 3 次，落点一致才换下一项。</div>
+      <div class="step"><span class="t">30′</span><b>衔接练</b><br>从出发区跑到任务，3 次成 2 次；记录每次落点。</div>
+      <div class="step"><span class="t">10′</span><b>撤角片 + 收尾</b><br>裸摆演示，讲比赛三招，过收尾三问。</div>
+    </div>
+    <div class="hint">两人一组：一人摆车按启动、一人看落点记表，每轮交换。今天先用现有材料临时搭角片；正式角片课后做好，下节课带上开练。</div>
+  </section>
+
+  <!-- 11 收尾三问 -->
+  <section class="slide">
+    <div class="bar"></div>
+    <div class="kicker">收尾</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>角片为什么能同时锁住位置和角度？</div>
+    <div class="ans reveal">车的两个面同时顶死两条直角边——推不动，也转不动。</div>
+    <div class="q"><span class="n">Q2</span>独立练和衔接练，差在哪？</div>
+    <div class="ans reveal">独立练只练这一段；衔接练从出发区跑过来，考验前面几段跑完车还站不站得正。</div>
+    <div class="q"><span class="n">Q3</span>比赛不能贴角片，靠什么摆位？</div>
+    <div class="ans reveal">车顶死起始区边框、车体贴边梁，程序再留一段「顶边回正」兜底；角片只是训练拐杖。</div>
+  </section>
+
+  <!-- 12 结尾 -->
+  <section class="slide cover">
+    <div class="bar"></div>
+    <div>
+      <div class="kicker">今天的过关线</div>
+      <h1>4 项，每项 3 次一致</h1>
+      <div class="sub">先把这 60 分练成肌肉记忆，<br>再去拼剩下的分。</div>
+    </div>
+    <svg viewBox="0 0 300 300" style="width:340px;height:340px" fill="none">
+      <path d="M70 240 L70 130 L180 130" stroke="#E36414" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="120" y="176" width="50" height="26" rx="4" fill="#BFD9DF"/>
+      <path d="M170 189 L188 181 L188 197 z" fill="#BFD9DF"/>
+      <circle cx="70" cy="240" r="9" fill="#E36414"/>
+      <circle cx="250" cy="80" r="16" stroke="#BFD9DF" stroke-width="3"/>
+      <text x="250" y="85" text-anchor="middle" font-size="13" font-weight="700" fill="#BFD9DF">3</text>
+    </svg>
+  </section>
+
+</div>
+
+<div id="hint">空格 揭晓答案 · ← → 翻页</div>
+<div id="pager"></div>
+<div id="foot">WRO 古迹文明集训 · 起点定位专项 v1 · 2026-12-05</div>
+<div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+<div id="rotate">请横过手机使用</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+function view(){
+  const v=window.visualViewport;
+  const w=Math.min(innerWidth,v?v.width:innerWidth,screen.width||innerWidth);
+  const h=Math.min(innerHeight,v?v.height:innerHeight,screen.height||innerHeight);
+  return {w,h};
+}
+function fit(){
+  const {w,h}=view();
+  const s=Math.min(w/1600,h/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+  const rot=document.getElementById('rotate');
+  if(rot) rot.style.display=(!rot.dataset.off && h>w && w<=1000)?'flex':'none';
+}
+addEventListener('resize',fit);
+addEventListener('orientationchange',()=>setTimeout(fit,200));
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+fit();
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){i=Math.max(0,Math.min(slides.length-1,i+d));paint();}
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n)n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener('click',()=>{if(Date.now()-_lastTouch<600)return;reveal();});
+let _sx=0,_sy=0;
+stage.addEventListener('touchstart',e=>{const t=e.touches[0];_sx=t.clientX;_sy=t.clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  _lastTouch=Date.now();
+  const t=e.changedTouches[0],dx=t.clientX-_sx,dy=t.clientY-_sy;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1);}else{reveal();}
+},{passive:true});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+paint();
+</script>
+</body>
+</html>
