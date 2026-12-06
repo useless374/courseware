@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跳一跳 第1课 · 蓄力起跳</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:46px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:37px;line-height:1.45;color:#1F2937;margin-bottom:26px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:37px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:34px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:34px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Courier New",monospace;font-size:33px;line-height:1.7;
+    background:#0B121A;border-radius:12px;padding:30px 40px;color:#D7E3EA}
+
+  .cols{display:flex;gap:38px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:28px 32px;
+    font-size:33px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:29px;margin-bottom:10px}
+
+  .sub{font-size:33px;color:#6B7280;line-height:1.5;margin-top:18px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:780px}
+  .cover-art{width:430px;height:430px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 第 1 课</div>
+      <h1>跳一跳</h1>
+      <div class="sub">按住蓄力，松手起跳<br>2026-12-06 · 周日 · 14:45-16:45</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <rect x="40" y="330" width="150" height="26" rx="6" fill="#E36414" opacity=".95"/>
+        <rect x="300" y="290" width="90" height="26" rx="6" fill="#E36414" opacity=".55"/>
+        <path d="M120 320 Q 220 70 360 280" stroke="#E36414" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="2 22" opacity=".9"/>
+        <rect x="90" y="292" width="34" height="34" rx="6" fill="#FFFFFF"/>
+        <circle cx="352" cy="270" r="14" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>本课只做三件事</h1>
+    <ul>
+      <li>看懂：跳一跳是怎么转起来的</li>
+      <li>做出：按住空格，小人蓄力变小</li>
+      <li>做出：松手起跳，落到下一块平台</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复习 · 上节课</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>克隆体是谁生出来的？</div>
+    <div class="ans reveal">本体用「克隆自己」，生出一模一样的克隆体。</div>
+    <div class="q"><span class="n">Q2</span>想让角色一直动，用哪块积木？</div>
+    <div class="ans reveal">「重复执行」，它会一直转，不会停。</div>
+    <div class="q"><span class="n">Q3</span>x 和 y 分别管什么方向？</div>
+    <div class="ans reveal">x 管左右，y 管上下；正数往上、往右。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>为什么按得越久，跳得越远？</h1>
+    <p class="sub">先别急着答——想想按住的时候，程序偷偷在记什么。</p>
+    <div class="hint reveal">提示：按的时间，最后变成了一个数字。</div>
+    <div class="ans reveal">按住的时间越长，「力气」这个数字越大；松手时用这个数字决定跳多远。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">拆解</div>
+    <h1>一个游戏，四个部件</h1>
+    <div class="cols">
+      <div class="card"><b>小人</b>负责蓄力和跳</div>
+      <div class="card"><b>平台</b>一块一块往后长</div>
+      <div class="card"><b>小球</b>落在它上面才算成功</div>
+      <div class="card"><b>分数</b>每成功一次 +1</div>
+    </div>
+    <p class="sub">流程：按住变小 → 松手飞出去 → 碰到小球 → 得分 → 下一块平台出现。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 就位</div>
+    <h1>先让小人站好</h1>
+    <ul>
+      <li>绿旗被点击：隐藏分数、隐藏小人、移到起点</li>
+      <li>收到「游戏开始」：小人显示出来</li>
+      <li>起点位置：x = -145，y = -73</li>
+    </ul>
+    <p class="sub">先摆好再写动作，不然一运行就找不到人。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 蓄力</div>
+    <h1>按住空格，小人慢慢变小</h1>
+    <div class="code reveal">当按下 空格 键<br>重复执行直到 松开空格：<br>&nbsp;&nbsp;大小 -1<br>&nbsp;&nbsp;等待 0.02 秒<br>大小设为 50</div>
+    <p class="sub">按得越久，缩得越小——变小就是看得见的「蓄力条」。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 坑</div>
+    <h1>为什么一定要「等待 0.02 秒」？</h1>
+    <div class="q"><span class="n">Q</span>把「等待」删掉，会发生什么？</div>
+    <div class="ans reveal">电脑一眨眼就缩到最小，根本看不到蓄力过程。</div>
+    <p class="sub">等待＝每 0.02 秒只缩一点，把「一瞬间」拉长成「看得见」。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 起跳</div>
+    <h1>松手，先做一个两段式跳</h1>
+    <div class="code reveal">当按下 空格 键<br>重复执行 10 次：<br>&nbsp;&nbsp;x 增加 8　y 增加 12<br>重复执行 10 次：<br>&nbsp;&nbsp;x 增加 8　y 减少 12</div>
+    <p class="sub">先往上飞，再往下落——这是今天能跑通的简化版；下节课换成真正的抛物线公式。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 判定</div>
+    <h1>怎么算跳成功？</h1>
+    <div class="q"><span class="n">Q</span>是碰到平台就算，还是碰到平台上的小球才算？</div>
+    <div class="ans reveal">碰到平台上的小球才算；掉下去就游戏结束。</div>
+    <div class="code reveal">如果 碰到「小球」：<br>&nbsp;&nbsp;得分 +1<br>否则：<br>&nbsp;&nbsp;广播「游戏结束」</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>三个最常见的坑</h1>
+    <ul class="reveal">
+      <li>变量没清零：分数一直涨，或小人一开局就在飞</li>
+      <li>等待太短或没有：蓄力看不见，一按就缩没</li>
+      <li>判定用错角色：碰到平台没反应，是因为写成了「碰到平台」而不是「碰到小球」</li>
+    </ul>
+    <p class="sub">先自己找两分钟，再举手。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这三条</h1>
+    <ul>
+      <li>按住空格，小人会慢慢变小</li>
+      <li>松手，小人会先上去再落下来</li>
+      <li>落到小球上，分数 +1；掉下去，游戏结束</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>蓄力＝把「按了多久」换成一个数字</li>
+      <li>跳跃＝一帧一帧地改 x 和 y，看起来就飞起来了</li>
+    </ul>
+    <p class="hint">下节课：用变量 v / vx 做真正的抛物线，再让平台自己往后长。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>原项目：Scratch《跳一跳》 by @zhuxuanyuop（project 376457004）</li>
+      <li>许可：CC BY-SA 2.0，课堂使用保留作者署名</li>
+      <li>本课件按 2 节课拆分，今天是第 1 课「蓄力起跳」</li>
+    </ul>
+  </section>
+
+  <div id="foot">跳一跳 第1课 · 蓄力起跳 · 周日 TurboWarp 中班 2026-12-06</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+
+function fit(){
+  const s=Math.min(innerWidth/1600,innerHeight/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit); fit();
+
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); }
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n) n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+stage.addEventListener('click',reveal);
+
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+  else { reveal(); }
+  e.preventDefault();
+},{passive:false});
+paint();
+</script>
+</body>
+</html>
