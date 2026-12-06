@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>定点投篮 · TurboWarp 中班</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:42px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:36px;line-height:1.45;color:#1F2937;margin-bottom:22px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:36px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 20px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:33px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .slide.tight h1{margin-bottom:26px}
+  .slide.tight .q{font-size:32px;padding:14px 26px;margin-bottom:10px}
+  .slide.tight .ans{font-size:29px;padding:12px 22px;margin-bottom:14px}
+
+  .code{font-family:Consolas,"Courier New",monospace;font-size:32px;line-height:1.65;
+    background:#0B121A;border-radius:12px;padding:30px 40px;color:#D7E3EA}
+  .code.sm{font-size:29px;line-height:1.55;padding:24px 36px}
+
+  .cols{display:flex;gap:34px;margin-top:10px;margin-bottom:10px}
+  .cols3{display:flex;gap:26px;margin-top:6px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:24px 28px;
+    font-size:31px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:28px;margin-bottom:8px}
+  .card small{display:block;color:#6B7280;font-size:24px;margin-top:6px}
+
+  .sub{font-size:32px;color:#6B7280;line-height:1.5;margin-top:16px}
+
+  table{width:100%;border-collapse:collapse;margin-top:8px}
+  th,td{font-size:29px;line-height:1.5;padding:12px 18px;text-align:left;
+    border-bottom:1px solid #DCE6E8}
+  th{color:#0F4C5C;background:#F2F8F9}
+
+  /* 遮挡：内容先藏起来，只留一张"盖着"的卡 */
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important;user-select:auto!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  /* 封面 */
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:760px}
+  .cover-art{width:430px;height:430px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  /* 返回入口：只有知道的人才找得到——右上角一个小点，鼠标放上去才显形 */
+  #home{position:absolute;right:10px;top:8px;width:52px;height:44px;
+    display:flex;align-items:flex-start;justify-content:flex-end;
+    text-decoration:none;font-size:15px;color:#0F4C5C;z-index:5}
+  #home i{width:9px;height:9px;border-radius:50%;background:#E36414;
+    opacity:.18;margin:6px 8px 0 0;font-style:normal}
+  #home:hover i{opacity:.55}
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;
+    background:rgba(15,76,92,.85);color:#fff;font-size:34px;line-height:1}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;
+    align-items:center;justify-content:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TurboWarp 中班</div>
+      <h1>定点投篮</h1>
+      <div class="sub">按钮一按，篮球沿抛物线飞出去<br>2026-12-06 · 周日 · 90 分钟</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <rect x="34" y="70" width="16" height="300" rx="8" fill="#BFD9DF" opacity=".55"/>
+        <rect x="50" y="92" width="128" height="86" rx="8" fill="none" stroke="#BFD9DF" stroke-width="8" opacity=".55"/>
+        <path d="M50 178h128" stroke="#BFD9DF" stroke-width="8" opacity=".55"/>
+        <path d="M96 178l-20 52h48l-20-52" fill="none" stroke="#E9EFEA" stroke-width="6" opacity=".8"/>
+        <path d="M370 332 C 300 100, 180 96, 120 172" stroke="#E36414" stroke-width="5"
+          stroke-dasharray="12 12" fill="none"/>
+        <circle cx="370" cy="332" r="44" fill="#E36414"/>
+        <path d="M370 288v88M326 332h88M340 300c26 20 34 44 34 64M400 300c-26 20-34 44-34 64"
+          stroke="#7A3210" stroke-width="4" fill="none"/>
+        <circle cx="120" cy="172" r="9" fill="#E9EFEA"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>做完你会拥有一个投篮小游戏</h1>
+    <ul>
+      <li>点「投篮」按钮，篮球从右手边飞向篮筐</li>
+      <li>篮球一边往前、一边被重力往下拽，飞出一条弧线</li>
+      <li>进筐加 1 分，1 秒后球回到起点，可以接着投</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复习 · 打地鼠 / 打砖块</div>
+    <h1>三个老朋友</h1>
+    <div class="q"><span class="n">Q1</span>广播是干什么的？</div>
+    <div class="ans reveal">一个开关：发一次，所有「收到同一条消息」的角色一起动。今天按钮用它通知篮球。</div>
+    <div class="q"><span class="n">Q2</span>自制积木是什么？</div>
+    <div class="ans reveal">把一串积木打包、起个名字，下次叫名字就能重复用。今天打包了 4 段。</div>
+    <div class="q"><span class="n">Q3</span>舞台坐标怎么数？</div>
+    <div class="ans reveal">中心是 (0,0)，向右 x 变大，向上 y 变大。篮筐在左上方，球在右下方。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>先看老师投三球</h1>
+    <ul>
+      <li>球往哪个方向飞？最高点在哪？</li>
+      <li>球进筐时，大概在什么位置？</li>
+      <li>分数什么时候加、什么时候不加？</li>
+    </ul>
+    <p class="sub">只看不说，看完带着这三个问题开工。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">程序全景</div>
+    <h1>四个角色，各干一件事</h1>
+    <div class="cols3">
+      <div class="card"><b>舞台</b>篮球场背景<small>12 个变量都挂在这里</small></div>
+      <div class="card"><b>篮球</b>主角，79 块积木<small>算位置、画轨迹、判进球</small></div>
+    </div>
+    <div class="cols3" style="margin-top:22px">
+      <div class="card"><b>篮球手 Tera</b>站在右边发球<small>绿旗时移到 (210, -63)</small></div>
+      <div class="card"><b>投篮按钮</b>被点击就发广播<small>只说一句「投篮」</small></div>
+    </div>
+    <p class="sub">球和按钮分开写：按钮只管发令，球只管执行。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">变量速查</div>
+    <h1>12 个变量，分四组记</h1>
+    <div class="cols">
+      <div class="card"><b>发射参数</b>初始速度 v0 = 71<small>初始角度 q = 65°</small></div>
+      <div class="card"><b>每一步的中间量</b>水平速度 v1、竖直速度 v2<small>时间 t、水平位移 dx、竖直位移 dy、重力加速度 g = 9.8</small></div>
+    </div>
+    <div class="cols">
+      <div class="card"><b>结果</b>投篮得分 score，初值 0<small>已计分：0 = 这球还没算分，1 = 算过了</small></div>
+      <div class="card"><b>目标</b>篮框位置 x = -87<small>篮框位置 y = 102</small></div>
+    </div>
+    <p class="hint">12 个都是舞台上的全局变量，篮球角色直接拿来用，不用自己再建。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">核心想法</div>
+    <h1>一条抛物线，拆成两个方向</h1>
+    <div class="cols">
+      <div class="card"><b>水平方向</b>没有力推它，速度不变<small>每过 0.1 秒，x 固定往前挪一点</small></div>
+      <div class="card"><b>竖直方向</b>重力一直往下拽<small>先往上减速，到最高点后加速下落</small></div>
+    </div>
+    <div class="code sm reveal">水平位移 dx = v1 × t<br>竖直位移 dy = v2 × t − 0.5 × g × t × t</div>
+    <p class="sub">同一个时间 t，同时算两个方向，再拼成一个坐标。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 按钮</div>
+    <h1>点一下，发一条广播</h1>
+    <div class="code reveal">当角色被点击：<br>&nbsp;&nbsp;广播「投篮」</div>
+    <p class="sub">按钮只发消息，不碰球。球收到消息才动——这就是「按钮」和「球」的分工。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 篮球</div>
+    <h1>收到「投篮」后，按顺序做五件事</h1>
+    <div class="code sm reveal">当接收到「投篮」：<br>&nbsp;&nbsp;数据初始化<br>&nbsp;&nbsp;全部擦除；将笔的颜色设为 #b86010<br>&nbsp;&nbsp;落笔<br>&nbsp;&nbsp;做斜抛运动<br>&nbsp;&nbsp;抬笔；等待 1 秒；全部擦除<br>&nbsp;&nbsp;移到 x:190 y:-70</div>
+    <p class="hint">开头先重置数据，结尾把球放回起点，下一球才能接着投。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 自制积木</div>
+    <h1>为什么拆成两个初始化</h1>
+    <div class="cols">
+      <div class="card"><b>程序初始化</b>绿旗时调用一次<small>v0 = 71、q = 65、score = 0、篮框 x = -87、y = 102</small></div>
+      <div class="card"><b>数据初始化</b>每次投篮前调用<small>v1、v2、t、dx、dy、g = 9.8、已计分 = 0</small></div>
+    </div>
+    <p class="sub">一个是「这节课的参数」，一个是「这一球的起跑线」。分开写，改参数不用动流程。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 算速度</div>
+    <h1>把初速度拆成横向和纵向</h1>
+    <div class="code reveal">将 水平速度v1 设为 v0 × cos(q)<br>将 竖直速度v2 设为 v0 × sin(q)</div>
+    <p class="sub">cos 取「横向那份」，sin 取「纵向那份」；Scratch 的角度用度，65 就是 65°。</p>
+    <p class="hint">q 越大，球飞得越高；v0 越大，球飞得越远。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 5 · 算位置</div>
+    <h1>每 0.1 秒，重算一次球在哪</h1>
+    <div class="code sm reveal">重复执行直到 碰到「边缘」：<br>&nbsp;&nbsp;dx = v1 × t<br>&nbsp;&nbsp;dy = v2 × t − 0.5 × g × t × t<br>&nbsp;&nbsp;移到 x:(190 − dx) y:(−70 + dy)<br>&nbsp;&nbsp;判断得分<br>&nbsp;&nbsp;t = t + 0.1</div>
+    <p class="hint">篮筐在左边，所以 x 用 190 减 dx；y 用 −70 加 dy。0.1 秒一步，一球大约算 90 多步。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 6 · 什么时候停</div>
+    <h1>碰到舞台边缘就停</h1>
+    <ul>
+      <li>球飞出舞台就看不见了，继续算也没意义</li>
+      <li>「重复执行直到 碰到边缘」比「重复 30 次」稳：参数怎么改，都能飞到边界</li>
+      <li>停下后抬笔，轨迹留在屏幕上 1 秒，再擦掉</li>
+    </ul>
+    <p class="hint">想一想：球先碰到篮筐边缘，这个循环会提前停吗？不会，它只认舞台边缘。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 7 · 画轨迹</div>
+    <h1>落笔、移动、抬笔</h1>
+    <div class="cols3">
+      <div class="card"><b>落笔前</b>全部擦除<small>把上一球的线清掉</small></div>
+      <div class="card"><b>飞行中</b>每走一步画一小段<small>连起来就是抛物线</small></div>
+      <div class="card"><b>结束后</b>抬笔、等 1 秒<small>再全部擦除</small></div>
+    </div>
+    <p class="sub">笔的颜色是棕色 #b86010，和篮球颜色接近，轨迹看起来像球留下的影子。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 8 · 进球</div>
+    <h1>球心进入判定框，就算进</h1>
+    <div class="code sm reveal">如果 x &gt; -95 并且 x &lt; -85 并且<br>&nbsp;&nbsp;&nbsp;y &gt; 95 并且 y &lt; 105：<br>&nbsp;&nbsp;如果 已计分 = 0：<br>&nbsp;&nbsp;&nbsp;&nbsp;score = score + 1<br>&nbsp;&nbsp;&nbsp;&nbsp;已计分 = 1<br>&nbsp;&nbsp;&nbsp;&nbsp;播放声音 Clapping<br>&nbsp;&nbsp;&nbsp;&nbsp;说「恭喜得分」1 秒</div>
+    <p class="hint">「已计分」是防重复的锁：球在框里会停好几帧，没有它一球能加好几分。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>出问题，先查这四处</h1>
+    <ul class="reveal">
+      <li>球不动：按钮广播的名字和球接收的名字，是不是同一个「投篮」？</li>
+      <li>球飞太近 / 太远：先调 v0；飞太近就加大，飞太远就减小</li>
+      <li>球飞太低 / 太高：调 q；65 是当前值，先小步试</li>
+      <li>一球加好几分：检查「已计分」有没有在每次投篮前重置为 0</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">挑战 · 只给提前打完的</div>
+    <h1>还能再进一步</h1>
+    <ul>
+      <li>加一个「角度」滑杆，现场对比 30° / 45° / 60° 的差别</li>
+      <li>加风力：每步给 v1 加一点或减一点</li>
+      <li>三局两胜：记录每局得分，先到 3 分赢</li>
+      <li>把「篮框位置 x/y」变量真正用进判定，改篮筐位置不用改代码</li>
+    </ul>
+  </section>
+
+  <section class="slide pad tight">
+    <div class="bar"></div>
+    <div class="kicker">收尾</div>
+    <h1>三个问题带走</h1>
+    <div class="q"><span class="n">Q1</span>为什么球的 x 用 190 减 dx，而不是加？</div>
+    <div class="ans reveal">篮筐在左边，越飞 x 越小；用加号球会往右飞出画面。</div>
+    <div class="q"><span class="n">Q2</span>为什么要分两个初始化？</div>
+    <div class="ans reveal">参数一节课只设一次；每一球只重置 t、dx、dy、已计分。</div>
+    <div class="q"><span class="n">Q3</span>「已计分」不加会怎样？</div>
+    <div class="ans reveal">球在判定框里会停好几帧，每一步都加 1 分。</div>
+  </section>
+
+  <a id="home" href="index.html" title=""><i></i></a>
+      <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
+  <div id="rotate" onclick="this.dataset.off=1;this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">定点投篮 · TurboWarp 中班 · 2026-12-06</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+
+function view(){
+  const v=window.visualViewport;
+  // min 收口：桌面UA模式 innerWidth 会虚胖(1200+)，screen.width 才是设备真实宽
+  const w=Math.min(innerWidth, v?v.width:innerWidth,
+        screen.width||innerWidth);
+  const h=Math.min(innerHeight, v?v.height:innerHeight,
+        screen.height||innerHeight);
+  return {w,h};
+}
+function fit(){
+  const {w,h}=view();
+  const s=Math.min(w/1600,h/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+  const rot=document.getElementById('rotate');
+  if(rot) rot.style.display=(!rot.dataset.off && h>w && w<=1000)?'flex':'none';
+}
+addEventListener('resize',fit);
+addEventListener('orientationchange',()=>setTimeout(fit,200));
+if(window.visualViewport){
+  visualViewport.addEventListener('resize',fit);
+  visualViewport.addEventListener('scroll',fit);
+}
+fit();
+
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); }
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n) n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener('click',()=>{ if(Date.now()-_lastTouch<600) return; reveal(); });
+let _sx=0,_sy=0;
+stage.addEventListener('touchstart',e=>{const t=e.touches[0];_sx=t.clientX;_sy=t.clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  _lastTouch=Date.now();
+  const t=e.changedTouches[0], dx=t.clientX-_sx, dy=t.clientY-_sy;
+  if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+  else { reveal(); }
+},{passive:true});
+document.getElementById('prev').onclick=()=>go(-1);
+document.getElementById('next').onclick=()=>go(1);
+paint();
+</script>
+</body>
+</html>
