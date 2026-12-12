@@ -171,17 +171,17 @@
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">单元 2 · 坑</div>
-    <h1>为什么不能用「碰到小球」当停止条件？</h1>
-    <div class="q"><span class="n">Q</span>起点就在小球旁边，一按空格会怎样？</div>
-    <div class="ans reveal">立刻判定「碰到了」，还没跳出去游戏就结束了。</div>
-    <p class="sub">先用「下落角度」决定什么时候停；停下来以后再判定碰没碰到。</p>
+    <h1>为什么不用「重复执行 10 次」？</h1>
+    <div class="q"><span class="n">Q</span>把飞行的停止条件改成固定 10 次，会怎样？</div>
+    <div class="ans reveal">跳得高时只飞到一半就停，跳得低时又飞过头；次数得跟着力度变。</div>
+    <p class="sub">所以用速度或角度当条件：写成「v &lt; 0」也能在最高点停下。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">单元 3 · 落地</div>
     <h1>落地那一刻，才判定</h1>
-    <div class="code reveal">如果 碰到「Ball」：<br>&nbsp;&nbsp;移到「01」平台，y 增加 40<br>否则：<br>&nbsp;&nbsp;广播「游戏结束」<br>下一跳 设为 1<br>得分 增加 1</div>
+    <div class="code reveal">如果 碰到「Ball」：<br>&nbsp;&nbsp;移到「01」平台，y 增加 40<br>&nbsp;&nbsp;下一跳 设为 1<br>&nbsp;&nbsp;得分 增加 1<br>否则：<br>&nbsp;&nbsp;广播「游戏结束」<br>&nbsp;&nbsp;停止这个脚本</div>
     <p class="sub">碰到小球＝站上平台；没碰到＝掉下去，结束。</p>
   </section>
 
