@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>切水果 第1课 · 刀、水果、计分</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:46px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:37px;line-height:1.45;color:#1F2937;margin-bottom:26px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:37px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:34px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:34px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Courier New",monospace;font-size:30px;line-height:1.65;
+    background:#0B121A;border-radius:12px;padding:28px 38px;color:#D7E3EA}
+
+  .cols{display:flex;gap:38px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:28px 32px;
+    font-size:33px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:29px;margin-bottom:10px}
+
+  .sub{font-size:33px;color:#6B7280;line-height:1.5;margin-top:18px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:780px}
+  .cover-art{width:430px;height:430px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 第 1 课</div>
+      <h1>切水果</h1>
+      <div class="sub">刀跟鼠标，水果飞起来<br>2026-12-13 · 周日 · 中班</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <path d="M80 340 Q 200 200 330 90" stroke="#E36414" stroke-width="10"
+          stroke-linecap="round" opacity=".9"/>
+        <circle cx="120" cy="120" r="34" fill="#FFFFFF" opacity=".95"/>
+        <circle cx="190" cy="70" r="26" fill="#FFFFFF" opacity=".7"/>
+        <circle cx="300" cy="150" r="30" fill="#FFFFFF" opacity=".85"/>
+        <path d="M300 120 L 330 150 L 300 180" stroke="#E36414" stroke-width="6"
+          stroke-linecap="round" opacity=".6"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>今天做三件事</h1>
+    <ul>
+      <li>让刀跟着鼠标走，按下才出现</li>
+      <li>让水果从下面飞起来，再掉下去</li>
+      <li>切中 +1；切到炸弹，扣命</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复习</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>克隆体是什么？</div>
+    <div class="ans reveal">本体用「克隆自己」生出来的复制品，可以各走各的。</div>
+    <div class="q"><span class="n">Q2</span>怎么让每个水果从不同位置出来？</div>
+    <div class="ans reveal">用「随机数」定 x，y 固定在屏幕下方。</div>
+    <div class="q"><span class="n">Q3</span>怎么判断「切中了」？</div>
+    <div class="ans reveal">水果碰到鼠标，并且鼠标正按着（或碰到刀）。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>不按鼠标，也能算切中吗？</h1>
+    <p class="sub">先想一想：如果只判断「水果碰到鼠标」，会发生什么？</p>
+    <div class="hint reveal">提示：鼠标只是移动，没有「切」的动作。</div>
+    <div class="ans reveal">轻轻移过去水果就爆了，变成「隔空切」。要加上「按下鼠标」或「碰到刀」才算。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">拆解</div>
+    <h1>一个游戏，四个部件</h1>
+    <div class="cols">
+      <div class="card"><b>刀</b>跟着鼠标，按下显示</div>
+      <div class="card"><b>水果</b>从下往上飞，再落下</div>
+      <div class="card"><b>炸弹</b>混在水果里，切到扣命</div>
+      <div class="card"><b>分数/生命</b>决定胜利还是失败</div>
+    </div>
+    <p class="sub">先做刀，再做一种水果，最后复制其他水果和炸弹。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 刀</div>
+    <h1>刀跟着鼠标走</h1>
+    <div class="code reveal">绿旗被点击：大小设为 120<br>重复执行：<br>&nbsp;&nbsp;面向鼠标指针<br>&nbsp;&nbsp;移到鼠标指针<br>&nbsp;&nbsp;如果 按下鼠标：显示<br>&nbsp;&nbsp;否则：隐藏</div>
+    <p class="sub">不按下时刀是藏起来的，所以不会「隔空切」。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 水果</div>
+    <h1>先让西瓜飞起来</h1>
+    <div class="code reveal">绿旗被点击：隐藏；等待 1 秒；克隆自己<br><br>当作为克隆体启动：<br>&nbsp;&nbsp;移到 x=随机(−180,180)，y=−174<br>&nbsp;&nbsp;显示；速度变量设为 28<br>&nbsp;&nbsp;重复执行：<br>&nbsp;&nbsp;&nbsp;&nbsp;y 增加 速度<br>&nbsp;&nbsp;&nbsp;&nbsp;左转 8 度<br>&nbsp;&nbsp;&nbsp;&nbsp;每 0.1 秒，速度减少 5</div>
+    <p class="sub">速度先正后负：水果先往上飞，再往下掉。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 出界</div>
+    <h1>掉出屏幕要收走</h1>
+    <div class="code reveal">重复执行：<br>&nbsp;&nbsp;如果 y &lt; −175：<br>&nbsp;&nbsp;&nbsp;&nbsp;得分 减少 1<br>&nbsp;&nbsp;&nbsp;&nbsp;广播「water melon」<br>&nbsp;&nbsp;&nbsp;&nbsp;删除这个克隆体</div>
+    <p class="sub">不删，克隆体会越积越多，最后卡死。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 省力技巧</div>
+    <h1>做一种水果，复制出四种</h1>
+    <ul>
+      <li>先把「西瓜」整个做完、跑通</li>
+      <li>右键角色 → 复制，改名字、换造型</li>
+      <li>每种水果用自己的速度变量：水蜜桃速度 / pear / watermelon / strawberry</li>
+    </ul>
+    <p class="sub">四份从零搭太慢；复制再改，是程序员的常用办法。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 切中</div>
+    <h1>切中那一刻，做四件事</h1>
+    <div class="code reveal">重复执行直到 碰到鼠标 并且 碰到「水果宝刀」：<br>&nbsp;&nbsp;y 增加 速度<br>&nbsp;&nbsp;左转 8 度<br><br>得分 增加 1<br>换成「切开」造型<br>广播「water melon juice」和「water melon」<br>等待 0.1 秒；删除这个克隆体</div>
+    <p class="sub">先让它继续飞，切中以后再换造型、加分、生成下一个。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 坑</div>
+    <h1>判定写成什么样会出错？</h1>
+    <div class="q"><span class="n">Q</span>只写「碰到鼠标」会怎样？</div>
+    <div class="ans reveal">鼠标扫过去就爆，没按也算切中。</div>
+    <p class="sub">正确写法：碰到鼠标 并且 碰到刀（刀只在按下时出现）。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 炸弹</div>
+    <h1>炸弹：切到要扣命</h1>
+    <div class="code reveal">克隆启动：随机 x，y=−180，显示<br>重复执行：<br>&nbsp;&nbsp;如果 碰到鼠标 并且 按下鼠标：<br>&nbsp;&nbsp;&nbsp;&nbsp;生命值 减少 3<br>&nbsp;&nbsp;&nbsp;&nbsp;背景闪一下，再换回来<br>&nbsp;&nbsp;&nbsp;&nbsp;广播「bomb」；删除克隆体<br>&nbsp;&nbsp;否则：y 增加 bomb 变量；右转 10 度</div>
+    <p class="sub">炸弹不能加分；切到炸弹是扣命，不是加命。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 5 · 界面</div>
+    <h1>开始、胜利、失败</h1>
+    <ul>
+      <li>绿旗：得分=0，生命值=5，回到「背景」</li>
+      <li>得分 &gt; 35 → 胜利界面，停止全部</li>
+      <li>得分 &lt; −5 或 生命值 &lt; 0 → 失败界面，停止全部</li>
+      <li>「准备」角色闪一下，提示游戏开始</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>三个最常见的坑</h1>
+    <ul class="reveal">
+      <li>克隆体出界不删除：水果越积越多，越玩越卡</li>
+      <li>得分/生命没在绿旗清零：上一局的分数带过来</li>
+      <li>炸弹写成加分：切到炸弹分数反而涨</li>
+    </ul>
+    <p class="sub">先自己找两分钟，再举手。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这四条</h1>
+    <ul>
+      <li>刀跟着鼠标，按下出现、松开消失</li>
+      <li>水果从下面飞起、落下，切中有果汁</li>
+      <li>切中水果 +1，切到炸弹扣命</li>
+      <li>分数够了出现胜利，命没了出现失败</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>克隆＋随机＋重力，就是「源源不断的水果」</li>
+      <li>判定要同时满足两个条件，才不会被隔空切</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>原项目：Scratch《切水果游戏 7.1.1》 by @CrystalBlueHK（project 523079192）</li>
+      <li>许可：课堂使用保留作者署名</li>
+      <li>完整程序 8 角色 / 361 积木；本课做核心玩法，扩展留到下节</li>
+    </ul>
+  </section>
+
+  <div id="foot">切水果 第1课 · 刀、水果、计分 · 周日 TurboWarp 中班 2026-12-13</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+
+function fit(){
+  const s=Math.min(innerWidth/1600,innerHeight/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit); fit();
+
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); }
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n) n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+stage.addEventListener('click',reveal);
+
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+  else { reveal(); }
+  e.preventDefault();
+},{passive:false});
+paint();
+</script>
+</body>
+</html>
