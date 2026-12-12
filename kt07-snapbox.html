@@ -94,7 +94,7 @@
     <div class="cols">
       <div class="card"><b>① 盒体</b>量着电阻定尺寸<br>里面掏空，留 2mm 壁</div>
       <div class="card"><b>② 针脚孔</b>给电阻两条腿<br>留两个孔</div>
-      <div class="card"><b>③ 盖子</b>加一圈斜面卡扣<br>扣上「咔哒」一声</div>
+      <div class="card"><b>③ 盖子</b>边上做斜面卡扣<br>扣上「咔哒」一声</div>
     </div>
     <p class="sub">做完的标准：电阻放得进、两条腿穿得过、盖子扣上倒过来甩不掉。</p>
   </section>
@@ -105,8 +105,8 @@
     <h1>三个问题</h1>
     <div class="q"><span class="n">Q1</span>盒子和盖子，不用胶水怎么扣住？</div>
     <div class="ans reveal">靠卡扣：盖边做一圈斜面，压下去挤一下，过去后弹回来卡住。</div>
-    <div class="q"><span class="n">Q2</span>量出来是 6mm，为什么孔要开成 5.6mm？</div>
-    <div class="ans reveal">打印会让孔变小一点，留一圈缝，电阻的腿才穿得过。</div>
+    <div class="q"><span class="n">Q2</span>孔先开 6mm，为什么最后要改成 5.6mm？</div>
+    <div class="ans reveal">电阻的腿量出来约 5.4mm；孔做 5.6，比腿大 0.2，打印缩一点也穿得过。</div>
     <div class="q"><span class="n">Q3</span>新物体怎么贴着零件的侧面长出来？</div>
     <div class="ans reveal">先用「工作平面」贴到那个面上，再放新物体。</div>
   </section>
@@ -117,8 +117,9 @@
     <h1>尺寸不是猜的，是量出来的</h1>
     <ul>
       <li>量电阻：长 <span class="num">66mm</span>，宽和两条腿的距离也量</li>
+      <li>腿先弯 90°，量弯好后的总长和腿距，别只量直的</li>
       <li>盒内腔 = 电阻尺寸 + 2mm 余量（每头留 1mm）</li>
-      <li>盒外尺寸 = 内腔 + 2 × 壁厚</li>
+      <li>长宽 = 内腔 + 2 × 壁厚；高 = 内腔高 + 底厚</li>
       <li>例：电阻 66 → 内腔长 68 → 壁厚 2 → 盒外长 72</li>
     </ul>
     <p class="hint">视频里也是先建小盒、量完发现 66mm 放不下，再把长度改大——量完再改，不丢人。</p>
@@ -129,11 +130,11 @@
     <div class="kicker">步骤 1 · 盒体</div>
     <h1>先做一个空心的壳</h1>
     <ul>
-      <li>拖立方体：宽 <span class="num">40</span>、长 <span class="num">72</span>、高 <span class="num">15</span></li>
-      <li>倒角 <span class="num">1mm</span>：把四条竖着的直角削成斜边</li>
-      <li>四条边倒角一样大，看起来才整齐</li>
+      <li>拖立方体：宽 40mm（X）、长 72mm（Y）、高 15mm（Z）</li>
+      <li>拖四个竖着的角做圆角，半径约 <span class="num">1mm</span></li>
+      <li>四个角一样大，看起来才整齐</li>
     </ul>
-    <p class="sub">倒角，就是把尖锐的直角削平一点，像桌角包边——不扎手，也更好看。</p>
+    <p class="sub">圆角就是把尖锐的直角磨圆一点，像桌角包边——不扎手，也更好看（常说的「倒角」）。</p>
   </section>
 
   <section class="slide pad">
@@ -142,22 +143,22 @@
     <h1>复制一个缩小，挖出内腔</h1>
     <ul>
       <li>复制盒体，长宽各缩 4mm（每边留 2mm 壁厚）</li>
-      <li>高度只缩 2mm：<b>底面要留住</b>，不然会挖穿</li>
-      <li>缩小后的体块改成「空心」</li>
-      <li>两个体块中心对齐 → 合并 → 内腔出现</li>
+      <li>高度只缩 2mm，<b>顶面拖到和盒口齐平</b>：只留 2mm 底</li>
+      <li>缩小后的体块改成「孔」（界面按钮就叫「孔」）</li>
+      <li>长宽居中对齐 → 组合 → 内腔出现，盒口是开的</li>
     </ul>
-    <p class="hint">忘了留底，盒子会变成两头通的管子。</p>
+    <p class="hint">忘了留底会挖穿；顶面没对齐、居中放，盒口会被封死。复制用 Ctrl+D，或按住 Alt 拖一下。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">知识点 ② · 间隙</div>
     <h1>留一道缝，才装得进去</h1>
-    <div class="code">钻头 φ6 → 成品孔 φ5.6（每边留 0.2）</div>
+    <div class="code">电阻腿约 φ5.4 → 孔做 φ5.6（直径大 0.2）</div>
     <ul>
-      <li>打印机打出来会「胀」一点，孔会变小</li>
-      <li>每边留 <span class="num">0.2mm</span>，腿才穿得进，又不晃</li>
-      <li>卡片扣、盖子槽，都按这个思路留缝</li>
+      <li>φ 读作「直径」；打印出来孔会缩小一点</li>
+      <li>直径留 <span class="num">0.2mm</span>（约每边 0.1），腿才穿得进，又不晃</li>
+      <li>卡扣、盖子槽，都按这个思路留缝</li>
     </ul>
     <p class="hint">太紧塞不进 → 孔放大 0.2；太松会晃 → 缩小 0.2。</p>
   </section>
@@ -167,11 +168,12 @@
     <div class="kicker">步骤 3 · 针脚孔</div>
     <h1>两根圆柱，挖出两个孔</h1>
     <ul>
-      <li>拖圆柱：直径 <span class="num">6</span>、高 <span class="num">54</span>，从盒口一直穿到底</li>
-      <li>位置照着量好的两条腿的间距放，左右对称</li>
-      <li>圆柱改成「空心」→ 和盒体合并 → 两个孔就出来了</li>
-      <li>先对齐：左右居中、前后居中，再合并</li>
+      <li>拖圆柱：直径 6mm、高 20mm 以上（比盒子高，保证上下穿透）</li>
+      <li>照量好的腿距放，左右对称，孔离端壁至少 2mm（不然切穿）</li>
+      <li>把圆柱改成 <span class="num">φ5.6</span>（比腿大 0.2），再改成「孔」</li>
+      <li>两根圆柱一起选中，和盒体对齐后再组合</li>
     </ul>
+    <p class="hint">只选一根圆柱点「居中」，它会跑到盒子正中间；两根要一起选。</p>
   </section>
 
   <section class="slide pad">
@@ -179,10 +181,10 @@
     <div class="kicker">步骤 4 · 盖子</div>
     <h1>盖子 = 大盒子挖一个大槽</h1>
     <ul>
-      <li>盖内槽：每边比盒体外大 <span class="num">0.2mm</span>，槽深 <span class="num">5mm</span></li>
-      <li>盖壁厚 <span class="num">2mm</span>，盖顶厚 <span class="num">2mm</span></li>
-      <li>做法：拖一个能罩住盒口的大立方体 → 挖掉中间的槽</li>
-      <li>盖上试：能套住盒口，轻轻晃，不该掉</li>
+      <li>盖内槽：每边比盒体外大 0.2mm，深 5mm，壁和顶各留 2mm</li>
+      <li>例：盒外 40×72 → 盖内 40.4×72.4，盖外 44.4×76.4，高 7mm</li>
+      <li>挖槽的体块，<b>底面和盖子底面齐平</b>，往上挖 5mm</li>
+      <li>盖上试：能套住、能拔下；先别要求扣紧，卡扣还没做</li>
     </ul>
     <p class="hint">盖子和盒体是两个零件，最后分开打，不是粘在一起。</p>
   </section>
@@ -193,8 +195,8 @@
     <h1>一个斜坡，让盖子「咔哒」扣住</h1>
     <ul>
       <li>斜面 = 斜着切出来的一条边，像门口的斜坡</li>
-      <li>压下去：斜面把盒口挤开一点，过去后弹回来，卡住</li>
-      <li>视频里的两段角度：<span class="num">22° + 13° = 35°</span></li>
+      <li>压下去：盖子的边被挤开一点，过去后弹回来，卡住</li>
+      <li>视频里的两段角度：<span class="num">22° + 13° = 35°</span>（从上面看）</li>
       <li>咬进去 <span class="num">0.5mm</span> 就够，再留 0.2mm 给塑料弹</li>
     </ul>
     <p class="hint">太深扣不上，太浅会松——先按 0.5mm 试，紧了浅一点、松了深一点。</p>
@@ -205,10 +207,10 @@
     <div class="kicker">步骤 5 · 做卡扣</div>
     <h1>先做一边，试扣，再镜像</h1>
     <ul>
-      <li>拖立方体，转到 <span class="num">35°</span>，放到盖子内侧边</li>
-      <li>这块斜立方体改成「空心」，和盖子合并 → 挖出斜面槽</li>
-      <li>盒口对应位置做一圈凸边，扣上正好咬住</li>
-      <li>一边试成了，再复制镜像到对面，两边对称</li>
+      <li>拖一个薄立方体，从上面看转到 <span class="num">35°</span>，放到盖子内侧边</li>
+      <li>这块斜立方体改成「孔」，和盖子组合 → 挖出斜面槽</li>
+      <li>盒口对应位置做凸边，扣上正好咬住</li>
+      <li>一边试成了，再复制到对面，两边对称</li>
     </ul>
     <p class="sub">不对称就一边紧一边松，扣上会歪。</p>
   </section>
@@ -218,8 +220,8 @@
     <div class="kicker">步骤 6 · 工作平面</div>
     <h1>想在哪面长，就把桌面贴哪面</h1>
     <ul>
-      <li>点一下零件的侧面，出现一个网格面</li>
-      <li>拖「工作平面」贴上去 → 新物体就贴着这个面长</li>
+      <li>按 W（或点「工作平面」工具），再点零件的侧面</li>
+      <li>网格贴到那个面上 → 新物体就贴着这个面长</li>
       <li>在侧面打孔、挖槽，都靠它</li>
       <li>用完把工作平面拖回桌面，别让它一直挂着</li>
     </ul>
@@ -232,9 +234,9 @@
     <h1>对齐、透视、合并</h1>
     <ul>
       <li>对齐工具：中心对中心、边对边</li>
-      <li>切透视，转一圈看有没有「穿模」</li>
+      <li>切到「透视」（转着看立体），绕一圈查「穿模」</li>
       <li>穿模＝两个零件互相插进去，打出来会打架</li>
-      <li>全部没问题 → 选中合并，变成一整个零件</li>
+      <li>盒体自己组合、盖子自己组合——两个零件千万别合成一个</li>
     </ul>
   </section>
 
@@ -247,11 +249,11 @@
       <tr><td>盒内腔长</td><td class="c">68mm</td><td>电阻 66，每头留 1mm</td></tr>
       <tr><td>盒外尺寸</td><td class="c">40×72×15</td><td>宽×长×高（示例）</td></tr>
       <tr><td>壁厚</td><td class="c">2mm</td><td>底面也要留</td></tr>
-      <tr><td>针脚孔</td><td class="c">φ5.6</td><td>钻头 6，每边留 0.2</td></tr>
+      <tr><td>针脚孔</td><td class="c">φ5.6</td><td>电阻腿约 5.4，直径留 0.2</td></tr>
       <tr><td>盖内槽</td><td class="c">盒外 +0.2/边</td><td>槽深 5mm</td></tr>
       <tr><td>卡扣斜面</td><td class="c">35°</td><td>咬入 0.5，留 0.2 弹性</td></tr>
     </table>
-    <p class="sub">你的电阻不是 66mm？按「电阻长 + 2mm」重算，其他数跟着改。</p>
+    <p class="sub">电阻不是 66mm？只改盒长、盖长：盒长 = 电阻长 + 6mm，盖长 = 盒长 + 4.4mm。壁厚、间隙、孔径按实测，别乱缩。</p>
   </section>
 
   <section class="slide pad">
@@ -265,7 +267,20 @@
       <li>切透视检查，没有穿模</li>
       <li>盒体和盖子分开导出 STL</li>
     </ul>
-    <p class="hint">先单独打一个件，试孔和盖子的松紧，再批量打——不然打一堆全都不合适。</p>
+    <p class="hint">先打一套（盒 + 盖），拿电阻试孔、试扣合，再批量打——不然打一堆全都不合适。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导出</div>
+    <h1>导出两个文件</h1>
+    <ul>
+      <li>单独选中盒体 → 导出 → STL → 命名「盒体-你的名字」</li>
+      <li>单独选中盖子 → 导出 → STL → 命名「盖子-你的名字」</li>
+      <li>导出前看：模型躺平、底面贴桌面、没有悬空</li>
+      <li>STL 就是打印机能读的模型文件</li>
+    </ul>
+    <p class="hint">两个零件分开导出，别两个一起选、一起导。</p>
   </section>
 
   <section class="slide pad">
@@ -278,7 +293,7 @@
       <tr><td>盖子太紧套不上</td><td>盖内槽每边再放大 0.2mm</td></tr>
       <tr><td>盖子太松会掉</td><td>盖内槽缩小 0.2，或卡扣咬深一点</td></tr>
       <tr><td>扣不上</td><td>卡扣斜面浅一点，先咬 0.3mm 试</td></tr>
-      <tr><td>壁太薄打出来软</td><td>壁厚加到 2mm，别低于 1.6mm</td></tr>
+      <tr><td>壁太薄打出来软</td><td>外尺寸加大，壁厚做到 2mm，内腔别变小</td></tr>
     </table>
   </section>
 
@@ -289,7 +304,7 @@
     <div class="q"><span class="n">Q1</span>为什么要留间隙？</div>
     <div class="ans reveal">打印会胀、孔会变小；每边留 0.2mm，才装得进又不晃。</div>
     <div class="q"><span class="n">Q2</span>卡扣为什么能扣住，又打得开？</div>
-    <div class="ans reveal">斜面把塑料挤弯一点，过去后弹回来卡住；用力再挤一下就能开。</div>
+    <div class="ans reveal">斜面把塑料挤弯一点，过去后弹回来卡住；开盖是掀开、掰开，别往下压。</div>
     <div class="q"><span class="n">Q3</span>工作平面是干什么的？</div>
     <div class="ans reveal">贴在零件表面的一张「隐形桌面」，让新物体贴着那个面长。</div>
   </section>
