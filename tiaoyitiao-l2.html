@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>跳一跳 第2课 · 真抛物线</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:46px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:37px;line-height:1.45;color:#1F2937;margin-bottom:26px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:37px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:34px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:34px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Courier New",monospace;font-size:33px;line-height:1.7;
+    background:#0B121A;border-radius:12px;padding:30px 40px;color:#D7E3EA}
+
+  .cols{display:flex;gap:38px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:28px 32px;
+    font-size:33px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:29px;margin-bottom:10px}
+
+  .sub{font-size:33px;color:#6B7280;line-height:1.5;margin-top:18px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:30px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:780px}
+  .cover-art{width:430px;height:430px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 第 2 课</div>
+      <h1>跳一跳</h1>
+      <div class="sub">真抛物线 · 平台自己往后长<br>2026-12-13 · 周日 · 14:45-16:45</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <rect x="40" y="330" width="150" height="26" rx="6" fill="#E36414" opacity=".95"/>
+        <rect x="300" y="290" width="90" height="26" rx="6" fill="#E36414" opacity=".55"/>
+        <path d="M120 320 Q 220 70 360 280" stroke="#E36414" stroke-width="8"
+          stroke-linecap="round" stroke-dasharray="2 22" opacity=".9"/>
+        <rect x="90" y="292" width="34" height="34" rx="6" fill="#FFFFFF"/>
+        <circle cx="352" cy="270" r="14" fill="#FFFFFF"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>今天做三件事</h1>
+    <ul>
+      <li>把上节的「两段式假跳」换成真抛物线</li>
+      <li>让平台自己从右边长出来</li>
+      <li>拼成完整一局：跳中加分，跳空结束</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复习 · 上节课</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>上节的跳是「假」的，假在哪？</div>
+    <div class="ans reveal">每次固定上 10 步、下 10 步，跳多高多远永远一样，没有重力感。</div>
+    <div class="q"><span class="n">Q2</span>v 和 vx 分别记什么？</div>
+    <div class="ans reveal">v 记「往上还有多快」，vx 记「往前有多快」。</div>
+    <div class="q"><span class="n">Q3</span>克隆体用来做什么？</div>
+    <div class="ans reveal">一块平台复制出很多块，一块接一块从右边飘过来。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>真正的跳跃，速度会变</h1>
+    <p class="sub">上升时越来越慢，下落时越来越快。为什么？</p>
+    <div class="hint reveal">提示：有个数字，每一帧都在减 1。</div>
+    <div class="ans reveal">这个数字就是向上的速度 v；它被「重力」一点点吃掉，吃掉变负数，人就开始下落。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">拆解</div>
+    <h1>每一帧，只做三件事</h1>
+    <div class="cols">
+      <div class="card"><b>往右</b>x 增加 vx</div>
+      <div class="card"><b>往上升/落</b>y 增加 v</div>
+      <div class="card"><b>重力</b>v 减少 1</div>
+    </div>
+    <p class="sub">重复执行这三行，位置就连成一条弧线——这就是抛物线。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 蓄力</div>
+    <h1>按住越久，v 越大</h1>
+    <div class="code reveal">当按下 空格 键<br>v 设为 0<br>重复执行直到 松开空格：<br>&nbsp;&nbsp;v 增加 2<br>&nbsp;&nbsp;等待 0.05 秒<br>vx 设为 v ÷ 4</div>
+    <p class="sub">蓄力＝往 v 里存数；松手时再按比例分给 vx。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 起飞</div>
+    <h1>一直飞，直到开始往下落</h1>
+    <div class="code reveal">重复执行直到 (y − 起点y) ÷ (x − 起点x) &lt; 0.5774：<br>&nbsp;&nbsp;x 增加 vx<br>&nbsp;&nbsp;y 增加 v<br>&nbsp;&nbsp;v 减少 1<br>&nbsp;&nbsp;右转 10 度</div>
+    <p class="sub">0.5774 就是 30 度的坡度：数字小于它，说明已经开始往下落了。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 坑</div>
+    <h1>为什么不能用「碰到小球」当停止条件？</h1>
+    <div class="q"><span class="n">Q</span>起点就在小球旁边，一按空格会怎样？</div>
+    <div class="ans reveal">立刻判定「碰到了」，还没跳出去游戏就结束了。</div>
+    <p class="sub">先用「下落角度」决定什么时候停；停下来以后再判定碰没碰到。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 落地</div>
+    <h1>落地那一刻，才判定</h1>
+    <div class="code reveal">如果 碰到「Ball」：<br>&nbsp;&nbsp;移到「01」平台，y 增加 40<br>否则：<br>&nbsp;&nbsp;广播「游戏结束」<br>下一跳 设为 1<br>得分 增加 1</div>
+    <p class="sub">碰到小球＝站上平台；没碰到＝掉下去，结束。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 平台</div>
+    <h1>平台自己往后长</h1>
+    <div class="code reveal">01 角色：重复执行<br>&nbsp;&nbsp;如果 下一跳 = 1：<br>&nbsp;&nbsp;&nbsp;&nbsp;克隆自己<br>&nbsp;&nbsp;&nbsp;&nbsp;面向 60 度<br>&nbsp;&nbsp;&nbsp;&nbsp;下一步位置 设为 随机 150 到 250<br>&nbsp;&nbsp;&nbsp;&nbsp;移动 下一步位置 步<br>&nbsp;&nbsp;&nbsp;&nbsp;换下一个造型<br>&nbsp;&nbsp;&nbsp;&nbsp;下一跳 设为 0</div>
+    <p class="sub">克隆体从右边出现，慢慢往左移；掉出屏幕就删掉。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 坑</div>
+    <h1>克隆体里别再「克隆自己」</h1>
+    <ul>
+      <li>克隆体又在克隆 → 一秒钟复制几百块，电脑卡死</li>
+      <li>随机距离太小 → 平台叠在一起，看不出跳了多远</li>
+      <li>忘了「下一跳 设为 0」→ 平台疯长，停不下来</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>三个最常见的坑</h1>
+    <ul class="reveal">
+      <li>v 和 vx 用反了：人往上飞，却不往右前进</li>
+      <li>变量没清零：一开局人就在飞，分数一直涨</li>
+      <li>判定放到起跳前：脚还没离地就「游戏结束」</li>
+    </ul>
+    <p class="sub">先自己找两分钟，再举手。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这四条</h1>
+    <ul>
+      <li>跳出去的轨迹是弧线，不是折线</li>
+      <li>落到小球上，分数 +1</li>
+      <li>跳空掉下去，弹出「游戏结束」</li>
+      <li>平台一块接一块从右边过来，玩得下去</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>抛物线＝往右匀速，往上减速，两个数一起改</li>
+      <li>游戏循环＝蓄力 → 起飞 → 落地判定 → 长下一块</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>原项目：Scratch《跳一跳》 by @zhuxuanyuop（project 376457004）</li>
+      <li>许可：CC BY-SA 2.0，课堂使用保留作者署名</li>
+      <li>本课件是第 2 课「真抛物线」；上节课为「蓄力起跳」</li>
+    </ul>
+  </section>
+
+  <div id="foot">跳一跳 第2课 · 真抛物线 · 周日 TurboWarp 中班 2026-12-13</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById('stage');
+const slides=[...document.querySelectorAll('.slide')];
+const pager=document.getElementById('pager');
+const hint=document.getElementById('hint');
+let i=0;
+
+function fit(){
+  const s=Math.min(innerWidth/1600,innerHeight/900);
+  stage.style.transform=`translate(-50%,-50%) scale(${s})`;
+}
+addEventListener('resize',fit); fit();
+
+function paint(){
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));
+  pager.textContent=(i+1)+' / '+slides.length;
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); }
+function reveal(){
+  const n=slides[i].querySelector('.reveal:not(.show)');
+  if(n) n.classList.add('show');
+  hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0;
+}
+addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();go(1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(-1)}
+  else if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}
+  else if(e.key==='a'||e.key==='A'){e.preventDefault();slides[i].querySelectorAll('.reveal').forEach(x=>x.classList.add('show'));hint.style.opacity=0}
+  else if(e.key==='Home'){i=0;paint()}
+  else if(e.key==='End'){i=slides.length-1;paint()}
+  else if(e.key==='f'||e.key==='F'){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+stage.addEventListener('click',reveal);
+
+let tx=0,ty=0;
+stage.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+  if(Math.abs(dx)>60 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+  else { reveal(); }
+  e.preventDefault();
+},{passive:false});
+paint();
+</script>
+</body>
+</html>
