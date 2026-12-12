@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
-<title>科创探究 · 3D打印新一轮第1课 卡扣电阻盒</title>
+<title>科创探究 · 3D打印新一轮第1课 翻盖收纳盒 · 转轴</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#1A1A1A;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
@@ -69,20 +69,19 @@
     <div class="bar"></div>
     <div class="cover-left">
       <div class="kicker">科创探究 · 3D 打印 · 新一轮 第 1 课</div>
-      <h1>卡扣电阻盒</h1>
-      <div class="sub">盒体 · 盖子 · 斜面卡扣<br>给电阻做一个小房子，扣上甩不掉</div>
+      <h1>翻盖收纳盒</h1>
+      <div class="sub">只学一个结构：转轴（合页）<br>盖子绕着一根轴转，翻开不掉</div>
     </div>
     <div class="cover-art">
       <svg viewBox="0 0 420 420" fill="none">
-        <rect x="92" y="196" width="236" height="128" rx="10" stroke="#BFD9DF" stroke-width="8"/>
-        <path d="M92 196 L122 166 H328 L358 196" stroke="#BFD9DF" stroke-width="8" stroke-linejoin="round"/>
-        <rect x="120" y="166" width="180" height="30" rx="6" stroke="#BFD9DF" stroke-width="6"/>
-        <rect x="82" y="120" width="256" height="46" rx="10" stroke="#BFD9DF" stroke-width="8"/>
-        <path d="M82 156 L110 166 M338 156 L330 166" stroke="#BFD9DF" stroke-width="6"/>
-        <circle cx="150" cy="244" r="9" stroke="#E36414" stroke-width="7"/>
-        <circle cx="270" cy="244" r="9" stroke="#E36414" stroke-width="7"/>
-        <path d="M150 253 V300 M270 253 V300" stroke="#E36414" stroke-width="7" stroke-linecap="round"/>
-        <path d="M210 146 l18 10 -18 10 z" fill="#E36414"/>
+        <rect x="80" y="230" width="260" height="120" rx="8" stroke="#BFD9DF" stroke-width="8"/>
+        <rect x="80" y="130" width="260" height="42" rx="8" stroke="#BFD9DF" stroke-width="8" transform="rotate(-22 80 230)"/>
+        <rect x="60" y="220" width="24" height="34" rx="4" stroke="#BFD9DF" stroke-width="6"/>
+        <rect x="336" y="220" width="24" height="34" rx="4" stroke="#BFD9DF" stroke-width="6"/>
+        <rect x="300" y="240" width="22" height="34" rx="4" stroke="#BFD9DF" stroke-width="6"/>
+        <line x1="150" y1="237" x2="150" y2="248" stroke="#E36414" stroke-width="7" stroke-linecap="round"/>
+        <circle cx="150" cy="258" r="9" stroke="#E36414" stroke-width="7"/>
+        <path d="M210 214 l22 -10 -4 22 z" fill="#E36414"/>
       </svg>
     </div>
   </section>
@@ -90,236 +89,204 @@
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">今天</div>
-    <h1>做三件事</h1>
+    <h1>做三件事，只学一个点</h1>
     <div class="cols">
-      <div class="card"><b>① 盒体</b>量着电阻定尺寸<br>里面掏空，留 2mm 壁</div>
-      <div class="card"><b>② 针脚孔</b>给电阻两条腿<br>留两个孔</div>
-      <div class="card"><b>③ 盖子</b>边上做斜面卡扣<br>扣上「咔哒」一声</div>
+      <div class="card"><b>① 盒体</b>先做一个长方盒<br>背面长出两个「耳朵」</div>
+      <div class="card"><b>② 盖子</b>背边伸出一条「舌头」<br>耳片和舌头都打孔</div>
+      <div class="card"><b>③ 插销</b>一根小圆棍当轴<br>穿过三个孔，盖子就能转</div>
     </div>
-    <p class="sub">做完的标准：电阻放得进、两条腿穿得过、盖子扣上倒过来甩不掉。</p>
+    <p class="sub">做完的标准：盖子翻开 90° 还连着盒子，合上能盖住，转起来不晃。</p>
+    <p class="hint">前面的卡扣今天不做，下次再装——今天先把「转」讲透。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">导入 · 先想一想</div>
-    <h1>三个问题</h1>
-    <div class="q"><span class="n">Q1</span>盒子和盖子，不用胶水怎么扣住？</div>
-    <div class="ans reveal">靠卡扣：盖边做斜面，压下去挤一下，过去后弹回来卡住。</div>
-    <div class="q"><span class="n">Q2</span>孔先开 6mm，为什么最后要改成 5.6mm？</div>
-    <div class="ans reveal">电阻的腿量出来约 5.4mm；孔做 5.6，比腿大 0.2，打印缩一点也穿得过。</div>
-    <div class="q"><span class="n">Q3</span>新物体怎么贴着零件的侧面长出来？</div>
-    <div class="ans reveal">先用「工作平面」贴到那个面上，再放新物体。</div>
+    <h1>不用胶水，盖子怎么一直连着？</h1>
+    <div class="q"><span class="n">Q1</span>门为什么能开能关，还不会掉下来？</div>
+    <div class="ans reveal">靠合页：两片铁片各钉在门和门框上，中间一根轴串起来，门就绕着轴转。</div>
+    <div class="q"><span class="n">Q2</span>我们的盒子，合页长在哪？</div>
+    <div class="ans reveal">盒背两个耳片，盖子背边一条舌头，插销把三块串起来——就是一套小合页。</div>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">知识点 ① · 先量再建</div>
-    <h1>尺寸不是猜的，是量出来的</h1>
+    <div class="kicker">看懂结构 · 三个零件</div>
+    <h1>谁长耳朵，谁长舌头，谁当轴</h1>
+    <table>
+      <tr><th>零件</th><th>上面有什么</th><th>作用</th></tr>
+      <tr><td>盒体</td><td>背面左右两个耳片，各一个孔</td><td>当合页的两片底座</td></tr>
+      <tr><td>盖子</td><td>背边中间一条舌片，一个孔</td><td>夹在两个耳片中间转</td></tr>
+      <tr><td>插销</td><td>一根 φ5 的圆棍，一头带小帽</td><td>穿过三个孔，当轴</td></tr>
+    </table>
+    <p class="sub">舌头夹在两个耳朵中间：两边各留 2mm，不碰耳朵，才转得顺。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ① · 同轴</div>
+    <h1>三个孔必须在同一条线上</h1>
     <ul>
-      <li>量电阻：长 <span class="num">66mm</span>，宽和两条腿的距离也量</li>
-      <li>腿先弯 90°，量弯好后的总长和腿距，别只量直的</li>
-      <li>盒内腔 = 电阻尺寸 + 2mm 余量（每头留 1mm）</li>
-      <li>长宽 = 内腔 + 2 × 壁厚；高 = 内腔高 + 底厚</li>
-      <li>例：电阻 66 → 内腔长 68 → 壁厚 2 → 盒外长 72</li>
+      <li>耳片一个在左、一个在右，高度要一样，孔心连起来是一条水平线</li>
+      <li>盖子舌片的孔，也要落在这一条线上</li>
+      <li>窍门：一根圆柱<b>同时穿过两个耳片</b>再挖孔，两个孔天然就在一条线上</li>
+      <li>用对齐工具把三块的中心线拉到同一条，别靠眼睛估</li>
     </ul>
-    <p class="hint">视频里也是先建小盒、量完发现 66mm 放不下，再把长度改大——量完再改，不丢人。</p>
+    <p class="hint">孔不在一条线上，插销就穿不进去——这是翻盖盒最常见的翻车点。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ② · 留缝</div>
+    <h1>孔比销大 0.4，才转得动</h1>
+    <div class="code">孔 φ5.4 ｜ 销 φ5.0 ｜ 单边 0.2mm</div>
+    <ul>
+      <li>0.2mm 的缝，相当于一张纸的厚度——能转，又不会太晃</li>
+      <li>太紧转不动：用砂纸磨孔，或换 5.4 的钻头修一下</li>
+      <li>太松乱晃：销上缠一圈胶带，或者孔改小 0.1 再打</li>
+      <li>打印出来孔会缩一点，所以先按 5.4 做</li>
+    </ul>
+    <p class="hint">这就是「配合」：轴和孔不是一样大，故意留一点缝。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ③ · 抬高</div>
+    <h1>轴要抬到盒口上方 4.5mm</h1>
+    <ul>
+      <li>轴和盒口齐平，盖子一转，背边就顶住盒口，翻不开</li>
+      <li>孔心比盒口高 4.5mm，盖子才有地方转</li>
+      <li>耳片往上长 11mm，孔心大致在中间偏上</li>
+      <li>先想「它转起来会不会撞」，再定位置</li>
+    </ul>
+    <p class="sub">轴的位子不是随便放的：要让盖子转一圈，背边不碰盒口。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">步骤 1 · 盒体</div>
-    <h1>先做一个带空腔的壳</h1>
+    <h1>先做一个长方盒</h1>
     <ul>
-      <li>拖立方体：宽 40mm（X）、长 72mm（Y）、高 15mm（Z）</li>
-      <li>拖四个竖着的角做圆角，半径约 <span class="num">1mm</span></li>
-      <li>四个角一样大，看起来才整齐</li>
+      <li>方块改成 <span class="num">140 × 60 × 35mm</span>（长 × 宽 × 高）</li>
+      <li>掏空：内腔 <span class="num">134 × 54 × 31</span>，底面留 4、四壁留 3</li>
+      <li>顶面对齐，内块设成「孔」，组合</li>
+      <li>从上面看，能看见空腔，盒口是开的</li>
     </ul>
-    <p class="sub">圆角就是把尖锐的直角磨圆一点，像桌角包边——不扎手，也更好看（常说的「倒角」）。</p>
+    <p class="hint">壁厚 3mm 才结实；太薄打出来软，太厚又浪费料。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">步骤 2 · 掏空盒体</div>
-    <h1>复制一个缩小，挖出内腔</h1>
+    <div class="kicker">步骤 2 · 两个耳片</div>
+    <h1>背面长两只「耳朵」，一起打孔</h1>
     <ul>
-      <li>复制盒体，长宽各缩 4mm（每边留 2mm 壁厚）</li>
-      <li>高度只缩 2mm，<b>顶面拖到和盒口齐平</b>：只留 2mm 底</li>
-      <li>缩小后的体块改成「孔」（界面按钮就叫「孔」）</li>
-      <li>长宽居中对齐 → 组合 → 内腔出现，盒口是开的</li>
+      <li>小方块 <span class="num">10 × 6 × 11</span>，贴在背板外侧</li>
+      <li>左右各一个，中心离中间 <span class="num">22mm</span>，高度一样</li>
+      <li>孔心比盒口高 <span class="num">4.5mm</span></li>
+      <li>圆柱 φ5.4，沿左右方向<b>一次打穿两个耳片</b></li>
     </ul>
-    <p class="hint">忘了留底会挖穿；顶面没对齐、居中放，盒口会被封死。复制用 Ctrl+D，或按住 Alt 拖一下。</p>
+    <p class="hint">两个耳朵必须对称、同高；一边高一边低，盖子会歪着转。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">知识点 ② · 间隙</div>
-    <h1>留一道缝，才装得进去</h1>
-    <div class="code">电阻腿约 φ5.4 → 孔做 φ5.6（直径大 0.2）</div>
+    <div class="kicker">步骤 3 · 盖子 + 舌片</div>
+    <h1>盖子背边长一条舌头，孔对上耳朵</h1>
     <ul>
-      <li>φ 读作「直径」；打印出来孔会缩小一点</li>
-      <li>直径留 <span class="num">0.2mm</span>（约每边 0.1），腿才穿得进，又不晃</li>
-      <li>卡扣、盖子槽，都按这个思路留缝</li>
+      <li>盖板 <span class="num">140 × 60 × 5mm</span></li>
+      <li>背边中间加舌片 <span class="num">30 × 14 × 9</span></li>
+      <li>舌片开孔 φ5.4，和耳片孔同一条线</li>
+      <li>舌片两边各留 2mm，夹进去不碰耳朵</li>
     </ul>
-    <p class="hint">太紧塞不进 → 孔放大 0.2；太松会晃 → 缩小 0.2。</p>
+    <p class="hint">舌片太厚塞不进两个耳朵之间；太薄会晃。按 2mm 缝留。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">步骤 3 · 针脚孔</div>
-    <h1>两根圆柱，挖出两个孔</h1>
+    <div class="kicker">步骤 4 · 插销</div>
+    <h1>一根小圆棍，把三块串起来</h1>
     <ul>
-      <li>拖圆柱：直径 6mm、高 20mm 以上（比盒子高，保证上下穿透）</li>
-      <li>照量好的腿距放，左右对称，孔离端壁至少 2mm（不然切穿）</li>
-      <li>把圆柱改成 <span class="num">φ5.6</span>（比腿大 0.2），再改成「孔」</li>
-      <li>两根圆柱一起选中，和盒体对齐后再组合</li>
+      <li>圆柱：直径 <span class="num">5mm</span>、长 <span class="num">56mm</span>，沿左右方向</li>
+      <li>一头加个小帽（直径 8mm），防止掉出来</li>
+      <li>另一头倒角 0.5mm，好插</li>
+      <li>打印时竖着放，强度更好</li>
     </ul>
-    <p class="hint">只选一根圆柱点「居中」，它会跑到盒子正中间；两根要一起选。</p>
+    <p class="sub">插销就是「轴」。轴上带帽，转的时候不会自己滑出去。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">步骤 4 · 盖子</div>
-    <h1>盖子 = 大盒子挖一个大槽</h1>
+    <div class="kicker">步骤 5 · 装配</div>
+    <h1>先对孔，再穿销，最后试转</h1>
     <ul>
-      <li>盖内槽：每边比盒体外大 0.2mm，深 5mm，壁和顶各留 2mm</li>
-      <li>例：盒外 40×72 → 盖内 40.4×72.4，盖外 44.4×76.4，高 7mm</li>
-      <li>挖槽的体块，<b>底面和盖子底面齐平</b>，往上挖 5mm</li>
-      <li>盖上试：能套住、能拔下；先别要求扣紧，卡扣还没做</li>
+      <li>盖子舌片夹进两个耳片中间</li>
+      <li>插销从左往右推到底，小帽留在外面</li>
+      <li>翻开 90°，看背边会不会撞盒口</li>
+      <li>合上，看盖子能不能盖住盒口、有没有翘边</li>
     </ul>
-    <p class="hint">盖子和盒体是两个零件，最后分开打，不是粘在一起。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">知识点 ③ · 斜面卡扣</div>
-    <h1>一个斜坡，让盖子「咔哒」扣住</h1>
-    <ul>
-      <li>斜面 = 斜着切出来的一条边，像门口的斜坡</li>
-      <li>压下去：盖子的边被挤开一点，过去后弹回来，卡住</li>
-      <li>视频里的两段角度：<span class="num">22° + 13° = 35°</span>（从上面看）</li>
-      <li>咬进去 <span class="num">0.5mm</span> 就够，再留 0.2mm 给塑料弹</li>
-    </ul>
-    <p class="hint">太深扣不上，太浅会松——先按 0.5mm 试，紧了浅一点、松了深一点。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">步骤 5 · 做卡扣</div>
-    <h1>先做一边，试扣，再镜像</h1>
-    <ul>
-      <li>拖一个薄立方体，从上面看转到 <span class="num">35°</span>，放到盖子内侧边</li>
-      <li>这块斜立方体改成「孔」，和盖子组合 → 挖出斜面槽</li>
-      <li>盒口对应位置做凸边，扣上正好咬住</li>
-      <li>一边试成了，再复制到对面，两边对称</li>
-    </ul>
-    <p class="sub">不对称就一边紧一边松，扣上会歪。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">步骤 6 · 工作平面</div>
-    <h1>想在哪面长，就把桌面贴哪面</h1>
-    <ul>
-      <li>按 W（或点「工作平面」工具），再点零件的侧面</li>
-      <li>网格贴到那个面上 → 新物体就贴着这个面长</li>
-      <li>在侧面打孔、挖槽，都靠它</li>
-      <li>用完把工作平面拖回桌面，别让它一直挂着</li>
-    </ul>
-    <p class="sub">工作平面＝贴在零件表面的一张「隐形桌面」。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">步骤 7 · 对齐与检查</div>
-    <h1>对齐、透视、组合</h1>
-    <ul>
-      <li>对齐工具：中心对中心、边对边</li>
-      <li>切到「透视」（转着看立体），绕一圈查「穿模」</li>
-      <li>穿模＝两个零件互相插进去，打出来会打架</li>
-      <li>盒体自己组合、盖子自己组合——两个零件千万别合成一个</li>
-    </ul>
+    <p class="hint">转不动别硬掰：先查三个孔是不是一条线，再用砂纸磨孔。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">尺寸表</div>
-    <h1>记住这几个数</h1>
+    <h1>记住这几组数</h1>
     <table>
       <tr><th>部位</th><th>尺寸</th><th>说明</th></tr>
-      <tr><td>盒内腔长</td><td class="c">68mm</td><td>电阻 66，每头留 1mm</td></tr>
-      <tr><td>盒外尺寸</td><td class="c">40×72×15</td><td>宽×长×高（示例）</td></tr>
-      <tr><td>壁厚</td><td class="c">2mm</td><td>底面也要留</td></tr>
-      <tr><td>针脚孔</td><td class="c">φ5.6</td><td>电阻腿约 5.4，直径留 0.2</td></tr>
-      <tr><td>盖内槽</td><td class="c">盒外 +0.2/边</td><td>槽深 5mm</td></tr>
-      <tr><td>卡扣斜面</td><td class="c">35°</td><td>咬入 0.5，留 0.2 弹性</td></tr>
+      <tr><td>盒体</td><td class="c">140×60×35</td><td>内腔 134×54×31</td></tr>
+      <tr><td>耳片</td><td class="c">10×6×11</td><td>左右各一，中心距中间 22</td></tr>
+      <tr><td>孔心高度</td><td class="c">盒口 +4.5</td><td>轴抬起来，盖子才转得开</td></tr>
+      <tr><td>轴孔 / 插销</td><td class="c">φ5.4 / φ5.0</td><td>单边 0.2mm 缝</td></tr>
+      <tr><td>盖子 / 舌片</td><td class="c">140×60×5 / 30×14×9</td><td>舌片两边各留 2mm</td></tr>
+      <tr><td>插销长度</td><td class="c">56mm</td><td>一头小帽，一头倒角</td></tr>
     </table>
-    <p class="sub">电阻不是 66mm？只改盒长、盖长：盒长 = 电阻长 + 6mm，盖长 = 盒长 + 4.4mm。壁厚、间隙、孔径按实测，别乱缩。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">试打前检查</div>
-    <h1>五条都过了才算完成</h1>
-    <ul>
-      <li>电阻放得进，盖子盖得上</li>
-      <li>两条腿穿得过孔，不晃不卡</li>
-      <li>盖子扣上「咔哒」，倒过来甩不掉</li>
-      <li>切透视检查，没有穿模</li>
-      <li>盒体和盖子分开导出 STL</li>
-    </ul>
-    <p class="hint">先打一套（盒 + 盖），拿电阻试孔、试扣合，再批量打——不然打一堆全都不合适。</p>
-  </section>
-
-  <section class="slide pad">
-    <div class="bar"></div>
-    <div class="kicker">导出</div>
-    <h1>导出两个文件</h1>
-    <ul>
-      <li>单独选中盒体 → 导出 → STL → 命名「盒体-你的名字」</li>
-      <li>单独选中盖子 → 导出 → STL → 命名「盖子-你的名字」</li>
-      <li>导出前看：模型躺平、底面贴桌面、没有悬空</li>
-      <li>STL 就是打印机能读的模型文件</li>
-    </ul>
-    <p class="hint">两个零件分开导出，别两个一起选、一起导。</p>
+    <p class="sub">盒子尺寸变了，耳朵、舌头、销的长度跟着按比例改，0.2mm 的缝不变。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">常见问题</div>
-    <h1>扣不上、装不进，先看这里</h1>
+    <h1>转不动、穿不进，先看这里</h1>
     <table>
       <tr><th>现象</th><th>怎么办</th></tr>
-      <tr><td>电阻腿塞不进</td><td>孔再放大 0.2mm 重新挖</td></tr>
-      <tr><td>盖子太紧套不上</td><td>盖内槽每边再放大 0.2mm</td></tr>
-      <tr><td>盖子太松会掉</td><td>盖内槽缩小 0.2，或卡扣咬深一点</td></tr>
-      <tr><td>扣不上</td><td>卡扣斜面浅一点，先咬 0.3mm 试</td></tr>
-      <tr><td>壁太薄打出来软</td><td>外尺寸加大，壁厚做到 2mm，内腔别变小</td></tr>
+      <tr><td>插销穿不进</td><td>三个孔没同轴：重画一根圆柱穿过两个耳朵再挖</td></tr>
+      <tr><td>盖子转不动</td><td>孔小了：砂纸磨孔，或孔放大 0.1</td></tr>
+      <tr><td>盖子乱晃</td><td>孔大了：销缠一圈胶带，或换粗 0.2 的销</td></tr>
+      <tr><td>翻开顶住盒口</td><td>轴太低：孔心再抬高 1～2mm</td></tr>
+      <tr><td>舌片塞不进耳朵之间</td><td>舌片两边各多留 0.5mm 缝</td></tr>
     </table>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">收尾 · 三个问题</div>
-    <h1>今天学的三件事</h1>
-    <div class="q"><span class="n">Q1</span>为什么要留间隙？</div>
-    <div class="ans reveal">打印会胀、孔会变小；每边留 0.2mm，才装得进又不晃。</div>
-    <div class="q"><span class="n">Q2</span>卡扣为什么能扣住，又打得开？</div>
-    <div class="ans reveal">斜面把塑料挤弯一点，过去后弹回来卡住；开盖是掀开、掰开，别往下压。</div>
-    <div class="q"><span class="n">Q3</span>工作平面是干什么的？</div>
-    <div class="ans reveal">贴在零件表面的一张「隐形桌面」，让新物体贴着那个面长。</div>
+    <div class="kicker">下课前检查</div>
+    <h1>五条都过了才算完成</h1>
+    <ul>
+      <li>三个孔在同一条线上，插销能一次穿过</li>
+      <li>盖子翻开 90°，还连着盒子、不掉</li>
+      <li>合上能盖住盒口，四边不翘</li>
+      <li>转起来不晃、不卡</li>
+      <li>盒体、盖子、插销分开导出 STL，拍照</li>
+    </ul>
+    <p class="hint">先打一套试装，合适了再批量——别一上来打一堆。</p>
   </section>
 
   <section class="slide pad">
     <div class="bar"></div>
-    <div class="kicker">下一站</div>
-    <h1>以后还会学 Fusion 360</h1>
-    <p class="sub" style="font-size:34px">视频里作者提到：到 Fusion 360，先画二维草图，再拉伸成三维，不用像今天这样来回改尺寸。</p>
-    <p class="sub">今天先把 Tinkercad 的「量、挖、对、合」练熟，换软件只是换个工具。</p>
+    <div class="kicker">收尾 · 三个问题</div>
+    <h1>今天只学一件事：转轴</h1>
+    <div class="q"><span class="n">Q1</span>为什么三个孔必须在一条线上？</div>
+    <div class="ans reveal">不在一条线，插销穿不过去；穿过去了也转不动，会卡死。</div>
+    <div class="q"><span class="n">Q2</span>孔为什么比销大 0.4mm？</div>
+    <div class="ans reveal">留 0.2mm 的缝，才转得动；完全一样大，打印出来就卡住了。</div>
+    <div class="q"><span class="n">Q3</span>轴为什么要抬到盒口上面？</div>
+    <div class="ans reveal">和盒口齐平，盖子一转就顶住盒口；抬高 4.5mm，盖子才翻得开。</div>
+    <p class="sub" style="font-size:30px;margin-top:18px">下节预告：盒子前面再加一个卡扣——盖子合上「咔」一声锁住。</p>
   </section>
 
   <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
   <div id="rotate" onclick="this.dataset.off=1;this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
-  <div id="foot">科创探究 · 3D打印新一轮第1课 · 卡扣电阻盒 · 2026-12-12</div>
+  <div id="foot">科创探究 · 3D打印新一轮第1课 · 翻盖收纳盒 · 转轴 · 2026-12-12</div>
   <a id="home" href="index.html"><i></i></a>
   <div id="hint">空格 揭晓</div>
   <div id="pager"></div>
