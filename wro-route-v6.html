@@ -150,6 +150,13 @@
         </g>
         <rect x="512" y="350" width="22" height="13" fill="#8D6E63"/>
         <text x="523" y="345" text-anchor="middle" font-size="9" fill="#4E342E">船屋</text>
+        <!-- 随机指示器（湖泊与场地边界之间；白→浅蓝区，蓝→深蓝区） -->
+        <g transform="translate(432 424)">
+          <circle r="8" fill="#fff" stroke="#374151" stroke-width="1.5"/>
+          <path d="M0 0 L5 -4" stroke="#111827" stroke-width="2.2" stroke-linecap="round"/>
+          <circle r="1.6" fill="#111827"/>
+          <text x="0" y="17" text-anchor="middle" font-size="8" fill="#374151">随机指示器：白→浅蓝 / 蓝→深蓝</text>
+        </g>
 
         <defs>
           <marker id="aL" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3.5" markerHeight="3.5"><path d="M0 0 L10 5 L0 10 z" fill="#3B6FB6"/></marker>
@@ -190,9 +197,9 @@
         <g transform="translate(196 315) rotate(153)"><rect x="-11" y="-7" width="22" height="14" rx="2" fill="#D64545"/><path d="M11 0 L19 -5 L19 5 z" fill="#7A2020"/></g>
         <circle cx="158" cy="344" r="12" fill="#D64545"/><text x="158" y="349" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">6</text>
 
-        <!-- ⑦ 吴→船屋→吴 -->
-        <path d="M560 360 L538 360" fill="none" stroke="#3E8E55" stroke-width="4" marker-end="url(#aR)"/>
-        <path d="M538 360 L560 360" fill="none" stroke="#3E8E55" stroke-width="2.2" stroke-dasharray="7 6" opacity=".7"/>
+        <!-- ⑦ 吴→船屋→湖泊指定区（看指示器） -->
+        <path d="M566 352 L492 350" fill="none" stroke="#3E8E55" stroke-width="4" marker-end="url(#aR)"/>
+        <path d="M492 350 L566 352" fill="none" stroke="#3E8E55" stroke-width="2.2" stroke-dasharray="7 6" opacity=".7"/>
         <circle cx="548" cy="330" r="12" fill="#3E8E55"/><text x="548" y="335" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">7</text>
 
         <!-- ⑧ 吴→闸1→吴（贴溪流） -->
@@ -264,7 +271,7 @@
     <tr><td class="n L">4</td><td class="r">万→石柱→万</td><td class="a">伸臂勾住石柱、倒车带回、石柱保持直立</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
     <tr><td class="n L">5</td><td class="r">万→博物馆</td><td class="a">带珍宝直进中央博物馆停靠圈</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
     <tr><td class="n G">6</td><td class="r">奖→奇</td><td class="a">从奖杯出发，直线推回奇琴伊察安全区；奖杯保持直立</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
-    <tr><td class="n R">7</td><td class="r">吴→船屋→吴</td><td class="a">出发到船屋，推船/靠船后原路回吴哥窟</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
+    <tr><td class="n R">7</td><td class="r">吴→船屋→湖</td><td class="a">看指示器：白→浅蓝区、蓝→深蓝区；把船屋推进指定区（接触10分，完全进入15分）</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
     <tr><td class="n R">8</td><td class="r">吴→闸1→吴</td><td class="a">贴溪边上行，把下方水闸（洋红块）推离水道，原路回</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
     <tr><td class="n R">9</td><td class="r">吴→舒</td><td class="a">贴最右边线直上，到舒什塔尔安全区停</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
     <tr><td class="n R">10(A)</td><td class="r">舒→闸2→舒</td><td class="a">把上方水闸推离水道，原路回；区内水车不能碰</td><td class="t"></td><td class="p"></td><td class="k">□ □ □</td></tr>
