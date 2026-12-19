@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>切水果 第2课 · 果汁、炸弹、胜负界面</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:40px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:36px;line-height:1.45;color:#1F2937;margin-bottom:24px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:36px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:32px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Microsoft YaHei","Courier New",monospace;font-size:27px;line-height:1.6;
+    background:#0B121A;border-radius:12px;padding:24px 34px;color:#D7E3EA;white-space:pre-wrap}
+
+  .cols{display:flex;gap:30px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:26px 28px;
+    font-size:30px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:28px;margin-bottom:10px}
+
+  .sub{font-size:31px;color:#6B7280;line-height:1.5;margin-top:14px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:28px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:800px}
+  .cover-art{width:420px;height:420px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 第 2 课</div>
+      <h1>切水果</h1>
+      <div class="sub">切出果汁 · 炸弹扣命 · 开始 / 胜利 / 失败<br>2026-12-20 · 周日 · 中班</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <path d="M80 340 Q 200 200 330 90" stroke="#E36414" stroke-width="10"
+          stroke-linecap="round" opacity=".9"/>
+        <circle cx="120" cy="120" r="34" fill="#FFFFFF" opacity=".95"/>
+        <circle cx="190" cy="70" r="26" fill="#FFFFFF" opacity=".7"/>
+        <circle cx="300" cy="150" r="30" fill="#FFFFFF" opacity=".85"/>
+        <circle cx="250" cy="240" r="14" fill="#E36414" opacity=".8"/>
+        <circle cx="170" cy="260" r="10" fill="#E36414" opacity=".6"/>
+        <circle cx="330" cy="240" r="16" fill="#0F4C5C" opacity=".5"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>今天做四件事</h1>
+    <ul>
+      <li>切中水果，溅出<b>果汁</b></li>
+      <li>加<b>炸弹</b>：切到扣命</li>
+      <li><b>复制</b>其余水果，每种调自己的速度</li>
+      <li>做出<b>开始 / 胜利 / 失败</b>三个界面</li>
+    </ul>
+    <p class="hint">上节做到：刀跟鼠标、水果飞起落下、切中加分。今天把它拼成一个完整的游戏。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复习</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>克隆体是什么？</div>
+    <div class="ans reveal">本体用「克隆自己」生出来的复制品，每个可以各飞各的。</div>
+    <div class="q"><span class="n">Q2</span>水果为什么先往上飞、再掉下来？</div>
+    <div class="ans reveal">速度先正后负：y 一直加速度，速度每 0.1 秒减 5。</div>
+    <div class="q"><span class="n">Q3</span>怎样才算「切中」？</div>
+    <div class="ans reveal">水果碰到鼠标，并且鼠标正按着（碰到刀）。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>水果被切开以后，怎么「噗」地溅出果汁？</h1>
+    <p class="sub">先想一想：水果切中那一刻，只有一个「切开」造型，果汁从哪来？</p>
+    <div class="hint reveal">提示：水果切中时可以喊一声——听到的角色都来反应。</div>
+    <div class="ans reveal">切开时用「广播」喊一句「西瓜汁」，果汁角色听到后在水果的位置显示出来，再慢慢变透明消失。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">拆解</div>
+    <h1>今天加四个部件</h1>
+    <div class="cols">
+      <div class="card"><b>果汁</b>收到广播就显示，变淡消失</div>
+      <div class="card"><b>炸弹</b>切到扣生命值</div>
+      <div class="card"><b>更多水果</b>复制角色，各自调速度</div>
+      <div class="card"><b>三个界面</b>开始、胜利、失败</div>
+    </div>
+    <p class="sub">每加一个部件都先自己跑一遍，再进下一个。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 果汁</div>
+    <h1>水果先广播，果汁再出现</h1>
+    <div class="code reveal">西瓜（切中时）：
+  换成「切开」造型
+  广播「water melon juice」
+
+果汁（当接收到「water melon juice」）：
+  换成「西瓜汁」造型
+  移到「西瓜」的位置
+  显示 · 播放声音
+  虚像特效设为 0
+  重复执行 20 次：
+    虚像增加 5 · 等待 0.05 秒
+  隐藏</div>
+    <p class="sub">虚像从 0 加到 100，果汁就渐渐变透明；最后隐藏，等下一次广播。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 1 · 原理</div>
+    <h1>为什么要用广播？</h1>
+    <div class="q"><span class="n">Q</span>把果汁的程序直接写在水果里，行不行？</div>
+    <div class="ans reveal">不行。一个水果被切一次，要同时让切开的造型、果汁、加分都发生；广播＝水果只管喊「我切开了」，谁来反应各管各的。</div>
+    <p class="sub">程序越小越好改：水果不用知道果汁怎么做。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 炸弹</div>
+    <h1>切到炸弹，扣生命值</h1>
+    <div class="code reveal">绿旗被点击：
+  隐藏 · 等待 3 秒 · 克隆自己
+
+当作为克隆体启动：
+  换成「炸弹」造型 · 显示
+  bomb 设为 22
+  重复执行：
+    如果 碰到鼠标 并且 按下鼠标：
+      生命值 减少 3
+      背景闪一下，0.5 秒后换回来
+      广播「bomb」
+      删除这个克隆体
+    否则：
+      y 增加 bomb
+      右转 10 度
+      bomb 减少 3 · 等待 0.1 秒</div>
+    <p class="sub">炸弹和水果用一样的「飞起→落下」，只是切中的结果不同。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 2 · 想清楚</div>
+    <h1>切到炸弹，分数会怎样？</h1>
+    <div class="q"><span class="n">Q1</span>切到炸弹，得分加吗？</div>
+    <div class="ans reveal">不加。炸弹不是水果，切到只扣生命值（减少 3）。</div>
+    <div class="q"><span class="n">Q2</span>炸弹掉出屏幕也要删掉吗？</div>
+    <div class="ans reveal">要。不然炸弹克隆体会越积越多，越玩越卡。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 3 · 更多水果</div>
+    <h1>做一种，复制出四种</h1>
+    <ul>
+      <li>先把「西瓜」整个做完、跑通</li>
+      <li>右键角色 → <b>复制</b>，改名、换造型</li>
+      <li>每种水果一个自己的速度变量：<span style="font-family:Consolas,monospace">watermelon / 水蜜桃速度 / pear / strawberry</span></li>
+      <li>调参：先试 28；太快接不住就调小，飞太低就调大，<b>一次只改一个数</b></li>
+    </ul>
+    <p class="hint">为什么不用同一个「速度」变量？一改全改，没法单独调一种水果。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 三个界面</div>
+    <h1>开始、胜利、失败</h1>
+    <div class="code reveal">绿旗被点击：
+  得分 设为 0
+  生命值 设为 5
+  换成「背景」背景
+  「准备」角色显示 0.6 秒 → 游戏开始
+
+重复执行（每时每刻检查）：
+  如果 得分 &gt; 35：
+    换成「胜利」背景 · 停止全部
+  如果 生命值 &lt; 0：
+    换成「失败」背景 · 停止全部</div>
+    <p class="sub">「准备」角色负责喊开始：藏起来 → 移到中间 → 显示 0.6 秒 → 再藏起来。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 4 · 坑</div>
+    <h1>绿旗时为什么要重新设得分和生命值？</h1>
+    <div class="q"><span class="n">Q</span>不放「得分设为 0、生命值设为 5」会怎样？</div>
+    <div class="ans reveal">上一局的分数和命会留下来，第二局一开始就快赢或快输了。</div>
+    <p class="sub">胜利 / 失败后一定要「停止全部」，不然游戏还在后台继续跑。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试</div>
+    <h1>三个最常见的坑</h1>
+    <ul class="reveal">
+      <li>果汁显示出来不隐藏：一直停在屏幕上，越堆越多</li>
+      <li>得分 / 生命没在绿旗清零：上一局的分数带过来</li>
+      <li>胜利后没「停止全部」：游戏还在跑，分数还在涨</li>
+    </ul>
+    <p class="sub">先自己找两分钟，再举手。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这四条</h1>
+    <ul>
+      <li>切中水果溅出果汁，果汁会自己变淡消失</li>
+      <li>切到炸弹扣生命值，炸弹会自己落下删除</li>
+      <li>四种水果都在飞，每种速度能单独调</li>
+      <li>开始、胜利、失败三个界面都能出现，出现后游戏停止</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>广播 = 一个角色喊一声，听到的角色各自反应</li>
+      <li>游戏要有头有尾：开始先清零，赢了输了就停止全部</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>原项目：Scratch《切水果游戏 7.1.1》 by @CrystalBlueHK（project 523079192）</li>
+      <li>许可：课堂使用保留作者署名</li>
+      <li>本课沿用上节同一个程序，接着补完果汁、炸弹、其余水果与三个界面</li>
+    </ul>
+  </section>
+
+  <div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+  <div id="rotate" onclick="this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">切水果 第2课 · 果汁、炸弹、胜负界面 · 周日 TurboWarp 中班 2026-12-20</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById("stage"),slides=[...document.querySelectorAll(".slide")],pager=document.getElementById("pager"),hint=document.getElementById("hint");
+let i=0;
+function viewSize(){const v=window.visualViewport;const w=Math.min(innerWidth,v?v.width:innerWidth,screen.width||innerWidth);const h=Math.min(innerHeight,v?v.height:innerHeight,screen.height||innerHeight);return {w,h}}
+function paint(){slides.forEach((s,k)=>s.classList.toggle("on",k===i));slides[i].querySelectorAll(".reveal").forEach(e=>e.classList.remove("show"));pager.textContent=(i+1)+" / "+slides.length;hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));paint()}
+function reveal(){const r=[...slides[i].querySelectorAll(".reveal")].find(x=>!x.classList.contains("show"));if(r){r.classList.add("show");hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}else go(i+1)}
+function fit(){const {w,h}=viewSize();stage.style.transform="translate(-50%,-50%) scale("+Math.min(w/1600,h/900)+")";const rot=document.getElementById("rotate");if(rot)rot.style.display=(h>w&&w<=1000)?"flex":"none"}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
+if(window.visualViewport){visualViewport.addEventListener("resize",fit);visualViewport.addEventListener("scroll",fit)}
+fit();paint();
+addEventListener("keydown",function(e){
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(i+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(i-1)}
+ else if(e.key===" "||e.key==="Enter"){e.preventDefault();reveal()}
+ else if(e.key==="a"||e.key==="A"){e.preventDefault();slides[i].querySelectorAll(".reveal").forEach(x=>x.classList.add("show"));hint.style.opacity=0}
+ else if(e.key==="Home"){i=0;paint()}
+ else if(e.key==="End"){i=slides.length-1;paint()}
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener("click",function(e){if(Date.now()-_lastTouch<600)return;if(e.clientX>innerWidth*0.6)go(i+1);else if(e.clientX<innerWidth*0.4)go(i-1);else reveal()});
+let _sx=0,_sy=0;
+stage.addEventListener("touchstart",function(e){const t=e.touches[0];_sx=t.clientX;_sy=t.clientY},{passive:true});
+stage.addEventListener("touchend",function(e){_lastTouch=Date.now();const t=e.changedTouches[0],dx=t.clientX-_sx,dy=t.clientY-_sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1)}else{reveal()}},{passive:true});
+document.getElementById("prev").onclick=function(){go(i-1)};
+document.getElementById("next").onclick=function(){go(i+1)};
+</script>
+</body>
+</html>
