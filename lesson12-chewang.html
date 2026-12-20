@@ -130,7 +130,7 @@ Valon机器人 以 100 速度 前进
 <script>
 const stage=document.getElementById('stage'),slides=[...document.querySelectorAll('.slide')],pager=document.getElementById('pager'),hint=document.getElementById('hint');
 let i=0;
-function viewSize(){const v=window.visualViewport;return{w:Math.min(innerWidth,v?v.width:innerWidth,screen.width||innerWidth),h:Math.min(innerHeight,v?v.height:innerHeight,screen.height||innerHeight)}}
+function viewSize(){return {w:innerWidth,h:innerHeight}}
 function fit(){const{w,h}=viewSize();const s=Math.min(w/1600,h/900);stage.style.transform='translate(-50%,-50%) scale('+s+')';const rot=document.getElementById('rotate');if(rot)rot.style.display=(!rot.dataset.off&&h>w&&w<=1000)?'flex':'none'}
 function paint(){slides.forEach((s,k)=>s.classList.toggle('on',k===i));slides[i].querySelectorAll('.reveal').forEach(e=>e.classList.remove('show'));pager.textContent=(i+1)+' / '+slides.length;hint.style.opacity=slides[i].querySelector('.reveal:not(.show)')?1:0}
 function go(d){i=Math.max(0,Math.min(slides.length-1,i+d));paint()}
