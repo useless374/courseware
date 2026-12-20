@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>宝可梦捕捉 · TurboWarp 一对一</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:40px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:36px;line-height:1.45;color:#1F2937;margin-bottom:24px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:36px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:32px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Microsoft YaHei","Courier New",monospace;font-size:27px;line-height:1.6;
+    background:#0B121A;border-radius:12px;padding:24px 34px;color:#D7E3EA;white-space:pre-wrap}
+
+  .cols{display:flex;gap:30px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:26px 28px;
+    font-size:30px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:28px;margin-bottom:10px}
+
+  .sub{font-size:31px;color:#6B7280;line-height:1.5;margin-top:14px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:28px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:800px}
+  .cover-art{width:420px;height:420px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 图形化编程 · 一对一</div>
+      <h1>宝可梦捕捉</h1>
+      <div class="sub">点屏幕扔精灵球 · 抓到宝可梦 level+1 · 抓满 10 只就赢<br>2026-12-20 · 周日 09:00</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <circle cx="210" cy="210" r="120" stroke="#FFFFFF" stroke-width="10" opacity=".9"/>
+        <path d="M90 210 H330" stroke="#FFFFFF" stroke-width="10"/>
+        <circle cx="210" cy="210" r="34" fill="#FFFFFF"/>
+        <circle cx="210" cy="210" r="16" fill="#0F4C5C"/>
+        <circle cx="70" cy="90" r="18" fill="#E36414" opacity=".9"/>
+        <circle cx="350" cy="120" r="12" fill="#FFFFFF" opacity=".6"/>
+        <circle cx="330" cy="330" r="20" fill="#FFFFFF" opacity=".8"/>
+        <circle cx="90" cy="320" r="12" fill="#E36414" opacity=".6"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>今天做四件事</h1>
+    <ul>
+      <li>点一下屏幕，<b>标题画面</b>消失、游戏开始</li>
+      <li>点哪儿，<b>精灵球</b>就滑到哪儿</li>
+      <li>球碰到宝可梦就算<b>抓到</b>：level 加一，换下一只</li>
+      <li>抓满 <b>10 只</b>，胜利画面出现</li>
+    </ul>
+    <p class="hint">今天的程序是 Scratch 上的《宝可梦捕捉》，我们一格一格读懂它，再自己改得更好玩。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">热身</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>鼠标点在屏幕的哪儿，程序怎么知道？</div>
+    <div class="ans reveal">用侦测里的「鼠标的 x 坐标」「鼠标的 y 坐标」，两个数合起来就是鼠标的位置。</div>
+    <div class="q"><span class="n">Q2</span>「等待直到」和「重复执行」有什么不一样？</div>
+    <div class="ans reveal">「等待直到」是停在这一格不动，条件变真了才往下走；「重复执行」是一圈一圈不停循环。</div>
+    <div class="q"><span class="n">Q3</span>广播是做什么的？</div>
+    <div class="ans reveal">一个角色喊一声，听到这句广播的角色各自开始自己的脚本，像下课时喊一声「放学」。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入</div>
+    <h1>球为什么要「滑」过去，不能直接出现在那？</h1>
+    <p class="sub">先想一想：刷一下球直接怼到鼠标那儿，和球飞过去，看起来差在哪？</p>
+    <div class="hint reveal">提示：用「移到 x y」是瞬移；有一格积木是慢慢移动过去的。</div>
+    <div class="ans reveal">用「在几秒内滑行到 x、y」，球才会飞过去；直接「移到」鼠标那里看着像闪现，看不出是在扔球。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">看懂这个游戏</div>
+    <h1>七个角色，各管一摊</h1>
+    <div class="cols">
+      <div class="card"><b>标题 / 小智</b>开场画面，点一下以后就躲起来</div>
+      <div class="card"><b>宝可梦</b>10 个造型，抓走一只就换下一只</div>
+      <div class="card"><b>精灵球</b>从固定的起点，滑向你点的地方</div>
+    </div>
+    <div class="cols">
+      <div class="card"><b>Caught</b>抓到时的提示画面</div>
+      <div class="card"><b>Fail</b>没抓到时的提示画面</div>
+      <div class="card"><b>Win</b>抓满 10 只时的胜利画面</div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">变量</div>
+    <h1>两个数字要一直记着</h1>
+    <ul>
+      <li><b>level</b>：现在抓到第几只了，一开始是 0</li>
+      <li><b>Fails</b>：空了几次，一开始是 0</li>
+    </ul>
+    <p class="hint">舞台左上角会一直显示这两个数字——你每点一次，它们就会变。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 1</div>
+    <h1>点一下鼠标，游戏才开始</h1>
+    <ul>
+      <li>绿旗点下去：标题和小智 <b>显示</b>出来</li>
+      <li>先等到鼠标 <b>松开</b>，再等到鼠标 <b>按下</b></li>
+      <li>这时候让标题和小智 <b>隐藏</b></li>
+    </ul>
+    <p class="hint">为什么要先等松开？因为点绿旗时鼠标正按着，不先等松开就会立刻误判成「开始」。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 2</div>
+    <h1>点哪儿，球就飞到哪儿</h1>
+    <ul>
+      <li>小智那边喊一声广播 <b>pokeball</b></li>
+      <li>球听到以后：先移到<b>固定起点</b>、显示出来</li>
+      <li>再用「在几秒内<b>滑行到 x、y</b>」，坐标填鼠标的 x 和 y</li>
+    </ul>
+    <p class="hint">试试看：滑行的时间填很短和填比较长，手感有什么不一样？</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 3</div>
+    <h1>到底抓没抓到？一条判断分两条路</h1>
+    <ul>
+      <li>球滑到终点后，用「如果…那么…否则」判断：</li>
+      <li>如果 <b>碰到 宝可梦</b> → 广播 <b>Caught</b></li>
+      <li>否则 → 广播 <b>Fail</b>，并且 Fails 加 1</li>
+    </ul>
+    <p class="hint">如果…那么…否则 = 两条岔路：条件成真走第一条，不成走第二条。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 4</div>
+    <h1>抓到了以后发生什么</h1>
+    <ul>
+      <li>宝可梦听到 <b>Caught</b>：换成下一个造型（下一只出现）</li>
+      <li>小智那边听到 <b>Caught</b>：level 加 1</li>
+      <li>然后判断：如果 <b>level = 10</b> → 广播 <b>you won</b>，并停止全部脚本</li>
+    </ul>
+    <p class="hint">注意顺序：先加 1，再判断是不是等于 10——不然第 10 只抓完不会出胜利。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 5</div>
+    <h1>三个提示画面</h1>
+    <ul>
+      <li>Caught 收到 Caught：显示一会儿，再隐藏</li>
+      <li>Fail 收到 Fail：显示一会儿，再隐藏</li>
+      <li>Win 收到 you won：显示出来，停在这里</li>
+    </ul>
+    <p class="hint">三个画面平时都藏着，只有收到对应广播才露面。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试坑</div>
+    <h1>卡住先查这五条</h1>
+    <ul>
+      <li>点一下没开始 → 是不是没等鼠标松开就判断了</li>
+      <li>球不飞 → 滑行到的 x、y 有没有填鼠标的坐标</li>
+      <li>抓完了不出胜利 → 判断写的是不是 <b>level = 10</b></li>
+      <li>提示画面不出现 → 广播名字拼对没有：Caught / Fail / you won</li>
+      <li>想从头再来 → 点一下绿旗，一切回到开头</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这四条</h1>
+    <ul>
+      <li>点一下鼠标，标题和小智消失，游戏开始</li>
+      <li>点哪儿球就滑到哪儿，没碰到宝可梦 Fails 加 1</li>
+      <li>碰到宝可梦 level 加 1，宝可梦换成下一只</li>
+      <li>level 到 10，Win 画面出现，游戏停止</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>「等待直到」= 停住不动，条件成了才往下走</li>
+      <li>「如果…那么…否则」= 一个判断分两条路走</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>原项目：Scratch《宝可梦捕捉 PokemonCatch》（project 474540428）</li>
+      <li>许可：课堂使用保留原作者署名</li>
+      <li>本课沿用原工程读懂结构，上课用 TurboWarp 打开 sb3 课件对照投屏</li>
+    </ul>
+  </section>
+
+  <div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+  <div id="rotate" onclick="this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">宝可梦捕捉 · TurboWarp 一对一 · 2026-12-20</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById("stage"),slides=[...document.querySelectorAll(".slide")],pager=document.getElementById("pager"),hint=document.getElementById("hint");
+let i=0;
+function viewSize(){const v=window.visualViewport;const w=Math.min(innerWidth,v?v.width:innerWidth,screen.width||innerWidth);const h=Math.min(innerHeight,v?v.height:innerHeight,screen.height||innerHeight);return {w,h}}
+function paint(){slides.forEach((s,k)=>s.classList.toggle("on",k===i));slides[i].querySelectorAll(".reveal").forEach(e=>e.classList.remove("show"));pager.textContent=(i+1)+" / "+slides.length;hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));paint()}
+function reveal(){const r=[...slides[i].querySelectorAll(".reveal")].find(x=>!x.classList.contains("show"));if(r){r.classList.add("show");hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}else go(i+1)}
+function fit(){const {w,h}=viewSize();stage.style.transform="translate(-50%,-50%) scale("+Math.min(w/1600,h/900)+")";const rot=document.getElementById("rotate");if(rot)rot.style.display=(h>w&&w<=1000)?"flex":"none"}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
+if(window.visualViewport){visualViewport.addEventListener("resize",fit);visualViewport.addEventListener("scroll",fit)}
+fit();paint();
+addEventListener("keydown",function(e){
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(i+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(i-1)}
+ else if(e.key===" "||e.key==="Enter"){e.preventDefault();reveal()}
+ else if(e.key==="a"||e.key==="A"){e.preventDefault();slides[i].querySelectorAll(".reveal").forEach(x=>x.classList.add("show"));hint.style.opacity=0}
+ else if(e.key==="Home"){i=0;paint()}
+ else if(e.key==="End"){i=slides.length-1;paint()}
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener("click",function(e){if(Date.now()-_lastTouch<600)return;if(e.clientX>innerWidth*0.6)go(i+1);else if(e.clientX<innerWidth*0.4)go(i-1);else reveal()});
+let _sx=0,_sy=0;
+stage.addEventListener("touchstart",function(e){const t=e.touches[0];_sx=t.clientX;_sy=t.clientY},{passive:true});
+stage.addEventListener("touchend",function(e){_lastTouch=Date.now();const t=e.changedTouches[0],dx=t.clientX-_sx,dy=t.clientY-_sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1)}else{reveal()}},{passive:true});
+document.getElementById("prev").onclick=function(){go(i-1)};
+document.getElementById("next").onclick=function(){go(i+1)};
+</script>
+</body>
+</html>
