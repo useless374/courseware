@@ -99,7 +99,7 @@
     <div class="cover-left">
       <div class="kicker">TURBOWARP · 第 2 课</div>
       <h1>切水果</h1>
-      <div class="sub">切出果汁 · 炸弹扣命 · 开始 / 胜利 / 失败<br>2026-12-20 · 周日 · 中班</div>
+      <div class="sub">切出果汁 · 炸弹扣命 · 音效 · 难度升级 · 开始 / 胜利 / 失败<br>2026-12-20 · 周日 · 中班</div>
     </div>
     <div class="cover-art">
       <svg viewBox="0 0 420 420" fill="none">
@@ -118,12 +118,14 @@
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">今天</div>
-    <h1>今天做四件事</h1>
+    <h1>今天做六件事</h1>
     <ul>
       <li>切中水果，溅出<b>果汁</b></li>
       <li>加<b>炸弹</b>：切到扣命</li>
       <li><b>复制</b>其余水果，每种调自己的速度</li>
       <li>做出<b>开始 / 胜利 / 失败</b>三个界面</li>
+      <li>加<b>音效</b>：切水果、爆炸、开局</li>
+      <li>让游戏<b>越来越快</b>：每得 5 分加速</li>
     </ul>
     <p class="hint">上节做到：刀跟鼠标、水果飞起落下、切中加分。今天把它拼成一个完整的游戏。</p>
   </section>
@@ -265,6 +267,61 @@
 
   <section class="slide pad">
     <div class="bar"></div>
+    <div class="kicker">单元 5 · 音效</div>
+    <h1>给游戏配上声音</h1>
+    <div class="code reveal">水果（切中时，在「换成切开造型」下面加一行）：
+  播放声音  splat 1      ← 西瓜 / 香梨 / 草莓
+  播放声音  切水果1     ← 水蜜桃
+
+炸弹（切到时，在「生命值 减少 3」下面加一行）：
+  播放声音  explode
+
+准备（绿旗时）：
+  播放声音  ready go.mp3</div>
+    <p class="sub">声音积木在左边「声音」分类里；用「播放声音」，不用等它播完。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 5 · 想清楚</div>
+    <h1>声音放在哪一刻？</h1>
+    <div class="q"><span class="n">Q1</span>声音放在「切中时」，还是「克隆体启动时」？</div>
+    <div class="ans reveal">放在切中那一刻：水果被切了才响。放在启动时，水果刚飞起来就响，切没切中都在吵。</div>
+    <div class="q"><span class="n">Q2</span>用「播放声音」还是「播放声音等待播完」？</div>
+    <div class="ans reveal">用「播放声音」：它不等声音播完，切水果的节奏不会卡。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 6 · 难度升级</div>
+    <h1>每得 5 分，水果变快一点</h1>
+    <div class="code reveal">新建变量：速度加成
+
+绿旗被点击：
+  速度加成 设为 0
+
+每种水果（克隆体启动时）：
+  速度 设为 28 + 速度加成
+
+三个界面的重复执行里，加分：
+
+  如果 得分 = 5：   速度加成 设为 2
+  如果 得分 = 10：  速度加成 设为 4
+  如果 得分 = 15：  速度加成 设为 6</div>
+    <p class="hint">绿旗一定要把「速度加成」设回 0，不然第二局一开始就飞快。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">单元 6 · 想清楚</div>
+    <h1>为什么用一个「速度加成」变量？</h1>
+    <div class="q"><span class="n">Q</span>四种水果要各加一遍吗？</div>
+    <div class="ans reveal">不用。四种水果都加同一个「速度加成」，只改这一个数，全部水果一起变快。</div>
+    <p class="sub">已经在飞的水果按原来的速度；新飞出来的水果才用新的速度。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
     <div class="kicker">调试</div>
     <h1>三个最常见的坑</h1>
     <ul class="reveal">
@@ -278,12 +335,14 @@
   <section class="slide pad">
     <div class="bar"></div>
     <div class="kicker">验收</div>
-    <h1>下课前，做到这四条</h1>
+    <h1>下课前，做到这六条</h1>
     <ul>
       <li>切中水果溅出果汁，果汁会自己变淡消失</li>
       <li>切到炸弹扣生命值，炸弹会自己落下删除</li>
       <li>四种水果都在飞，每种速度能单独调</li>
       <li>开始、胜利、失败三个界面都能出现，出现后游戏停止</li>
+      <li>切中水果有声音、切炸弹有爆炸声、开局有 ready go</li>
+      <li>每得 5 分，新飞出来的水果更快一点</li>
     </ul>
   </section>
 
@@ -294,7 +353,20 @@
     <ul>
       <li>广播 = 一个角色喊一声，听到的角色各自反应</li>
       <li>游戏要有头有尾：开始先清零，赢了输了就停止全部</li>
+      <li>声音让游戏更好玩，加速让游戏越来越有挑战</li>
     </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">最后 10 分钟 · 作品展示会</div>
+    <h1>换人玩一局</h1>
+    <ul>
+      <li>先保存作品：文件 → 保存到电脑</li>
+      <li>和同伴换座位，轮流玩一局对方的游戏</li>
+      <li>说一句：我的游戏加了什么</li>
+    </ul>
+    <p class="sub">玩的时候留意：他的声音、速度、输赢界面和你的一样吗？</p>
   </section>
 
   <section class="slide pad">
