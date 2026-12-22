@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>幸运转盘 · TurboWarp 图形化</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;
+    transform-origin:center center;background:#FFFFFF;
+    box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden;touch-action:none}
+  .slide{position:absolute;inset:0;padding:74px 150px;display:none;
+    flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:60px;padding-bottom:60px}
+
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;
+    margin:6px 0 10px}
+  h1{font-size:50px;font-weight:700;color:#0F4C5C;line-height:1.2;margin-bottom:40px}
+
+  ul{list-style:none;margin-top:6px}
+  li{font-size:36px;line-height:1.45;color:#1F2937;margin-bottom:24px;
+    padding-left:44px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;
+    font-weight:700}
+
+  .q{font-size:36px;line-height:1.45;color:#1F2937;background:#E6F2F4;
+    border-radius:10px;padding:18px 30px;margin-bottom:14px;font-weight:400}
+  .q .n{color:#E36414;font-weight:700;margin-right:14px}
+
+  .ans{font-size:33px;line-height:1.5;color:#0F4C5C;background:#F2F8F9;
+    border-left:8px solid #E36414;padding:16px 26px;margin:-2px 0 22px 26px;
+    border-radius:0 8px 8px 0}
+  .hint{font-size:32px;line-height:1.5;color:#8A6A16;background:#FBF1D8;
+    border-left:8px solid #D9A21B;padding:18px 26px;margin:14px 0;
+    border-radius:0 8px 8px 0}
+
+  .code{font-family:Consolas,"Microsoft YaHei","Courier New",monospace;font-size:27px;line-height:1.6;
+    background:#0B121A;border-radius:12px;padding:24px 34px;color:#D7E3EA;white-space:pre-wrap}
+
+  .cols{display:flex;gap:30px;margin-top:10px;margin-bottom:10px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:26px 28px;
+    font-size:30px;line-height:1.5;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:28px;margin-bottom:10px}
+
+  .sub{font-size:31px;color:#6B7280;line-height:1.5;margin-top:14px}
+
+  .reveal{color:transparent!important;user-select:none;position:relative;
+    transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;
+    display:flex;align-items:center;justify-content:center;
+    color:#BCC9CD;font-size:28px;font-weight:300;
+    background-color:#F1F6F7;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.05) 0 12px,transparent 12px 24px);
+    border-radius:8px}
+  .code.reveal::after{color:#46606E;background-color:#0E1822;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(255,255,255,.05) 0 12px,transparent 12px 24px)}
+  ul.reveal::after{color:#C6D1D4;background-color:#FFFFFF;
+    background-image:repeating-linear-gradient(135deg,
+      rgba(15,76,92,.04) 0 12px,transparent 12px 24px)}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .code.reveal.show{color:#D7E3EA!important}
+  .hint.reveal.show{color:#8A6A16!important}
+  ul.reveal.show li{color:#1F2937!important}
+  .reveal.show::after{display:none}
+
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;
+    justify-content:space-between;padding:0 120px 0 150px}
+  .cover-left{max-width:800px}
+  .cover-art{width:420px;height:420px;flex:0 0 auto}
+  .cover h1{color:#FFFFFF;font-size:78px;margin-bottom:26px}
+  .cover .kicker{color:#BFD9DF;font-size:22px;margin-bottom:18px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:30px;margin-top:0}
+  .cover .bar{background:#E36414}
+
+  #foot{position:absolute;left:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:22px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:52px;font-size:15px;color:#C2C9CB;
+    letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">TURBOWARP · 图形化编程 · 幸运转盘</div>
+      <h1>幸运转盘</h1>
+      <div class="sub">点一下转盘 · 停下指到几号就抽到几号 · 抽到的宝可梦进图鉴<br>2026-12-20 · 周日</div>
+    </div>
+    <div class="cover-art">
+      <svg viewBox="0 0 420 420" fill="none">
+        <circle cx="210" cy="210" r="130" fill="#FFFFFF" fill-opacity=".08" stroke="#FFFFFF" stroke-width="10"/>
+        <path d="M210 210 L210 80 M210 210 L322 145 M210 210 L322 275 M210 210 L210 340 M210 210 L98 275 M210 210 L98 145" stroke="#FFFFFF" stroke-width="4" opacity=".55"/>
+        <path d="M210 80 L210 210 L322 145 Z" fill="#E36414" opacity=".85"/>
+        <path d="M210 210 L98 275 L210 340 Z" fill="#E36414" opacity=".55"/>
+        <circle cx="210" cy="210" r="26" fill="#FFFFFF"/>
+        <path d="M210 42 L232 76 L188 76 Z" fill="#E36414"/>
+        <circle cx="355" cy="355" r="16" fill="#FFFFFF" opacity=".7"/>
+        <circle cx="62" cy="88" r="12" fill="#E36414" opacity=".8"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天</div>
+    <h1>今天做四件事</h1>
+    <ul>
+      <li>点一下<b>转盘</b>，它开始飞快地转</li>
+      <li>转盘慢慢<b>停下来</b>，指针指着哪一格就是抽到哪个号</li>
+      <li>抽到几号，就<b>蹦出</b>对应那只宝可梦</li>
+      <li>抽到的宝可梦自动<b>收进右边图鉴</b>，抽过的不会多记一格</li>
+    </ul>
+    <p class="hint">今天的程序是 Scratch 上的《幸运转盘》，我们一格一格读懂它，再自己改得更好玩。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">热身</div>
+    <h1>三个问题</h1>
+    <div class="q"><span class="n">Q1</span>想从 1 到 14 里随便挑一个数，用哪块积木？</div>
+    <div class="ans reveal">运算里的「在 1 到 14 之间取随机数」——每次点一下都换一个数，谁也猜不到。</div>
+    <div class="q"><span class="n">Q2</span>让一个角色一直转圈，靠的是哪块积木？</div>
+    <div class="ans reveal">「右转 多少度」放进「重复执行」里，一点一点转，看起来就转起来了。</div>
+    <div class="q"><span class="n">Q3</span>广播是做什么的？</div>
+    <div class="ans reveal">一个角色喊一声，听到这句广播的角色各自开始自己的脚本，像下课时喊一声「放学」。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">看懂这个游戏</div>
+    <h1>四个角色，各管一摊</h1>
+    <div class="cols">
+      <div class="card"><b>转盘</b>被点一下就开始转，自己抽好号、算好停在哪</div>
+      <div class="card"><b>指针</b>固定在正上方，不动，只负责「指」</div>
+    </div>
+    <div class="cols">
+      <div class="card"><b>宝可梦</b>中奖曲一响，换成抽中那只，上台亮相</div>
+      <div class="card"><b>图鉴区</b>收过的宝可梦，缩成小图标排成格子</div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">认识转盘</div>
+    <h1>转盘 14 格，每格 25.7 度</h1>
+    <ul>
+      <li>一整圈 360 度，平均分给 14 只宝可梦：360 ÷ 14 ≈ <b>25.7 度</b></li>
+      <li>1 号喷火龙、2 号耿鬼、3 号快龙、4 号超梦、5 号班基拉斯</li>
+      <li>6 号火焰鸡、7 号暴飞龙、8 号巨金怪、9 号烈空坐、10 号烈咬陆鲨</li>
+      <li>11 号路卡利欧、12 号骑拉帝纳、13 号阿尔宙斯、14 号甲贺忍蛙</li>
+    </ul>
+    <p class="hint">号数从 1 数到 14，跟宝可梦的造型顺序一一对应：抽到第几号，就换第几个造型。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">变量与随机数</div>
+    <h1>三个数字要一直记着</h1>
+    <ul>
+      <li><b>结果</b>：这次抽到几号（1 到 14）</li>
+      <li><b>目标角</b>：要让转盘停在哪个角度，才能让指针指到这一格</li>
+      <li><b>转量</b>：这一次一共要转多少度（多转三整圈更像真的）</li>
+    </ul>
+    <p class="hint">加上三整圈 1080 度，转盘转得久一点，看起来才像抽奖，不会一下就停。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 1</div>
+    <h1>点一下转盘，它就准备好转了</h1>
+    <ul>
+      <li>用「当角色被点击」开头</li>
+      <li>第一件事：把转盘<b>面向 90 度</b>，回到和原来一模一样的起点</li>
+      <li>这样上一轮转完歪了也不怕，每次都从同一个位置开始</li>
+    </ul>
+    <p class="hint">如果不先归位，上一轮停在哪、这一轮就从哪儿接着算，指针就会指错格。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 2</div>
+    <h1>先抽签：抽到几号</h1>
+    <ul>
+      <li>把 <b>结果</b> 设成「在 1 到 14 之间取随机数」</li>
+      <li>这个数就是今天这一转的奖品号</li>
+      <li>抽签要在转之前抽，转盘只是把抽好的结果演出来</li>
+    </ul>
+    <p class="hint">先抽后转：不是看转盘停在哪才知道结果，而是结果早定了，转盘负责转到那一格。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 3</div>
+    <h1>算好要停在哪：目标角</h1>
+    <ul>
+      <li>1 号在第 1 格 → 公式：<b>目标角 = 360 − (结果 − 1) × 25.714285714</b></li>
+      <li>例：结果 = 1 → 目标角 = 360；结果 = 2 → 目标角 ≈ 334.3</li>
+      <li>再把 <b>转量</b> 设成 <b>1080 + 目标角</b></li>
+    </ul>
+    <p class="hint">「1080 加 目标角」＝三整圈再多转一点，停在算好的那一格上。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 4</div>
+    <h1>分 36 小步慢慢转，转完喊一嗓子</h1>
+    <ul>
+      <li>重复 <b>36 次</b>：右转 <b>转量 ÷ 36</b> 度，再等 <b>0.03 秒</b></li>
+      <li>转完以后：广播 <b>中奖</b></li>
+      <li>为什么要拆成 36 小步？一下子转 1080 度，画面会瞬移到终点，看不出在转</li>
+    </ul>
+    <p class="hint">每一小步只转一点点、停一下下，36 步连起来就是一段顺滑的转动。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 5</div>
+    <h1>中奖的宝可梦上台</h1>
+    <ul>
+      <li>宝可梦收到广播 <b>中奖</b> 才开始干活</li>
+      <li>换成第 <b>结果</b> 个造型（抽到几号就第几只）</li>
+      <li>大小 90、移到舞台中间的领奖台、移到最前面、<b>显示</b></li>
+      <li>等 1.5 秒，再<b>隐藏</b></li>
+    </ul>
+    <p class="hint">平时宝可梦都藏着，只有听到「中奖」才出来亮相。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">任务 5 · 图鉴</div>
+    <h1>收进图鉴，只记一次</h1>
+    <ul>
+      <li>先查：<b>名字表</b> 第「结果」项，<b>不包含</b> 在图鉴里 → 才把它加进图鉴</li>
+      <li>加进图鉴的同时，<b>克隆</b>自己一份，摆到图鉴区对应格子上（缩到 40）</li>
+      <li>抽到抽过的：图鉴不加格，但宝可梦照样能再上台</li>
+    </ul>
+    <p class="hint">「不包含在…里」＝判断有没有抽到过；抽过的就不重复记，图鉴不会长两格一样的。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">调试坑</div>
+    <h1>卡住先查这五条</h1>
+    <ul>
+      <li>点转盘没反应 → 脚本开头是不是「当角色被点击」</li>
+      <li>转完指针指错格 → 有没有先「面向 90 度」归位</li>
+      <li>转盘一下跳到终点、看不出在转 → 是不是少了重复 36 次＋等待 0.03 秒</li>
+      <li>宝可梦不出来 → 广播名字是不是「中奖」，宝可梦有没有「当接收到 中奖」</li>
+      <li>图鉴记了两格一样的 → 是不是忘了先判断「不包含在图鉴里」</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">验收</div>
+    <h1>下课前，做到这四条</h1>
+    <ul>
+      <li>点一下转盘，转盘从起点转起来、慢慢停下</li>
+      <li>指针指到几号，就出现几号那只宝可梦</li>
+      <li>抽到的宝可梦在右边图鉴区出现一格</li>
+      <li>再抽到同一只，图鉴不会多出一格</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">总结</div>
+    <h1>今天记住两句话</h1>
+    <ul>
+      <li>「随机数」= 抽签，结果早定，转盘只负责演出来</li>
+      <li>「重复执行」= 把一大步拆成很多小步，画面才顺滑</li>
+    </ul>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">来源</div>
+    <h1>课堂使用说明</h1>
+    <ul>
+      <li>课堂奖励系统：表现好抽一次转盘，抽到的宝可梦收进图鉴（规则见课堂规则页）</li>
+      <li>程序：幸运转盘（转盘 14 格＋指针＋宝可梦图鉴），课堂用 TurboWarp 打开 sb3 对照投屏</li>
+      <li>本课件按《宝可梦捕捉》课件模板制作，课堂使用</li>
+    </ul>
+  </section>
+
+  <div id="nav"><button id="prev">‹</button><button id="next">›</button></div>
+  <div id="rotate" onclick="this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">幸运转盘 · TurboWarp 图形化 · 2026-12-20</div>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+<script>
+const stage=document.getElementById("stage"),slides=[...document.querySelectorAll(".slide")],pager=document.getElementById("pager"),hint=document.getElementById("hint");
+let i=0;
+function viewSize(){return {w:innerWidth,h:innerHeight}}
+function paint(){slides.forEach((s,k)=>s.classList.toggle("on",k===i));slides[i].querySelectorAll(".reveal").forEach(e=>e.classList.remove("show"));pager.textContent=(i+1)+" / "+slides.length;hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));paint()}
+function reveal(){const r=[...slides[i].querySelectorAll(".reveal")].find(x=>!x.classList.contains("show"));if(r){r.classList.add("show");hint.style.opacity=slides[i].querySelector(".reveal:not(.show)")?1:0}else go(i+1)}
+function fit(){const {w,h}=viewSize();stage.style.transform="translate(-50%,-50%) scale("+Math.min(w/1600,h/900)+")";const rot=document.getElementById("rotate");if(rot)rot.style.display=(h>w&&w<=1000)?"flex":"none"}
+addEventListener("resize",fit);addEventListener("orientationchange",()=>setTimeout(fit,200));
+if(window.visualViewport){visualViewport.addEventListener("resize",fit);visualViewport.addEventListener("scroll",fit)}
+fit();paint();
+addEventListener("keydown",function(e){
+ if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(i+1)}
+ else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(i-1)}
+ else if(e.key===" "||e.key==="Enter"){e.preventDefault();reveal()}
+ else if(e.key==="a"||e.key==="A"){e.preventDefault();slides[i].querySelectorAll(".reveal").forEach(x=>x.classList.add("show"));hint.style.opacity=0}
+ else if(e.key==="Home"){i=0;paint()}
+ else if(e.key==="End"){i=slides.length-1;paint()}
+ else if(e.key==="f"||e.key==="F"){document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}
+});
+let _lastTouch=0;
+stage.addEventListener("click",function(e){if(Date.now()-_lastTouch<600)return;if(e.clientX>innerWidth*0.6)go(i+1);else if(e.clientX<innerWidth*0.4)go(i-1);else reveal()});
+let _sx=0,_sy=0;
+stage.addEventListener("touchstart",function(e){const t=e.touches[0];_sx=t.clientX;_sy=t.clientY},{passive:true});
+stage.addEventListener("touchend",function(e){_lastTouch=Date.now();const t=e.changedTouches[0],dx=t.clientX-_sx,dy=t.clientY-_sy;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){go(dx<0?1:-1)}else{reveal()}},{passive:true});
+document.getElementById("prev").onclick=function(){go(i-1)};
+document.getElementById("next").onclick=function(){go(i+1)};
+</script>
+</body>
+</html>
