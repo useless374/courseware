@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>课堂转盘 · 奖励 / 惩罚池</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;margin:0;background:#f7f5ef;color:#222;line-height:1.6;padding-bottom:30px}
+header{max-width:640px;margin:0 auto;padding:14px 16px 4px;text-align:center}
+h1{font-size:20px;margin:6px 0 2px}
+.sub{font-size:12px;color:#777}
+.tabs{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.tab{flex:0 0 auto;padding:8px 18px;border-radius:999px;border:1px solid #d8d2c4;background:#fff;font-size:15px;font-weight:600;color:#555;cursor:pointer}
+.tab.on[data-pool="reward"]{background:#ffe9a8;border-color:#e8b84b;color:#7a5300}
+.tab.on[data-pool="punish"]{background:#e4ecff;border-color:#7d9de8;color:#2c4a9a}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.wheelbox{position:relative;width:100%;max-width:420px;margin:8px auto 0;aspect-ratio:1/1}
+.pointer{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:30px solid #d94b3d;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25));z-index:3}
+canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 6px 18px rgba(0,0,0,.15);background:#fff}
+.hub{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fff;border:4px solid #f0ead8;box-shadow:0 2px 6px rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:#d94b3d;z-index:2;cursor:pointer;user-select:none}
+.hub.dis{opacity:.5}
+.btns{text-align:center;margin:14px 0 6px}
+.spin{font-size:20px;font-weight:800;padding:12px 52px;border-radius:999px;border:none;background:#d94b3d;color:#fff;box-shadow:0 4px 12px rgba(217,75,61,.35);cursor:pointer}
+.spin:disabled{opacity:.5;box-shadow:none}
+.card{background:#fff;border-radius:14px;padding:12px 14px;margin:14px 0;box-shadow:0 1px 5px rgba(0,0,0,.07)}
+.card h2{font-size:15px;margin:0 0 8px;color:#555}
+.items{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:6px;background:#f4f1e8;border-radius:999px;padding:7px 10px 7px 12px;font-size:14px;max-width:100%}
+.chip span{overflow-wrap:anywhere}
+.chip button{border:none;background:#e2dccb;color:#666;width:22px;height:22px;border-radius:50%;font-size:14px;line-height:1;cursor:pointer;flex:0 0 auto}
+.addrow{display:flex;gap:8px;margin-top:10px}
+.addrow input{flex:1;min-width:0;font-size:15px;padding:9px 12px;border:1px solid #d8d2c4;border-radius:10px;background:#fff}
+.addrow button{padding:9px 16px;border-radius:10px;border:none;background:#2f6f4f;color:#fff;font-weight:700;font-size:15px;cursor:pointer}
+.reset{border:none;background:none;color:#999;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:10;padding:20px}
+.mask.on{display:flex}
+.modal{background:#fff;border-radius:18px;padding:26px 22px;max-width:340px;width:100%;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.modal .tag{font-size:13px;color:#888;margin-bottom:6px}
+.modal .res{font-size:26px;font-weight:800;margin:6px 0 16px;word-break:break-all}
+.modal button{font-size:16px;padding:10px 26px;border-radius:999px;border:none;background:#d94b3d;color:#fff;font-weight:700;cursor:pointer}
+.modal .close{background:#eee;color:#555;margin-left:8px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎡 课堂转盘</h1>
+  <div class="sub">表现好抽奖励 · 需要提醒抽惩罚 · 数据存在本机浏览器</div>
+  <div class="tabs">
+    <button class="tab on" data-pool="reward" id="tabReward">⭐ 奖励池</button>
+    <button class="tab" data-pool="punish" id="tabPunish">🧹 惩罚池</button>
+  </div>
+</header>
+<div class="wrap">
+  <div class="wheelbox">
+    <div class="pointer"></div>
+    <canvas id="wheel" width="840" height="840"></canvas>
+    <div class="hub" id="hub">转</div>
+  </div>
+  <div class="btns"><button class="spin" id="spinBtn">开始转</button></div>
+
+  <div class="card">
+    <h2 id="poolTitle">奖励池项目（点 × 删除，下面可临时加一项）</h2>
+    <div class="items" id="itemList"></div>
+    <div class="addrow">
+      <input id="newItem" maxlength="20" placeholder="临时加一项，如：帮老师发本子">
+      <button id="addBtn">添加</button>
+    </div>
+    <button class="reset" id="resetBtn">恢复默认</button>
+  </div>
+</div>
+<div class="mask" id="mask">
+  <div class="modal">
+    <div class="tag" id="mTag">本次抽到</div>
+    <div class="res" id="mRes"></div>
+    <button id="againBtn">再转一次</button><button class="close" id="closeBtn">好了</button>
+  </div>
+</div>
+<script>
+(function(){
+  var DEFAULTS = {
+    reward: ['抽一只宝可梦','贴纸一张','小零食','免做一题','优先选座','当小助手','老师表扬卡','自己选搭档'],
+    punish: ['打扫卫生','擦黑板','收教具','安静1分钟','帮老师发本子','整理桌面','给同桌加油']
+  };
+  var COLORS = {
+    reward: ['#ffe9a8','#ffd56b','#ffc94d','#ffe9a8','#f7b733','#ffd56b','#ffc94d','#ffe9a8'],
+    punish: ['#e4ecff','#cfdcff','#b8ccff','#e4ecff','#a9c0f5','#cfdcff','#b8ccff','#e4ecff']
+  };
+  var pool = 'reward';
+  var data = {reward:null, punish:null};
+  try{ var raw=localStorage.getItem('classWheelV1'); if(raw){ data=JSON.parse(raw); } }catch(e){}
+  for(var k in DEFAULTS){ if(!Array.isArray(data[k]) || !data[k].length) data[k]=DEFAULTS[k].slice(); }
+
+  var cv=document.getElementById('wheel'), ctx=cv.getContext('2d');
+  var spinBtn=document.getElementById('spinBtn'), hub=document.getElementById('hub');
+  var listEl=document.getElementById('itemList'), titleEl=document.getElementById('poolTitle');
+  var newItem=document.getElementById('newItem'), addBtn=document.getElementById('addBtn'), resetBtn=document.getElementById('resetBtn');
+  var mask=document.getElementById('mask'), mRes=document.getElementById('mRes'), mTag=document.getElementById('mTag');
+  var rot=0, spinning=false;
+
+  function save(){ try{ localStorage.setItem('classWheelV1', JSON.stringify(data)); }catch(e){} }
+
+  function draw(){
+    var items=data[pool], n=items.length, seg=2*Math.PI/n, R=cv.width/2, cx=R, cy=R;
+    ctx.clearRect(0,0,cv.width,cv.height);
+    var pal=COLORS[pool];
+    for(var i=0;i<n;i++){
+      var a0=i*seg, a1=(i+1)*seg;
+      ctx.beginPath(); ctx.moveTo(cx,cy); ctx.arc(cx,cy,R-6,a0,a1); ctx.closePath();
+      ctx.fillStyle=pal[i%pal.length]; ctx.fill();
+      ctx.strokeStyle='#fff'; ctx.lineWidth=4; ctx.stroke();
+      // text
+      ctx.save(); ctx.translate(cx,cy); ctx.rotate(a0+seg/2);
+      ctx.textAlign='right'; ctx.textBaseline='middle'; ctx.fillStyle='#333';
+      var fs = n<=6?40: n<=10?34:30; ctx.font='bold '+fs+'px -apple-system,"PingFang SC","Microsoft YaHei",sans-serif';
+      var txt=items[i]; if(txt.length>8) txt=txt.slice(0,8)+'…';
+      ctx.fillText(txt, R-34, 0);
+      ctx.restore();
+    }
+    // outer ring
+    ctx.beginPath(); ctx.arc(cx,cy,R-4,0,2*Math.PI); ctx.strokeStyle='#fff'; ctx.lineWidth=8; ctx.stroke();
+  }
+
+  function render(){
+    draw();
+    listEl.innerHTML='';
+    data[pool].forEach(function(it, idx){
+      var d=document.createElement('div'); d.className='chip';
+      var s=document.createElement('span'); s.textContent=it;
+      var b=document.createElement('button'); b.textContent='×'; b.title='删除这一项';
+      b.onclick=function(){ if(spinning) return; data[pool].splice(idx,1); if(!data[pool].length) data[pool]=DEFAULTS[pool].slice(); save(); render(); };
+      d.appendChild(s); d.appendChild(b); listEl.appendChild(d);
+    });
+    titleEl.textContent = (pool==='reward'?'奖励池项目':'惩罚池项目') + '（点 × 删除，下面可临时加一项）';
+    document.getElementById('tabReward').className='tab'+(pool==='reward'?' on':'');
+    document.getElementById('tabPunish').className='tab'+(pool==='punish'?' on':'');
+  }
+
+  function switchPool(p){ if(spinning) return; pool=p; rot=0; cv.style.transition='none'; cv.style.transform='rotate(0deg)'; render(); }
+
+  function spin(){
+    if(spinning) return;
+    var items=data[pool], n=items.length, seg=360/n;
+    var idx=Math.floor(Math.random()*n);
+    var center=idx*seg+seg/2;           // canvas 0° = 3点钟，指针在正上方 = 270°
+    var want=(270-center)%360; if(want<0) want+=360;
+    var cur=((rot%360)+360)%360;
+    var delta=(want-cur+360)%360 + 360*5;
+    rot += delta;
+    spinning=true; spinBtn.disabled=true; hub.classList.add('dis');
+    cv.style.transition='transform 3.6s cubic-bezier(.17,.67,.2,1)';
+    cv.style.transform='rotate('+rot+'deg)';
+    setTimeout(function(){
+      spinning=false; spinBtn.disabled=false; hub.classList.remove('dis');
+      mTag.textContent = pool==='reward' ? '⭐ 奖励抽到：' : '🧹 惩罚抽到：';
+      mRes.textContent = items[idx];
+      mask.classList.add('on');
+    }, 3700);
+  }
+
+  spinBtn.onclick=spin; hub.onclick=spin;
+  document.getElementById('tabReward').onclick=function(){switchPool('reward');};
+  document.getElementById('tabPunish').onclick=function(){switchPool('punish');};
+  addBtn.onclick=function(){
+    var v=(newItem.value||'').trim(); if(!v||spinning) return;
+    if(data[pool].indexOf(v)<0) data[pool].push(v);
+    newItem.value=''; save(); render();
+  };
+  newItem.addEventListener('keydown',function(e){ if(e.key==='Enter') addBtn.click(); });
+  resetBtn.onclick=function(){ if(spinning) return; if(confirm('把当前池恢复成默认项目？（手机上可能没有确认框，直接恢复）')) { data[pool]=DEFAULTS[pool].slice(); save(); render(); } else if(!window.confirm){ data[pool]=DEFAULTS[pool].slice(); save(); render(); } };
+  document.getElementById('closeBtn').onclick=function(){ mask.classList.remove('on'); };
+  document.getElementById('againBtn').onclick=function(){ mask.classList.remove('on'); spin(); };
+  mask.onclick=function(e){ if(e.target===mask) mask.classList.remove('on'); };
+  render();
+})();
+</script>
+</body>
+</html>
