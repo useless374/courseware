@@ -1,0 +1,69 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>教案 · 拼图·海洋</title>
+<style>
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#1F2937;margin:36px;line-height:1.55}
+h1{color:#0F4C5C;font-size:26px;margin:0 0 6px}
+h2{color:#E36414;font-size:18px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #D8DEE4;padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#E6F2F4;color:#0F4C5C}
+.tag{display:inline-block;background:#FDF0E6;border:1px solid #E36414;border-radius:6px;padding:1px 8px;font-size:12px;color:#B34A0D}
+ul{margin:6px 0 0 20px;padding:0}
+li{margin-bottom:5px}
+.small{color:#6B7280;font-size:12px}
+</style></head><body>
+<h1>教案 · 拼图 · 海洋</h1>
+<div class="small">TurboWarp 项目课 / 90 分钟 / 2026-11-22 首上</div>
+
+<h2>一、教学目标</h2>
+<ul>
+<li>会玩成品，说出三条规则：拖动、11 像素吸附、全部归位算完成。</li>
+<li>理解“一个角色 + 克隆 12 份”的做法，而不是画 12 个角色。</li>
+<li>说清四个变量：total pieces、pieces in place、_in place?、Your time，以及 X/Y Offset 的用途。</li>
+</ul>
+
+<h2>二、重点与难点</h2>
+<ul>
+<li>重点：克隆 12 块并打散；拖动时先记录偏移，再跟随鼠标。</li>
+<li>难点：<b>_in place?</b> 是每一块自己的开关；少了它，拼好的块还能被拎走。</li>
+</ul>
+
+<h2>三、时间分配</h2>
+<table>
+<tr><th style="width:12%">时段</th><th style="width:46%">老师做什么</th><th>卡点 / 提醒</th></tr>
+<tr><td>0-5</td><td>发成品，学生玩 30 秒；问“怎么算赢”</td><td>先体验，不急着讲积木</td></tr>
+<tr><td>5-15</td><td>带认 5 个角色、四个变量</td><td>_in place? 初值 false，true/false 是每块的状态</td></tr>
+<tr><td>15-30</td><td>克隆 12 块、随机打散</td><td>本体隐藏；位置别贴边</td></tr>
+<tr><td>30-55</td><td>点击拖动：记偏移 → 跟随 → 松开吸附</td><td>先记 X/Y Offset 再跟随；吸附阈值 11 像素</td></tr>
+<tr><td>55-70</td><td>归位标记、计数、完成判定</td><td>顺序：吸附 → 标记 true → 计数 +1 → 比 total</td></tr>
+<tr><td>70-85</td><td>计时、音效、自由挑战</td><td>先跑通再美化</td></tr>
+<tr><td>85-90</td><td>展示 + 一句话复盘</td><td>讲清“克隆 + 状态变量”这套思路</td></tr>
+</table>
+
+<h2>四、两张思维导图（课件第 6 页，可点开放大）</h2>
+<ul>
+<li><b>图1 讲课思路：</b>开场玩 → 三条规则 → 认角色 → 变量 → 克隆 12 块 → 打散 → 拖动记偏移 → 11 像素吸附 → 标记归位 → 计数 → 判完成/停表 → 挑战。</li>
+<li><b>图2 程序关系：</b>Puzzle 克隆体 →（点击→记偏移）→（拖动跟随）→（松开吸附）→ 标记 _in place?=true → pieces in place +1 → 等于 total？→ Win 停表；旁路：Your time 每秒 +1。</li>
+</ul>
+
+<h2>五、易错点</h2>
+<ul>
+<li>先跟随鼠标再记偏移：拼图会“跳”一下，改为点击时先算鼠标与角色的差。</li>
+<li>忘记标记 _in place?：拼好的块还能被拎走。</li>
+<li>用“位置等于目标”判完成：应判 pieces in place = total pieces。</li>
+<li>吸附阈值写成 11 但没有绝对值：横向纵向都要判。</li>
+</ul>
+
+<h2>六、分档任务</h2>
+<ul>
+<li><span class="tag">基础</span> 打开起点程序（0 积木），跟做跑通，说清三个变量。</li>
+<li><span class="tag">进阶</span> 换图 / 加到 16 块 / 把吸附阈值改成 6 或 16，试手感差异。</li>
+</ul>
+
+<h2>七、配套文件（课程素材库）</h2>
+<ul>
+<li>课件：https://useless374.github.io/courseware/puzzle-ocean.html</li>
+<li>完整程序：拼图-Ocean.sb3</li>
+<li>起点程序：拼图-Ocean-基础版.sb3（0 积木，角色/造型/变量保留）</li>
+</ul>
+</body></html>

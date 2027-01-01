@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>科创探究 · 3D打印新一轮第1课 翻盖收纳盒 · 耗材轴 + 对称卡扣（D版）</title>
+
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">科创探究 · 3D 打印 · 新一轮 第 1 课</div>
+      <h1>翻盖收纳盒</h1>
+      <div class="sub">后面一根 1.75 耗材当轴：盖子绕它转<br>前面左右两个对称卡扣：按下去咔住，掰开才打开</div>
+    </div>
+    <div class="cover-art"><img src="DATA_URI" alt="D版翻盖收纳盒3D图"></div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天 · 两个打印件 + 一根耗材</div>
+    <h1>做一个完整的翻盖盒</h1>
+    <div class="split">
+      <div class="split-img"><img src="DATA_URI" alt="盒体、盖子、耗材轴爆炸图"><div class="art-cap">3D 分解图：盒体（下）＋盖子（上）＋耗材轴（橙色）</div></div>
+      <div class="split-text">
+        <div class="card" style="margin-bottom:12px"><b>① 盒体 140×60×35</b>背面两个耳片（孔 φ2.1）<br>前壁左右两个凸台</div>
+        <div class="card" style="margin-bottom:12px"><b>② 盖子 140×60×5</b>背面一条舌片（孔 φ2.1）<br>前侧左右各一个卡扣</div>
+        <div class="card"><b>③ 轴 = 剪一段 1.75 耗材</b>长约 60mm，不打印</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">导入 · 先想一想</div>
+    <h1>不用胶水，盖子怎么一直连着？</h1>
+    <div class="q"><span class="n">Q1</span>门为什么能开能关，还不会掉下来？</div>
+    <div class="ans reveal">靠合页：两片铁片各钉在门和门框上，中间一根轴串起来，门就绕着轴转。</div>
+    <div class="q"><span class="n">Q2</span>我们的盒子，合页长在哪？</div>
+    <div class="ans reveal">盒体背面两个耳片，盖子背边一条舌片，一根 1.75 耗材把三块串起来——就是一套小合页。</div>
+    <div class="hint">合上以后不会自己弹开，靠的是前面左右两个对称卡扣。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">看懂结构 · 三个零件</div>
+    <h1>谁长耳朵，谁长舌头，谁当轴</h1>
+    <div class="split">
+      <div class="split-text">
+        <table>
+          <tr><th>零件</th><th>上面有什么</th><th>作用</th></tr>
+          <tr><td>盒体</td><td>背面两个耳片（孔 φ2.1）＋前壁两个凸台</td><td>耳片当合页底座；凸台给卡扣勾住</td></tr>
+          <tr><td>盖子</td><td>背边一条舌片（孔 φ2.1）＋前侧两个卡扣</td><td>舌片夹在耳片中间转；卡扣管锁</td></tr>
+          <tr><td>轴</td><td>一段 1.75 耗材，约 60mm</td><td>穿过三个孔，当转轴</td></tr>
+        </table>
+        <p class="sub">后面管「转」，前面管「锁」——今天两个都做。</p>
+      </div>
+      <div class="split-img">
+        <div class="img-stack">
+          <img src="DATA_URI" alt="盒体3D图">
+          <img src="DATA_URI" alt="盖子3D图">
+        </div>
+        <div class="art-cap">上：盒体（背面两个耳片、前面两个凸台）　下：盖子（背边舌片、前侧两个卡扣）</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ① · 同轴</div>
+    <h1>三个孔必须在同一条线上</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>两个耳片左右对称，高度一样，孔心连起来是一条水平线</li>
+          <li>盖子舌片的孔，也落在这条线上</li>
+          <li>窍门：用一根圆柱<b>同时穿过两个耳片</b>再挖孔，两孔天然同线</li>
+          <li>用对齐工具把中心线拉齐，别靠眼睛估</li>
+        </ul>
+        <div class="hint">孔不在一条线上，耗材轴就穿不进去——这是翻盖盒最常见的翻车点。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="后铰链3D特写"><div class="art-cap">3D 特写：后耳片＋盖子舌片，耗材轴（橙色）穿过三个孔</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ② · 留缝</div>
+    <h1>孔比耗材粗 0.35，才转得动</h1>
+    <div class="split">
+      <div class="split-text">
+        <div class="code">孔 φ2.1 ｜ 耗材轴 φ1.75 ｜ 单边 0.175mm</div>
+        <ul>
+          <li>0.175mm 的缝，很薄——能转，又不会太晃</li>
+          <li>太紧转不动：用砂纸磨孔，或孔放大 0.1 再打</li>
+          <li>太松乱晃：换一段更直的耗材；孔改小 0.1</li>
+          <li>打印出来孔会缩一点，先按 φ2.1 做</li>
+        </ul>
+        <div class="hint">这就是「配合」：轴和孔不是一样大，故意留一点缝。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="耗材轴穿过后铰链3D图"><div class="art-cap">孔 φ2.1 穿过耳片与舌片，1.75 耗材从中间穿过去</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">设计要点 ③ · 抬高</div>
+    <h1>轴要抬到盒口上方 4.5mm</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>轴和盒口齐平，盖子一转，背边就顶住盒口，翻不开</li>
+          <li>孔心比盒口（35mm 处）高 <span class="num">4.5mm</span>，也就是 z=39.5</li>
+          <li>耳片往上长 11mm（z 34～45），孔心在中间偏上</li>
+          <li>先想「它转起来会不会撞」，再定位置</li>
+        </ul>
+        <div class="sub">轴的位子不是随便放的：要让盖子转开 90°，背边不碰盒口。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="盖子翻开90°的3D图"><div class="art-cap">3D 开盖图：盖子绕后轴翻开 90°，不顶盒口</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 1 · 盒体</div>
+    <h1>先做一个长方盒，背面长耳朵、前面长凸台</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>方块改成 <span class="num">140 × 60 × 35mm</span>（长 × 宽 × 高）</li>
+          <li>掏空：内腔 <span class="num">134 × 54 × 31</span>，底面留 4、四壁留 3</li>
+          <li>背面加两个耳片：<span class="num">10 × 6 × 11</span>，中心在 x=±22</li>
+          <li>前壁加两个凸台：<span class="num">12 × 1 × 4</span>，中心在 x=±40、高度 z=24～28</li>
+          <li>耳片打孔：圆柱 <span class="num">φ2.1</span>，沿左右方向打穿两个耳片（孔心 y=-33、z=39.5）</li>
+        </ul>
+        <div class="hint">壁厚 3mm 才结实；太薄打出来软，太厚又浪费料。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="盒体3D图"><div class="art-cap">3D 图：背面两个耳片（带 φ2.1 孔），前壁两个凸台</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 2 · 后铰链的两个耳片</div>
+    <h1>耳朵长在背面，孔要左右穿通</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>小方块 <span class="num">10 × 6 × 11</span>，贴在背板外侧，厚度方向 6mm</li>
+          <li>左右各一个，中心 x=±22，高度一样</li>
+          <li>孔心比盒口高 <span class="num">4.5mm</span>（z=39.5）</li>
+          <li>圆柱 φ2.1，沿左右方向<b>一次打穿两个耳片</b></li>
+        </ul>
+        <div class="hint">两个耳朵必须对称、同高；一边高一边低，盖子会歪着转。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="后铰链3D特写"><div class="art-cap">3D 特写：两个耳片夹住盖子舌片，一根耗材轴穿过三块</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 3 · 盖子 + 舌片</div>
+    <h1>盖子背边长一条舌头，孔对上耳朵</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>盖板 <span class="num">140 × 60 × 5mm</span></li>
+          <li>背边中间加舌片 <span class="num">30 × 14 × 9</span>（宽 30，夹在两耳之间）</li>
+          <li>舌片开孔 φ2.1，和耳片孔同一条线</li>
+          <li>舌片两边各留 <span class="num">2mm</span> 缝，夹进耳朵中间不碰</li>
+          <li>前边左右各加一个卡扣，中心 x=±40（下一步讲）</li>
+        </ul>
+        <div class="hint">舌片太宽塞不进两个耳朵之间；两边各留 2mm 缝才转得顺。</div>
+      </div>
+      <div class="split-img">
+        <div class="img-stack">
+          <img src="DATA_URI" alt="盖子背面3D图">
+          <img src="DATA_URI" alt="盖子上表面3D图">
+        </div>
+        <div class="art-cap">上：从下看盖子（背边舌片、前侧两个卡扣）　下：翻过来看上表面</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 4 · 盖子前侧对称卡扣（今天的重点）</div>
+    <h1>左右各一个卡扣：舌片 + 钩子，钩住盒壁凸台</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>左右对称各一个，中心在 <span class="num">x=±40</span></li>
+          <li>舌片：厚 <span class="num">1.8</span>、长 <span class="num">15</span>、宽 <span class="num">12mm</span></li>
+          <li>舌片和盒壁凸台留 <span class="num">0.3mm</span> 间隙，才能弹</li>
+          <li>舌片下端做钩，往盒壁方向凸 0.8mm</li>
+          <li>钩子钩在凸台下面，咬合 <span class="num">0.5mm</span></li>
+          <li>紧了：凸台矮 0.1；松了：凸台高 0.1</li>
+        </ul>
+      </div>
+      <div class="split-img">
+        <div class="img-stack">
+          <img src="DATA_URI" alt="前卡扣3D特写" style="max-height:230px">
+          <img src="DATA_URI" alt="前卡扣尺寸放大图" style="max-height:270px">
+        </div>
+        <div class="art-cap">上：从下看盖子前侧的卡扣舌片和钩子（3D）　下：剖视放大（舌片 1.8 / 间隙 0.3 / 咬合 0.5）</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 5 · 穿耗材轴，试转、试扣</div>
+    <h1>先对孔，再穿轴，最后合盖听「咔」</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>盖子舌片夹进两个耳片中间（两边各留 2mm）</li>
+          <li>剪一段 <span class="num">1.75 耗材约 60mm</span>，从左往右穿过三个孔</li>
+          <li>试翻开 90°，再合上，按前侧两个舌片听「咔」</li>
+          <li>开盖：两个舌片一起往外掰，再掀</li>
+        </ul>
+        <div class="hint">穿不进：三个孔没对齐或孔口有毛刺；太松：换一段更直的耗材。</div>
+      </div>
+      <div class="split-img">
+        <div class="img-stack">
+          <img src="DATA_URI" alt="开盖状态3D图" style="max-height:255px">
+          <img src="DATA_URI" alt="零件分解3D图" style="max-height:230px">
+        </div>
+        <div class="art-cap">上：穿好轴翻开的样子　下：盖回去前先看清三个零件</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">尺寸表</div>
+    <h1>记住这几组数</h1>
+    <table>
+      <tr><th>部位</th><th>尺寸</th><th>说明</th></tr>
+      <tr><td>盒体</td><td class="c">140×60×35</td><td>内腔 134×54×31；壁 3、底 4</td></tr>
+      <tr><td>后耳片</td><td class="c">10×6×11</td><td>左右各一，中心 x=±22；孔心比盒口高 4.5</td></tr>
+      <tr><td>轴孔 / 耗材轴</td><td class="c">φ2.1 / φ1.75</td><td>单边 0.175mm 缝；轴长约 60mm</td></tr>
+      <tr><td>盖子 / 后舌片</td><td class="c">140×60×5 / 30×14×9</td><td>舌片两边各留 2mm；开孔 φ2.1</td></tr>
+      <tr><td>前卡扣</td><td class="c">1.8 厚 ×15 长 ×12 宽</td><td>左右对称 x=±40；间隙 0.3、咬合 0.5</td></tr>
+      <tr><td>前壁凸台</td><td class="c">12×1×4</td><td>中心 x=±40，z=24～28</td></tr>
+    </table>
+    <p class="sub">盒子尺寸变了，耳朵、舌头、卡扣的位置跟着调，0.175mm 的轴缝和 0.3mm 的卡扣间隙不变。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">常见问题</div>
+    <h1>转不动、穿不进、扣不住，先看这里</h1>
+    <table>
+      <tr><th>现象</th><th>怎么办</th></tr>
+      <tr><td>耗材穿不进</td><td>三个孔没同轴：重画一根圆柱穿过两个耳朵再挖；孔口有毛刺就磨一下</td></tr>
+      <tr><td>盖子转不动</td><td>孔小了：砂纸磨孔，或孔放大 0.1</td></tr>
+      <tr><td>盖子乱晃</td><td>孔大了：换一段更直的耗材，或孔改小 0.1</td></tr>
+      <tr><td>翻开顶住盒口</td><td>轴太低：孔心再抬高 1～2mm</td></tr>
+      <tr><td>卡扣扣不住</td><td>钩子进少了：凸台加高 0.1～0.2</td></tr>
+      <tr><td>卡扣太紧掰不开</td><td>凸台矮 0.1，或把舌片往外弯一弯</td></tr>
+    </table>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">下课前检查</div>
+    <h1>五条都过了才算完成</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>三个孔在同一条线上，耗材能一次穿过</li>
+          <li>盖子翻开 90°，还连着盒子、不掉</li>
+          <li>合上后按一下，两个卡扣「咔」一下扣住</li>
+          <li>掰两个舌片能打开，不费劲也不松脱</li>
+          <li>盒体、盖子分别导出 STL（耗材轴不打印），拍照</li>
+        </ul>
+        <div class="hint">先打一套试装，合适了再批量——别一上来打一堆。</div>
+      </div>
+      <div class="split-img"><img src="DATA_URI" alt="合上状态的3D图"><div class="art-cap">合上状态：后面耗材轴转，前面两个卡扣锁</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">收尾 · 三个问题</div>
+    <h1>今天只学一件事：后面转轴，前面卡扣</h1>
+    <div class="q"><span class="n">Q1</span>为什么三个孔必须在一条线上？</div>
+    <div class="ans reveal">不在一条线，耗材轴穿不过去；穿过去了也转不动，会卡死。</div>
+    <div class="q"><span class="n">Q2</span>孔为什么比耗材粗？</div>
+    <div class="ans reveal">φ2.1 对 φ1.75，单边留 0.175mm 的缝，才转得动；完全一样大，打印出来就卡住了。</div>
+    <div class="q"><span class="n">Q3</span>前面的卡扣为什么能弹？</div>
+    <div class="ans reveal">舌片和凸台之间留 0.3mm 缝，舌片厚 1.8mm 才能弯；钩子咬住凸台 0.5mm，按下去就咔住。</div>
+    <p class="sub" style="font-size:27px;margin-top:14px">记住：后面轴管「转」，前面两个钩管「锁」。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复查表 · 做完对照检查</div>
+    <h1>完工复查：逐项对照，打勾才算过</h1>
+    <table style="font-size:21px">
+      <tr><th>检查项</th><th>对照值</th><th>打勾</th></tr>
+      <tr><td>盒体尺寸</td><td>140×60×35；内腔 134×54×31（壁 3、底 4）</td><td class="c">☐</td></tr>
+      <tr><td>后耳片</td><td>2 个 10×6×11，中心 x=±22；孔心 z=39.5（盒口+4.5）</td><td class="c">☐</td></tr>
+      <tr><td>三孔同轴</td><td>两耳片孔＋舌片孔在一条水平线，孔 φ2.1</td><td class="c">☐</td></tr>
+      <tr><td>轴配合</td><td>孔 φ2.1 ｜ 耗材 φ1.75 ｜ 单边 0.175mm</td><td class="c">☐</td></tr>
+      <tr><td>盖子＋舌片</td><td>盖 140×60×5；舌片 30×14×9，两边各留 2mm</td><td class="c">☐</td></tr>
+      <tr><td>卡扣位置</td><td>左右各一个，中心 x=±40</td><td class="c">☐</td></tr>
+      <tr><td>卡扣尺寸</td><td>舌片 1.8 厚×15 长×12 宽；间隙 0.3；咬合 0.5</td><td class="c">☐</td></tr>
+      <tr><td>前壁凸台</td><td>12×1×4，中心 x=±40，高度 z=24～28</td><td class="c">☐</td></tr>
+      <tr><td>试装</td><td>翻开 90° 不掉；合上「咔」住；掰舌片能打开</td><td class="c">☐</td></tr>
+      <tr><td>导出</td><td>盒体＋盖子导出 STL（耗材轴不打印），拍照</td><td class="c">☐</td></tr>
+    </table>
+    <p class="sub" style="font-size:23px">每项都对上再提交；哪项不对，回对应步骤看。</p>
+  </section>
+
+  <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
+  <div id="rotate" onclick="this.setAttribute('data-off','1');this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">科创探究 · 3D打印新一轮第1课 · 翻盖收纳盒 · 耗材轴+对称卡扣 D版 · 2026-12-17</div>
+  <a id="home" href="index.html"><i></i></a>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+
+
+</body>
+</html>
