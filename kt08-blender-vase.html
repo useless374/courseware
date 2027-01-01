@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>科创探究 · Blender 第 1 节 扭纹花瓶/笔筒</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:#1A1A1A;overflow:hidden;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+  #stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center;background:#FFFFFF;box-shadow:0 0 60px rgba(0,0,0,.5);overflow:hidden}
+  .slide{position:absolute;inset:0;padding:64px 120px;display:none;flex-direction:column;justify-content:center}
+  .slide.on{display:flex}
+  .slide.pad{padding-top:54px;padding-bottom:54px}
+  .bar{position:absolute;left:0;top:0;width:100%;height:14px;background:#E36414}
+  .kicker{font-size:20px;font-weight:700;color:#E36414;letter-spacing:.04em;margin:4px 0 8px}
+  h1{font-size:46px;font-weight:700;color:#0F4C5C;line-height:1.18;margin-bottom:22px}
+  ul{list-style:none;margin-top:4px}
+  li{font-size:29px;line-height:1.42;color:#1F2937;margin-bottom:14px;padding-left:38px;position:relative}
+  li:before{content:"▪";position:absolute;left:2px;top:-2px;color:#E36414;font-weight:700}
+  .q{font-size:31px;line-height:1.38;color:#1F2937;background:#E6F2F4;border-radius:10px;padding:14px 24px;margin-bottom:8px}
+  .q .n{color:#E36414;font-weight:700;margin-right:12px}
+  .ans{font-size:27px;line-height:1.42;color:#0F4C5C;background:#F2F8F9;border-left:8px solid #E36414;padding:12px 22px;margin:-2px 0 12px 22px;border-radius:0 8px 8px 0}
+  .hint{font-size:27px;line-height:1.4;color:#8A6A16;background:#FBF1D8;border-left:8px solid #D9A21B;padding:12px 22px;margin:10px 0 0;border-radius:0 8px 8px 0}
+  .code{font-family:Consolas,"Courier New",monospace;font-size:28px;line-height:1.55;background:#0B121A;border-radius:12px;padding:20px 30px;color:#D7E3EA;margin-bottom:14px}
+  .cols{display:flex;gap:24px;margin-top:4px;margin-bottom:8px}
+  .card{flex:1;background:#F2F8F9;border-radius:12px;padding:18px 22px;font-size:25px;line-height:1.4;color:#1F2937}
+  .card b{display:block;color:#0F4C5C;font-size:25px;margin-bottom:6px}
+  .sub{font-size:27px;color:#6B7280;line-height:1.45;margin-top:10px}
+  .num{color:#E36414;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:24px;color:#1F2937;margin-top:4px}
+  th{background:#0F4C5C;color:#fff;font-weight:700;padding:9px 14px;text-align:left}
+  td{padding:7px 14px;border-bottom:1px solid #E3ECEE}
+  tr:nth-child(even) td{background:#F5FAFB}
+  td.c{text-align:center;color:#E36414;font-weight:700;white-space:nowrap}
+  th:first-child,td:first-child{white-space:nowrap}
+  .split{display:flex;gap:42px;align-items:center;margin-top:6px}
+  .split-text{flex:0 0 47%;min-width:0}
+  .split-text.wide{flex:0 0 60%}
+  .split-img{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+  .split-img img{max-width:100%;max-height:520px;display:block;border-radius:10px}
+  .art-cap{font-size:20px;color:#6B7280;text-align:center;margin-top:2px}
+  .reveal{color:transparent!important;user-select:none;position:relative;transition:color .25s ease}
+  .reveal::after{content:"?";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#BCC9CD;font-size:28px;font-weight:300;background-color:#F1F6F7;background-image:repeating-linear-gradient(135deg,rgba(15,76,92,.05) 0 12px,transparent 12px 24px);border-radius:8px}
+  .reveal.show{color:inherit!important}
+  .ans.reveal.show{color:#0F4C5C!important}
+  .reveal.show{user-select:auto!important}
+  .reveal.show::after{display:none}
+  .cover{background:#0F4C5C;flex-direction:row;align-items:center;justify-content:space-between;padding:0 90px 0 130px}
+  .cover-left{max-width:720px}
+  .cover-art{width:560px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+  .cover-art img{max-width:100%;max-height:560px;display:block;border-radius:18px;background:#fff;padding:8px}
+  .cover h1{color:#FFFFFF;font-size:68px;margin-bottom:20px}
+  .cover .kicker{color:#BFD9DF;font-size:21px;margin-bottom:16px;letter-spacing:.1em}
+  .cover .sub{color:#BFD9DF;font-size:27px;margin-top:0}
+  .cover .bar{background:#E36414}
+  #home{position:absolute;right:10px;top:8px;width:52px;height:44px;z-index:5;display:flex;align-items:flex-start;justify-content:flex-end;text-decoration:none}
+  #home i{width:9px;height:9px;border-radius:50%;background:#E36414;display:block;margin:10px 14px 0 0}
+  #foot{position:absolute;left:72px;bottom:20px;font-size:16px;color:#6B7280}
+  #pager{position:absolute;right:72px;bottom:20px;font-size:17px;color:#6B7280}
+  #hint{position:absolute;right:72px;bottom:48px;font-size:15px;color:#C2C9CB;letter-spacing:.12em;transition:opacity .3s}
+  #nav{position:fixed;right:18px;bottom:18px;display:none;gap:12px;z-index:10}
+  #nav button{width:64px;height:64px;border-radius:50%;border:0;background:rgba(15,76,92,.85);color:#fff;font-size:34px;line-height:1}
+  #rotate{position:fixed;inset:0;background:#0F4C5C;color:#fff;display:none;align-items:center;justify-content:center;text-align:center;font-size:20px;z-index:20}
+  @media (max-width:900px){#nav{display:flex}}
+  @media (max-width:900px) and (orientation:portrait){#rotate{display:flex}}
+  #stage{transform:translate(-50%,-50%) scale(.55)}
+  @media (min-width:1200px) and (min-height:620px){#stage{transform:translate(-50%,-50%) scale(.68)}}
+  @media (min-width:1366px) and (min-height:700px){#stage{transform:translate(-50%,-50%) scale(.75)}}
+  @media (min-width:1600px) and (min-height:860px){#stage{transform:translate(-50%,-50%) scale(.95)}}
+  @media (min-width:1920px) and (min-height:1000px){#stage{transform:translate(-50%,-50%) scale(1.05)}}
+  @media (min-width:2560px) and (min-height:1400px){#stage{transform:translate(-50%,-50%) scale(1.5)}}
+</style>
+</head>
+<body>
+<div id="stage">
+
+  <section class="slide cover on">
+    <div class="bar"></div>
+    <div class="cover-left">
+      <div class="kicker">科创探究 · Blender 第 1 节</div>
+      <h1>扭纹花瓶 / 笔筒</h1>
+      <div class="sub">从 Tinkercad 的「拖方块」换到 Blender 的「改顶点」<br>做一个带扭纹、能直接切片打印的花瓶 · 60 分钟</div>
+    </div>
+    <div class="cover-art"><img src="data:image/jpeg;base64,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HQU9jgZpiqepoGRnrn2qRelNYZpy9KznsXAWiiiszQKKKKACikpaACiiigAooooAKKKKACiiigAopKWgAooooAKKKKACiiigAooooAKKKKAIpj8y0ijk470SctTkwGraOxlLcVDhqeyA+1NZOcinqflBqiREyBg0ppc4PFPwCM0CGKcH2qSmlPQ0q5AwRQMCAaAB0oooAXZ70bPelU0tADQpBzkUuCRxQTmkHHNABsNGw08ciigBm3Hel2570h60UgF2ijAHOKXtTTkmgApaApNG3HU0ANY9hSBSaeAPxoJwKYEbDFI5wtL3oK880gIiMDNC9Ke/YU0cEipnsVHcWiiisjUKKKKACikpaAEpaKKACikpaACiiigAooopAJRS0UwEopaKACiiigA7UlLRQAUUUlABS0Uh4BoAhzls+9SEYORUY+6DUw6VujBjqcgBJFIBkcUi8NTEOKmljPOKd2o4oGL2pKdtzyDSbTSAcMGjaPSmjIPNONACFR70AA96KKAF2e9Gz3pwORRnFADduO9G3PeijOKAF2D3o2rS0jGgBMD0pRSUAGgYpppOacQTQFHfmgQwUjAnjtUhwBTKAEwBTCcmpG4FNA70AMPXJqP+KpW61GRyaHsNbi0UUlYGwtFFFABRRSUALRRRQAUUUlAC0UUUAFFFFIAooopgFFFFABRSUtABRRSUALRRRQAU2T7pp1RzHgCnHcT2ET7tS44BqNRhfapY/u1sYixnjFOIBpqjDe1PoEKM7fWg0KcGn0DGocU+mlaXkigBaFx0NJg0UDHYHpRtFCnI96UmgBMAGjaD3pKUcUALtFG0Uuc0hNACYFKAKSgGgB1ITilpvOaAEpaNtDDA5oAY3JoC+tOFB4FAhjdaTtS9TSEYFADQM81G3U1LUZHU0ANB4FLSL0paxe5stgooopDCiiigAopKKAFopKWgBKWiigAopKKACloooAKKKKACiiigApKWigAooooAKifl8egqWoushNXDcmew6P7nNPTjIpqDg/WnoecetaGQtScEUwinJ6UAKRinKcikpV60ALQDg0uKQg0APopqnsaUmgYHrTgAabQDigB2BRtFKDSE9qADpRgUlAOKAFwKXAxRSE0AJS0nagZoAXtTCcmnH0pMUAJSNk8U7imk5NAABimv1p1Nxk5oENxxmmHpUj/dqMjg+lAEa06m/wAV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UUAFFJRQAtFJS0AFFFFABRRRQAlLRRQAUUGigApKWigAooooASilooAKSlooASloooASlpKWgAooooAKKKKACiiigApKWkoAWikpaACiiigAooopAFFFFMApKWkoAWiiigAooooAKKSloAKKKSgBaSlooAKKSloAKKKKACiikoAWkpaKACiiigAoopKAFooooASloooAKKKKACiiigAooooASlopKAFooooAKKKKACiiigBKWikoAWikpaACiiigBKWiigBKWiigApKWigAoFFFACUtFJQAtFFFACUtFFABRRRSAKSlopgFJRS0AFFFFABRRRQAUlLRQAUUUUAFFFFABRRRQAUlLRQAlFLRQAUUUUAJS0UUAFFJS0AFJS0UAFFFFABRRRQAUlLRQAUUUUAFJS0UAFFFFABRRRQAlLRRQAUUUUAFJS0UAFFFFABRRRQAlFFLQAUUlLQAUlLRQAUUUUAFJS0lAC0UUlAC0UUUAFFFFABRRRQAUUUUAFFFFACUUtFACUtFJQAtFFFABRRRQAUUlLQAUUUUAFFFFABRRRQAUUdqKACiiigAooooAKKKKACiiigApKWigBKWiigAooooAKKKKACiiigAooooAKKKKACkpaKACiiigAooooAKSlooAKSlooAKKKKACiiigAooooASlpKKAF70UUUAFJS0UgCiiimAUUUUAFFFFABRRRQAlLRRQAUUUUAFFFFAAKSlpKAFpKWigApKWigAooooAKKKKACiiigAooooAKKKKACiiigApKWigAopKWgAooooASloooASloooAKKKKACiiigAooooAKKKKAEpaSloAKKKKAE7UUtFABRRRQAlApaSgApaKKAA0lLSUAFLRRQAUUUUAFJRS0AFJS0UAFFJS0AFFJS0AFFFFABRRRQAUUUUAJS0UlAC0UUUAFFFFABRRRQAUlLSUAFLRRQAUUUUAFFFFABRRRQAUUUUAFFFJQAtFFFABRRRQAUUlFAC0UUUAFFFJQAtFFFABRSUUALRRRQAUUUUAFFFJQAtFFFABRRRQAUUUUAFFJS0AFFFFABRRRQAUUlLQAUUUUAJRS0CgAooooAKKKSgBaKKKACiiigAooooAKSlooASilooAKKSloAKKSloAKKKKACkpaKACiikoAWiiigAooooASloooAKKKKAEpaKSgBaKKKACiiigAooooAKKKDQAUUUUAFFFFABRRRQAUUlKaACiiigAooooAKKKKAEpaKKAEpaKKACiiigAooooAKKKKACikxRQAUtFFABR2oooAKKKKACiiigBKXvRRQAUd6KKQBQKKKYBSUUUALRRRQAGjvRRQAlLRRQAUgoooAWkoooAWiiikAhooopgLRRRQAUneiigBaD0oooASloooAKBRRQAlLRRQAGiiigAooopAFHeiimAUUUUgCiiimAUUUUAf//Z" alt="扭纹花瓶成品样图"></div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">今天 · 一句话目标</div>
+    <h1>做出一个能打印的扭纹花瓶</h1>
+    <div class="cols">
+      <div class="card"><b>① 换工具</b>认识 Blender 界面，学会转视角、选中、进出编辑模式</div>
+      <div class="card"><b>② 做花瓶</b>圆柱 → 环切收腰 → 扭曲 → 加壁厚</div>
+      <div class="card"><b>③ 导出</b>导出一个能直接送切的 STL 文件</div>
+    </div>
+    <p class="sub">下课时你手里要有一个自己做的 STL 文件，并且说得清它是怎么一步步做出来的。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">新工具 · Blender</div>
+    <h1>从「拖方块」升级到「改顶点」</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li><b>它是干什么的：</b>专业的 3D 建模软件，擅长做花瓶、杯子这种圆润带曲线的造型</li>
+          <li><b>怎么用：</b>在 3D 视图里用键盘命令（G 移动 / R 旋转 / S 缩放）直接改模型的顶点和面</li>
+          <li><b>什么时候用得上：</b>想做扭纹、曲面这类 Tinkercad 拖方块做不出来的东西时</li>
+        </ul>
+        <div class="hint">Tinkercad 是拼积木；Blender 是捏橡皮泥——今天先捏一个花瓶。</div>
+      </div>
+      <div class="split-img"><img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAJkAaQDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2iikpaQBRRRQAUUUUAFFFFABRSUUALSUtFABSUtFABRRRQAlLRRQAlLRRQAlLRRQAUUUUAFFFFABRRSUALRSUUAFLSUtABRRRQAUhpaKACkpaKACiiigBKWkpaACiiigAooooAKKKKAEpaKKACkpaKACiiigAooNFACUtFFABRRRQAUUUUAJS0UUABopKWgAoooAJ6DNACUU8Rt6U4RHuRT5WLmRHSVYEC45JpwhT3qvZsnnRVpatCNB/CKcFHYCn7MXOU8H0NLhvQ1eAAFL9KPZhzlDa3900ux/7p/Kr1ABJwKfs0HOURFJ/cNHlyf3DWkBgUxhijkQc7KHlv/dNHlv/AHTV6ij2aDnKOx/7ppNrf3TV8UjCj2aDnKGD6UVcNGAeoFL2Ye0KdFW9q/3RTXjQ87aPZsfOirS1OY1+lNMQ7Gl7NhzohpakMR9RTSjA1PKyuZDKWgg+lFIYUlLRQAUUlFABS0UUAFFFJQAUtFFABRRRQAUUUUAJS0UUAFFFFABRRRQAlLSUtABRjNGKcgG6rUG9yHNIApPtThH6mn0lWoJGbmxY1GelPpF6UtWIKByaKUYx1oAdRSZFJuoAWnqMCmAk80u40APoNMLGjJoAeOTxUgGKiA9etNOc0AT0HFQZPrRzmlYdx7DBopMcc0xsg4piJKKjyfWjJ9aLAOYYpKOSOtMyQcUAPopm40u6gLiGkpWPHSm7hQA6mv60uR60EcUAR0hUHtS0tFhJsjZcDNNqR/u1GalwTKU2goopAwJx0rN02jRTTFooORRUFhRRRQAUUUUAFFFFABz7UUUUAJS96KKACiiigAooqSND1NNK7E3Yaq9zTGYlvl4FWCo2ketVPqMVvGKRjKTZNSr96kHQGgMAfemQS0hxTCxNC9adhku7HFIWNJR2oAVck8mnUijilpAFL1NJxSqQKYDulLTdwpN3tSAdTkHc0wHJpSzUASUh5qPcaNzetAXHY5pyjHWm8kcmmlmB5NAyWkbkVHub1pNzetAri0opDnseabuNMB9Iwpu4+1G8+lFgEpRSE47UbhSAWmHinAj1pG6ZoASgE0UUxDGJDUu4d6SQdDTKAJGIK+tR0H7pqMOR15oAl7VCak3Ar1qPHrQA5JMEK3IJqV0K1Ukb5gBWhHu8sbhzjmolFMuMmiCipJFGMio6xasbJ3CiiikMKKKKACijmigApKWigAooooAKnU5UVBT45VQhX4B6Grg9SZrQmANRSwkksvPtU4orUyKZYgbemKRPvVakiWQc8H1qHyHVs9RTTJaA0qdaQ/KOeKRWOOKYiWkLDpnrUZJPWlTk0AS7j6UhJopDQALyakpFGBS0AJR16UEj1pQcCgBwGBS0zfRuoGL3pyr3NNGTQWYUASUjAEe9M3mjc3rRYLidDinAUHJGc80zcaAJKY470m40u4nigBKKQkjtQHHpQIUjIplO3CkbBOQaAEpcUDFFAEeSD1pQ/rRIO9M60wHuwK00Yoxxiod2D1oAlPQ1BT9/rTFGTxzQANwpPShG3DB61Ots7j5vlFWYYI4+VXJ9TSuNIr2sHJkkHPYVap2KQjFSykMdQRzVanzSbnKKeF6/4UyspvU0ggpKWioLCkpaKAEP0opaKACiiigBKWiigAprqHUqe9OpKAK8NzJbyGNwWQfmK0onSRcqwNZt6hKhx261WVip4OPpWyd0YtWZv0VlQ3kq453D3q3Fext94FD+lUK5ZZVYcgGmGFf4eKejKwypBHtTqLhYrtA/bBoWNlBypqzRTuKxULY6ihW3HFWiAeoBpNi/3RRcOUgJNITVjyl96aYAejGncVmRKMn2p9PEWB1pNjdqLhZjCMUAZpxRsdM0YYDG2gBRxQeRTfm9KPm9DQAh604D1oAOOlIS3oaAH011zyKTLUAt70ANpQOKUgjkCk+b+7QAEZFRng4qUB/7ppDGzfw0CI+tOwMYp/lP6ClEJ9RRcdisQQSKAx9asmAHq1KII++TRdBZlbcSOaaCOlXhGg/hFKFUdAKXMHKU1Rm6KaBZksSzYq6aSi4+UgS2jXrlvrUqxov3VA/CnU1pEXlnApXHYU0lQSXka9AWqpLeySZC4Ue3WgC9NPHF95ufSqNxeSSfJH8mfzqu7YBJ60+zQkmRvwqW7IaV2WI1CIFpaKWsTYKKKSgBaKKKACiiigAooooAKKKKACikpaAEYBlIPes51KuVPY1pVVvU6OPpVwdnYia0KynFPBpgGaVQRWpkOEjIflYj6VZiu5f75/GqxRjyOabgg9MUwNJb2QfeVWqVb1D95SKzEfsakpBc1EuIW6OPxqRWDdGBrHJxTQxB44osO5uUVkJM3TcQfrUomlHSQ/nRYLmlRWeLmYfxfpThdyjqFNFguXqKpi8bugpVvlz9w/nQFy5RVUXa/wBw/nS/a1/uGgCzRVf7WmPumj7Wn900AT0tV/tUfoaDdxD1/KgCxRVf7XH2BpPta/3D+dAFmiqpu/RKQ3bdlFAXLdBqmbt+yio3vJOgx+VAXL9FZv2qVv4iKaXY9WJ/GiwXNMuq9WA/GozcQj+P8qz6RiAOaAuXnvIwOhNQNfEnCIB7mqbMWptArll55W6ufoKiJ7k0inI96QqznngUAMdyenSkAPWpVRR1prNk4HSgBgjZ3AziryqFUAdKgthkluw4FWKym9TWC0CiiioLEpaKKACiiigAooooAKKSigBaKSloAKKSigBajnXdEwqSkoQGaODTyQRkUsi7JSv5UAjOD0rdGDQI+0+oqXIYZ60wxg9DSAMh6ZFUIe0antg0BSvfIpwIIzTSc0AGxjyMGkKMOopysV5FSqwPSgCvinK5HHap+Pak2j0FADQQRxSk4pNijpSgA9TigBhYmkqXyh6mgxe9ADFYinhgaTyj6ijy2z1oAfRTQGHWlKsemMUANZvSmk0/y29qPKb2oAYCRTwwPWgxN60CI+ooAdSE4HNGCo5OaQpu5JoAazk8CmVN5S+ppfLSgCAU4N2NTbF9BTWYDgYoAaTxwMmmFHPJp4POc04c0ARiL1NO2Ioyf1pxIAyaiYljSACcngYFOByM0gRjQRt4zQAx2LfKoppUKvJ5PSpeAKbEC82T0FJuyGkWI12oBTqKSsDcWiiigAooooAKKKSgBaKT8KKAFooooAKKKKACikpaACiiigCteL8ofuOtQbcjIq9Iu6Mr6iqCNsbBrWD0MprUkjbHympajZQacucY71ZAcA9KeEVhkE1H9aVTg5pgO8s9jSbWU9KlBBGRS0AMRs8Hg0pNBx6UqkdCKAGUVNsWkMY7ZoAYrkdakByOKb5Y9aAjDoaAHUhIFLyeBim+W1ACE560AkUuxqNjUAOVgadUexqcNw6igB1MZ+wpSGPTpTfLPrSAbQDin+WfWl8v3pgIGyKU8daNgHek4PBpAMZ88Cm4J7VPtX0FKPagCAIx7U7aVGSakJwM1ExyaAF2g8k0oAHQU0HBpxOBmgBHbA461D1NSbSTk0NhBnHNAxjnOAenepIFwpb1qHrx61aUAKBWc3oXBC0UUVmaCUtFFABRRRQAUUUUAFFFFIApKKWmAlLRRQAUUlLQAlLSUtABVGZQJSMfSrtQXi8Bx24NVB2ZM1dEMZP3T+FOzzxTAeARUigMMjrWxiSIwYc9aUop7VFgg5FSo24UAIFKnINP5I4pCaRTg5oAD9KKlVgwzS4HpQBGrY4PSpAcik2L6UgG3pQA80xjTgNwzmjYexpgMp6vng0mw0bG9KAJKKYu4dRxSkn+EUgBmxxTCSetLtb0o2t6UwAMR0pwINN2H0pQrDpQA6kZsfWjJ6cUmzPU0gGE5NJUmwZpQg9KYDA2OtOJwOOaU4XtzTAeaQCFWY0oj9TTxg0E4GTQAwqqjJpmec4oY7jQFJ7UDFzxmojl2zTn9PSmSHAwOpoAdCuZM9hVio7ddsYPc1JWMndmsVZBRRRUlBRSUtABRRRQAUlLSUALRRRQAlLRRQAUUUUAJS0lLQAUUUUAFNcblKnoRTqSgCgoIYoe1OUlTTrtdsm4d6RCHWt07owasyUHIyKOhyOtMXj6U4g0xEgAbkUbTTFJU5qVSG5FMBgyp6VKjZHvSU0kA8UgHk+lNpy7T7Gl20wGA+lSKwP1puz3o2mgCSgnFNBI4PWkIY0gBmzSAkdDS7T6UbT6UwHhgRS1HtanAnvSAWms2eBQQxpNpoAbTlbHWjaaXZ70AOprNjgUmQOhpQAfegBnU0YNSAD0oJx1oAYARzTT83eh2yfakBoAcAB2psr44HWlZsDjk1GFJPNADRTTyeOp4p0h/hH40sC5fPpSbsikrsnHA4paKKwNgooooAKKKKACiiigAopKWgAooxRQAlLRSUALRRRQAUUUUAFJS0UAFFFFAEN2uY93pVUDByOner7AMpU96o4KsVPatIPSxnNdR5p8bdjTEIPymnFfStDMkwKACpyDSI2eD1pSaAH5JHFNNIrEGpVIIyKAI6kRs8UYFJtH0oAkppbHSkDds/jS7fegBtOVsdaTafWjaaYEmaKYMinZJHFIAJxTCc9aXa1G00AAbHFPBpm00oBXnNADqYzdhSn5u9AUetADaAcU/aKDgUAJmmHLUE59qcDkUANCetDbVGacSAMmoWJY5oAM5NI5I6daXGBk03rzQMYRtGTViFcRj35qDG9xVkVnNlwXUWikpazNBKWkpaACiiigAooooAKKKSgBaKSikAtFFFMAopKWgBKWiigApKWigBKWiigAqpdrtkDDvVuobpcx59KcXZkyV0V8cAipY23D3FQxnadp79KkHBz3rcxHmnrhh6GmYyMjmgZBzQA/Z70DcppykEUpNMBQQRTSc0mTmnjaR0oAZTlbHXpTtopCgpAPHSim/d70uN3egBCc8CkHHSl2GjYaYDlbPXrS0zafWlBwMGkA4kCmE5pdpPejZ70ANpynNLtFIQB9aAFJx1qMkmnZyeadQBGAfSlK45JpxOOTUbNk0ABw3Wl6U0Zob5uOlADHbceOlNOQPrUmAozURJJJoGPgGWz6CpqbCMJ9eafWMndm0VZBRSUtSMSloooAKSlooASloooAKKKKAEooooAWiiigBKKWigApKWigApKWkoAWiiigBKRxuUj1p1FAFBRxg9RUgyVpJ12zHHQ0Idp9q3Wpg1Zj0bafapeoqMqDTkyOKYhcAcjinYLDOaYaVSQaAFKmgZBp4ORmlpgCsGHvSk4ppx2FKu09RzSAaaAcU/aPSjYKAFVs0tN2470ZzxmgBWb0ptO20bRQAinFOB9KTYKQ4B4oAVmA+tM6808AGlwPSgCPmnDjqOKcSAOajZiTQAMCx9qAoFANDHHA60AI5xwOtMBpdpPWhsL060AMYbjjsKRuWCj8acThSe9JEvz5PWk3ZFJXZNwBiloFFYGwUUUUAFFFFABRSUtABRRRQAUlLRQAnFFLRQAcUUlLQAUlLRQAUUUUAFJRS0AFFFFABRRRQBWuxyD+FNUBl96lux8gPoahX5Tnsa1hsZT3Hxkj5T+FOJ5ppODUigMMjirIFUg8HrSlRTNpHSnqcj3oAApHINO5I4ppNKpI6UwDB9KMGpFORRSARW7GnE0049BQCO9ACE5NFP2ijaKAEVuxp1IQAKTI6dqABm9KbTwBilwPSgBgOOlOzxmlJAFMLEmgBCGY80bPU04HNDHAzQA0hVHvTQfWg5JpQp70ABOBmowCTnFPxk80jtgcdaBjGwOKdAOCfWmEcZNSxjCiom9CobjqKKKyNQpKWigBKKWigAooooAKKKKACkpaKACiiigAooooASlopKACloooAKKKKACiiigBKWiigCOcZiNQDpirE3+rNQKMnHetIbGc9xwXcOKVSVPNNXKNzUvatDMUcijPNImM46U4qaAHAKw6UbfQ0wZU1IDkZFADQpByDT+3SkJoBIPFABg+lJUikGlouAxWxwadkdaCaQGgBCc0lSDHaloAjBIpxPFKxxTMnNACEMaNhp4NBOKAG7cd6TAJzQSTQM9qAF4FMc9hTjnpQEUUAMGetJjJyae5xxTO1AEcnJwOgqZeAKjYYGO5qQVnM0gLRRRWZoFFFFACUtFFABRRRQAlLRRQAUlFLQAUUUUAFJS0UAFFFHegAooooAKKBRQAUlLRQAUUUUAMl/1ZqAgjB7VNN93HrTI+Vwa1hsZz3HYDDkUqgkY60iggYHSlU4OasgORUiHI96dwaaVwcigQ760gxnpS4JGaQg+lADggPINBQ+tNVsH2qSgBgUg5FO59KUmm0AGDRg+lSA5FFAxi5HalPtSsaaDjpQITaaNpqQUhOOaAG7SOc0Yz1oJyaQUALtFBOKXPFJtJNADM80pPHAp+wCmnGeKAGBSTk0khHQU9jgZpiqepoGRnrn2qRelNYZpy9KznsXAWiiiszQKKKKACikpaACiiigAooooAKKKKACiiigAopKWgAooooAKKKKACiiigAooooAKKKKAIpj8y0ijk470SctTkwGraOxlLcVDhqeyA+1NZOcinqflBqiREyBg0ppc4PFPwCM0CGKcH2qSmlPQ0q5AwRQMCAaAB0oooAXZ70bPelU0tADQpBzkUuCRxQTmkHHNABsNGw08ciigBm3Hel2570h60UgF2ijAHOKXtTTkmgApaApNG3HU0ANY9hSBSaeAPxoJwKYEbDFI5wtL3oK880gIiMDNC9Ke/YU0cEipnsVHcWiiisjUKKKKACikpaAEpaKKACikpaACiiigAooopAJRS0UwEopaKACiiigA7UlLRQAUUUlABS0Uh4BoAhzls+9SEYORUY+6DUw6VujBjqcgBJFIBkcUi8NTEOKmljPOKd2o4oGL2pKdtzyDSbTSAcMGjaPSmjIPNONACFR70AA96KKAF2e9Gz3pwORRnFADduO9G3PeijOKAF2D3o2rS0jGgBMD0pRSUAGgYpppOacQTQFHfmgQwUjAnjtUhwBTKAEwBTCcmpG4FNA70AMPXJqP+KpW61GRyaHsNbi0UUlYGwtFFFABRRSUALRRRQAUUUlAC0UUUAFFFFIAooopgFFFFABRSUtABRRSUALRRRQAU2T7pp1RzHgCnHcT2ET7tS44BqNRhfapY/u1sYixnjFOIBpqjDe1PoEKM7fWg0KcGn0DGocU+mlaXkigBaFx0NJg0UDHYHpRtFCnI96UmgBMAGjaD3pKUcUALtFG0Uuc0hNACYFKAKSgGgB1ITilpvOaAEpaNtDDA5oAY3JoC+tOFB4FAhjdaTtS9TSEYFADQM81G3U1LUZHU0ANB4FLSL0paxe5stgooopDCiiigAopKKAFopKWgBKWiigAopKKACloooAKKKKACiiigApKWigAooooAKifl8egqWoushNXDcmew6P7nNPTjIpqDg/WnoecetaGQtScEUwinJ6UAKRinKcikpV60ALQDg0uKQg0APopqnsaUmgYHrTgAabQDigB2BRtFKDSE9qADpRgUlAOKAFwKXAxRSE0AJS0nagZoAXtTCcmnH0pMUAJSNk8U7imk5NAABimv1p1Nxk5oENxxmmHpUj/dqMjg+lAEa06m/wAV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UUAFFJRQAtFJS0AFFFFABRRRQAlLRRQAUUGigApKWigAooooASilooAKSlooASloooASlpKWgAooooAKKKKACiiigApKWkoAWikpaACiiigAooopAFFFFMApKWkoAWiiigAooooAKKSloAKKKSgBaSlooAKKSloAKKKKACiikoAWkpaKACiiigAoopKAFooooASloooAKKKKACiiigAooooASlopKAFooooAKKKKACiiigBKWikoAWikpaACiiigBKWiigBKWiigApKWigAoFFFACUtFJQAtFFFACUtFFABRRRSAKSlopgFJRS0AFFFFABRRRQAUlLRQAUUUUAFFFFABRRRQAUlLRQAlFLRQAUUUUAJS0UUAFFJS0AFJS0UAFFFFABRRRQAUlLRQAUUUUAFJS0UAFFFFABRRRQAlLRRQAUUUUAFJS0UAFFFFABRRRQAlFFLQAUUlLQAUlLRQAUUUUAFJS0lAC0UUlAC0UUUAFFFFABRRRQAUUUUAFFFFACUUtFACUtFJQAtFFFABRRRQAUUlLQAUUUUAFFFFABRRRQAUUdqKACiiigAooooAKKKKACiiigApKWigBKWiigAooooAKKKKACiiigAooooAKKKKACkpaKACiiigAooooAKSlooAKSlooAKKKKACiiigAooooASlpKKAF70UUUAFJS0UgCiiimAUUUUAFFFFABRRRQAlLRRQAUUUUAFFFFAAKSlpKAFpKWigApKWigAooooAKKKKACiiigAooooAKKKKACiiigApKWigAopKWgAooooASloooASloooAKKKKACiiigAooooAKKKKAEpaSloAKKKKAE7UUtFABRRRQAlApaSgApaKKAA0lLSUAFLRRQAUUUUAFJRS0AFJS0UAFFJS0AFFJS0AFFFFABRRRQAUUUUAJS0UlAC0UUUAFFFFABRRRQAUlLSUAFLRRQAUUUUAFFFFABRRRQAUUUUAFFFJQAtFFFABRRRQAUUlFAC0UUUAFFFJQAtFFFABRSUUALRRRQAUUUUAFFFJQAtFFFABRRRQAUUUUAFFJS0AFFFFABRRRQAUUlLQAUUUUAJRS0CgAooooAKKKSgBaKKKACiiigAooooAKSlooASilooAKKSloAKKSloAKKKKACkpaKACiikoAWiiigAooooASloooAKKKKAEpaKSgBaKKKACiiigAooooAKKKDQAUUUUAFFFFABRRRQAUUlKaACiiigAooooAKKKKAEpaKKAEpaKKACiiigAooooAKKKKACikxRQAUtFFABR2oooAKKKKACiiigBKXvRRQAUd6KKQBQKKKYBSUUUALRRRQAGjvRRQAlLRRQAUgoooAWkoooAWiiikAhooopgLRRRQAUneiigBaD0oooASloooAKBRRQAlLRRQAGiiigAooopAFHeiimAUUUUgCiiimAUUUUAf//Z" alt="扭纹花瓶成品样图"><div class="art-cap">今天的目标：一只带扭纹、中空、能打印的花瓶</div></div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">先认识界面 · 六个区域</div>
+    <h1>每个区域干什么、怎么用、什么时候用得上</h1>
+    <table>
+      <tr><th>区域</th><th>作用（它管什么）</th><th>怎么用</th><th>什么时候用得上</th></tr>
+      <tr><td>3D 视图</td><td>看到模型、亲手改造模型的地方</td><td>中键转视角、滚轮缩放</td><td>全程都在这儿干活</td></tr>
+      <tr><td>模式下拉（左上）</td><td>切换「物体模式 / 编辑模式」</td><td>点下拉，或按 Tab</td><td>改形状进编辑模式；加修改器回物体模式</td></tr>
+      <tr><td>工具栏（左侧）</td><td>常用操作的按钮</td><td>点选移动 / 旋转 / 缩放</td><td>忘了快捷键时点它</td></tr>
+      <tr><td>大纲视图（右上）</td><td>列出场景里所有东西</td><td>点名字选中物体，眼睛图标隐藏</td><td>找不到物体、要删默认立方体时</td></tr>
+      <tr><td>属性面板（右下）</td><td>调参数：单位、修改器都在这</td><td>点左侧图标切换页签</td><td>设单位、加修改器、导出前看参数</td></tr>
+      <tr><td>时间轴（底部）</td><td>做动画用的</td><td>这节课不用</td><td>以后做动画才会用</td></tr>
+    </table>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">热身 · 先学会「看」和「选」</div>
+    <h1>视角操作练三遍</h1>
+    <div class="cols">
+      <div class="card"><b>选中物体</b>鼠标左键点一下（不是右键）</div>
+      <div class="card"><b>转 / 缩放 / 平移</b>中键拖动转视角 · 滚轮缩放 · Shift+中键平移</div>
+      <div class="card"><b>快速切视图</b>小键盘 1/3/7 = 前/右/顶视图 · 小键盘 . = 聚焦选中物体</div>
+    </div>
+    <div class="hint">没有小键盘的笔记本：按 ~ 键出视角菜单，或菜单 View → Viewpoint；点视图右上角 Z 球也能切顶视图。</div>
+    <p class="sub">先练一遍：把视角转到正面 → 放大 → 选中物体 → 转到「从下往上」看底面 → 再转回来。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 0 · 开课清场</div>
+    <h1>只删默认立方体，相机和灯光留着</h1>
+    <div class="cols">
+      <div class="card"><b>① 启动</b>打开 Blender → 启动页选 General → 新建</div>
+      <div class="card"><b>② 删立方体</b>左键点中默认立方体 → 按 X → 选 Delete</div>
+      <div class="card"><b>③ 留相机灯光</b>导出时勾 Selection Only 就不会把它们带进 STL；拍照还要用</div>
+    </div>
+    <div class="hint">启动后窗口全黑（标题栏正常）：教室笔记本老显卡不认默认 Vulkan 后端 → 双击 blender_startup_opengl.cmd 启动，或 Edit → Preferences → System → Display Graphics → Backend 选 OpenGL。</div>
+    <p class="sub">可选：场景属性 → 单位 → Unit System 选 Metric、Unit Scale 填 0.001、Length 选 Millimeters，这样屏幕上数字就是毫米。</p>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 1 · 加圆柱，进编辑模式（10′）</div>
+    <h1>先立一根 6 边的圆柱</h1>
+    <div class="split">
+      <div class="split-text wide">
+        <ul>
+          <li><b>Shift + A</b> → Mesh → Cylinder（网格 → 圆柱体）</li>
+          <li>点左下角 «Add Cylinder» 面板填三个数：<br>Vertices 顶点数 <span class="num">6</span>　Radius 半径 <span class="num">30</span>　Depth 深度 <span class="num">60</span></li>
+          <li>按 G → Z → 输入 <span class="num">30</span> → 回车，让底面对齐地面</li>
+          <li>按 <b>Tab</b> 进 Edit Mode（再按 Tab 回 Object Mode）</li>
+        </ul>
+        <div class="hint">为什么是 6 边？边数少，后面扭出来才看得见纹；12 边以上扭完像圆筒。检查点：能自己进出编辑模式。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 2 · 环切（20′ 的本体）</div>
+    <h1>给圆柱加 6 层环线</h1>
+    <div class="split">
+      <div class="split-text wide">
+        <ul>
+          <li><b>环切是干什么的：</b>在圆柱上横向加一圈一圈的线，后面就能逐圈改粗细</li>
+          <li><b>怎么用：</b>进编辑模式，按 <b>Ctrl + R</b>，鼠标悬停在<b>竖边</b>上，滚轮往上滚加到 <span class="num">5 刀</span>（每条竖边切成 6 段、整圈共 7 层），左键确认，再右键退出</li>
+          <li><b>什么时候用得上：</b>想在模型中间加「关节」、做收腰或造型时</li>
+        </ul>
+        <div class="hint">数错刀数想重来：Ctrl + Z 撤销。检查点：正视圆柱上能看到 6 圈横线。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 2 续 · 逐圈缩放收腰</div>
+    <h1>从底到顶 7 圈，按系数缩放</h1>
+    <div class="split">
+      <div class="split-text">
+        <ul>
+          <li>按 <b>2</b> 切到「边选择」，Alt + 左键 点中一圈横环（整圈变亮）</li>
+          <li>按 <b>S</b>，直接输入系数，回车</li>
+        </ul>
+        <div class="hint">缩放以圈中心为基准；缩完像沙漏 / 花瓶腰就对了。</div>
+      </div>
+      <div class="split-img">
+        <table>
+          <tr><th>层（从底往上）</th><th>缩放系数</th><th>输入</th></tr>
+          <tr><td>第 1 圈（底）</td><td>1.00</td><td>不动</td></tr>
+          <tr><td>第 2 圈</td><td>0.90</td><td>S 0.9 ⏎</td></tr>
+          <tr><td>第 3 圈</td><td>0.80</td><td>S 0.8 ⏎</td></tr>
+          <tr><td>第 4 圈（腰）</td><td>0.70</td><td>S 0.7 ⏎</td></tr>
+          <tr><td>第 5 圈</td><td>0.78</td><td>S 0.78 ⏎</td></tr>
+          <tr><td>第 6 圈</td><td>0.90</td><td>S 0.9 ⏎</td></tr>
+          <tr><td>第 7 圈（瓶口）</td><td>1.00</td><td>不动</td></tr>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 2 收口 · 删顶面做成开口</div>
+    <h1>不删顶面，打出来是实心坨</h1>
+    <ul>
+      <li>保持在「面选择」（按 <b>3</b>），左键点住<b>顶面</b>（Numpad 7 转到顶视图更好点）</li>
+      <li>按 <b>X</b> → 选 <b>Faces / 面</b>（别选成 Vertices 顶点）</li>
+      <li>检查点：顶视图能透过瓶口看到底；回正视有收腰</li>
+    </ul>
+    <div class="hint">X 的菜单里三个选项别选错——Faces 才是只删面。此刻还没有壁厚，是「纸片」，下一步加厚。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 3 · 修改器三件套（10′）</div>
+    <h1>扭曲 → 细分 → 实体化，顺序不能乱</h1>
+    <table>
+      <tr><th>顺序</th><th>修改器</th><th>参数</th><th>作用</th></tr>
+      <tr><td>1</td><td>Add Modifier → Deform → Simple Deform</td><td>Twist / 变形轴 Z / 角度 180°</td><td>拧出螺旋扭纹</td></tr>
+      <tr><td>2</td><td>Add Modifier → Generate → Subdivision Surface</td><td>Levels 2</td><td>表面变圆润</td></tr>
+      <tr><td>3</td><td>Add Modifier → Generate → Solidify</td><td>Thickness 2.5 / Offset -1</td><td>加壁厚（能打印的关键）</td></tr>
+    </table>
+    <div class="hint">先按 Tab 回 Object Mode，修改器在右侧蓝色扳手图标里。检查点：顶视图瓶口有一圈约 2.5mm 厚度，扭纹看得见。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 4 · 导出 STL（10′）</div>
+    <h1>两个勾打上，才是带花纹的中空花瓶</h1>
+    <div class="cols">
+      <div class="card"><b>导出前</b>左键选中花瓶 → File → Export → STL (.stl)</div>
+      <div class="card"><b>导出窗口</b>Selection Only ✅　Apply Modifiers ✅　Scale 1.0</div>
+      <div class="card"><b>切片软件</b>拖入 Bambu Studio：底面贴平台、层高 0.2mm、壁 2~3 层、填充 10–15%</div>
+    </div>
+    <p class="sub">检查点：文件大小不是 0（约 120KB）；切片里尺寸约 50 × 50 × 60mm，能看到中空、有壁厚、有扭纹。</p>
+    <div class="hint">不勾 Selection Only 会把相机灯光也带进去；不勾 Apply Modifiers 导出来是光身圆柱。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">步骤 5 · 收尾 + 自查三问（5′）</div>
+    <h1>存好文件，再自己答三问</h1>
+    <p class="sub" style="margin-bottom:10px">按 Ctrl + S 存 .blend，和 STL 放同一个文件夹（文件名 s01_twist_vase）。</p>
+    <div class="q"><span class="n">Q1</span>开口了吗？——顶面删了没？</div>
+    <div class="ans reveal">删了。顶视图能透过瓶口看到底。</div>
+    <div class="q"><span class="n">Q2</span>有壁厚吗？</div>
+    <div class="ans reveal">有。Solidify 厚度 2.5mm、Offset -1（往里长）。</div>
+    <div class="q"><span class="n">Q3</span>扭纹看得见吗？</div>
+    <div class="ans reveal">看得见：6 边圆柱 + Simple Deform Twist 180°。</div>
+    <div class="hint">下节预告：第 2 节「带把手马克杯」——复用今天的圆柱 + 环切，新增挤出/桥接做把手。</div>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">常见问题 · 先自己找，再看救法</div>
+    <h1>卡住了对照这张表</h1>
+    <table>
+      <tr><th>现象</th><th>原因</th><th>救法</th></tr>
+      <tr><td>启动后窗口全黑</td><td>老显卡不认默认 Vulkan 后端</td><td>用 blender_startup_opengl.cmd 启动；或 Preferences → System → Backend 选 OpenGL</td></tr>
+      <tr><td>扭完像圆筒没花纹</td><td>圆柱边数太多（12+）</td><td>改 6 边；Twist 180°；细分 1~2 级</td></tr>
+      <tr><td>扭转没变化</td><td>变形轴不是 Z 或角度是 0</td><td>轴改 Z、角度填 180°</td></tr>
+      <tr><td>打完是实心坨</td><td>忘删顶面</td><td>面选择 → 点顶面 → X → Faces</td></tr>
+      <tr><td>导出是空 / 光圆柱</td><td>没勾两个勾</td><td>Selection Only + Apply Modifiers 都打上</td></tr>
+      <tr><td>没有壁厚 / 有破面</td><td>忘加 Solidify 或 Offset 填了 +1</td><td>厚度 2.5、Offset -1</td></tr>
+      <tr><td>尺寸太大或太小</td><td>单位没设或数值填错</td><td>场景单位 0.001+毫米；半径 30 = 直径 60mm</td></tr>
+      <tr><td>环切刀数不对</td><td>滚轮数错</td><td>Ctrl + Z 重来；刀数 = 5</td></tr>
+      <tr><td>选不中顶面</td><td>视角太低看不见</td><td>Numpad 7 转顶视图再点</td></tr>
+    </table>
+  </section>
+
+  <section class="slide pad">
+    <div class="bar"></div>
+    <div class="kicker">复查表 · 做完对照检查</div>
+    <h1>完工复查：逐项对照，打勾才算过</h1>
+    <table>
+      <tr><th>检查项</th><th>对照值</th><th>打勾</th></tr>
+      <tr><td>圆柱参数</td><td>6 边 · 半径 30 · 高 60</td><td class="c">☐</td></tr>
+      <tr><td>环切层数</td><td>Ctrl+R 5 刀 → 整圈共 7 层</td><td class="c">☐</td></tr>
+      <tr><td>收腰轮廓</td><td>1.00 → 0.90 → 0.80 → 0.70 → 0.78 → 0.90 → 1.00</td><td class="c">☐</td></tr>
+      <tr><td>瓶口开口</td><td>顶面已删（面选择 → X → Faces）</td><td class="c">☐</td></tr>
+      <tr><td>修改器顺序</td><td>Twist(Z, 180°) → 细分 2 级 → Solidify(2.5, Offset -1)</td><td class="c">☐</td></tr>
+      <tr><td>STL 导出</td><td>勾 Selection Only + Apply Modifiers，Scale 1.0</td><td class="c">☐</td></tr>
+      <tr><td>切片检查</td><td>约 50×50×60mm，中空、有壁厚、有扭纹</td><td class="c">☐</td></tr>
+      <tr><td>文件保存</td><td>.blend + .stl 同名同文件夹</td><td class="c">☐</td></tr>
+    </table>
+  </section>
+
+  <div id="nav"><button id="prev" aria-label="上一页">‹</button><button id="next" aria-label="下一页">›</button></div>
+  <div id="rotate" onclick="this.setAttribute('data-off','1');this.style.display='none'">把手机横过来看，更清楚<br><br><span style="font-size:15px;opacity:.7">点一下继续</span></div>
+  <div id="foot">科创探究 · Blender 第1节 · 扭纹花瓶/笔筒 · 2027-01-02</div>
+  <a id="home" href="index.html"><i></i></a>
+  <div id="hint">空格 揭晓</div>
+  <div id="pager"></div>
+</div>
+<script>
+(function(){
+  var stage=document.getElementById('stage');
+  if(!stage) return;
+  var slides=Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var pager=document.getElementById('pager');
+  var hint=document.getElementById('hint');
+  var rot=document.getElementById('rotate');
+  var i=0;
+  var _h=parseInt((location.hash||'').replace('#',''),10);
+  if(!isNaN(_h)) i=Math.min(Math.max(_h-1,0),slides.length-1);
+
+  function hasClass(el,c){ return (' '+el.className+' ').indexOf(' '+c+' ')>=0; }
+  function addClass(el,c){ if(!hasClass(el,c)) el.className=(el.className+' '+c).replace(/^\s+|\s+$/g,''); }
+  function removeClass(el,c){ el.className=(' '+el.className+' ').replace(' '+c+' ',' ').replace(/^\s+|\s+$/g,''); }
+  function on(el,ev,fn){ if(el&&el.addEventListener) el.addEventListener(ev,fn,false); }
+
+  function viewSize(){
+    var w=window.innerWidth||document.documentElement.clientWidth||screen.width||1600;
+    var h=window.innerHeight||document.documentElement.clientHeight||screen.height||900;
+    var v=window.visualViewport;
+    if(v){ if(v.width&&v.width<w) w=v.width; if(v.height&&v.height<h) h=v.height; }
+    return {w:w,h:h};
+  }
+  function fit(){
+    var sz=viewSize(), w=sz.w, h=sz.h;
+    var s=Math.min(w/1600,h/900);
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
+    if(rot){
+      var off=rot.getAttribute('data-off');
+      rot.style.display=(!off && h>w && w<=1000)?'flex':'none';
+    }
+  }
+  on(window,'resize',fit);
+  on(window,'orientationchange',function(){ setTimeout(fit,200); });
+  if(window.visualViewport){ on(window.visualViewport,'resize',fit); on(window.visualViewport,'scroll',fit); }
+  fit();
+  setTimeout(fit,80);
+  setTimeout(fit,500);
+  on(window,'load',fit);
+
+  function updateHint(){
+    if(!hint) return;
+    var rs=slides[i].querySelectorAll('.reveal'), any=false;
+    for(var r=0;r<rs.length;r++){ if(!hasClass(rs[r],'show')) any=true; }
+    hint.style.opacity=any?1:0;
+  }
+  function paint(){
+    for(var k=0;k<slides.length;k++){
+      if(k===i) addClass(slides[k],'on'); else removeClass(slides[k],'on');
+    }
+    var rs=slides[i].querySelectorAll('.reveal');
+    for(var r=0;r<rs.length;r++) removeClass(rs[r],'show');
+    if(pager) pager.textContent=(i+1)+' / '+slides.length;
+    updateHint();
+  }
+  function go(d){ i=Math.max(0,Math.min(slides.length-1,i+d)); paint(); try{ history.replaceState(null,'','#'+(i+1)); }catch(e){} }
+  function reveal(){
+    var rs=slides[i].querySelectorAll('.reveal');
+    for(var r=0;r<rs.length;r++){ if(!hasClass(rs[r],'show')){ addClass(rs[r],'show'); break; } }
+    updateHint();
+  }
+  on(window,'keydown',function(e){
+    e=e||window.event;
+    var k=e.key||'', kc=e.keyCode||0;
+    var right=(k==='ArrowRight'||k==='PageDown'||kc===39||kc===34);
+    var left=(k==='ArrowLeft'||k==='PageUp'||kc===37||kc===33);
+    var space=(k===' '||k==='Spacebar'||k==='Enter'||kc===32||kc===13);
+    var akey=(k==='a'||k==='A'||kc===65);
+    if(right){ if(e.preventDefault) e.preventDefault(); go(1); }
+    else if(left){ if(e.preventDefault) e.preventDefault(); go(-1); }
+    else if(space){ if(e.preventDefault) e.preventDefault(); reveal(); }
+    else if(akey){ if(e.preventDefault) e.preventDefault(); var rs=slides[i].querySelectorAll('.reveal'); for(var r=0;r<rs.length;r++) addClass(rs[r],'show'); if(hint) hint.style.opacity=0; }
+    else if(k==='Home'||kc===36){ i=0; paint(); }
+    else if(k==='End'||kc===35){ i=slides.length-1; paint(); }
+    else if(k==='f'||k==='F'||kc===70){
+      if(document.fullscreenElement){ if(document.exitFullscreen) document.exitFullscreen(); }
+      else { var d=document.documentElement; var req=d.requestFullscreen||d.webkitRequestFullscreen||d.msRequestFullscreen; if(req) req.call(d); }
+    }
+  });
+  var _lastTouch=0, _sx=0, _sy=0;
+  on(stage,'click',function(){ if(new Date().getTime()-_lastTouch<600) return; reveal(); });
+  on(stage,'touchstart',function(e){ var t=e.touches[0]; _sx=t.clientX; _sy=t.clientY; });
+  on(stage,'touchend',function(e){
+    _lastTouch=new Date().getTime();
+    var t=e.changedTouches[0], dx=t.clientX-_sx, dy=t.clientY-_sy;
+    if(Math.abs(dx)>50 && Math.abs(dx)>Math.abs(dy)){ go(dx<0?1:-1); }
+    else { reveal(); }
+  });
+  var prev=document.getElementById('prev'), next=document.getElementById('next');
+  if(prev) prev.onclick=function(){ go(-1); };
+  if(next) next.onclick=function(){ go(1); };
+  paint();
+})();
+</script>
+</body>
+</html>
