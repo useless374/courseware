@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>今日阅读 · 无限可能 · 无限学习的七个简单习惯（1–3）</title>
+<style>
+:root{--paper:#faf6ee;--ink:#2b2a26;--muted:#8a8577;--accent:#b4552d;--line:#e4dccb;--card:#fffdf8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Songti SC","Noto Serif SC","Source Han Serif SC",Georgia,"SimSun",serif;font-size:19px;line-height:1.9;-webkit-text-size-adjust:100%}
+.wrap{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+.hero{padding:10px 4px 6px}
+.kicker{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;letter-spacing:.18em;color:var(--accent);font-weight:600}
+h1{font-size:28px;line-height:1.3;margin:8px 0 6px;font-weight:700}
+.meta{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;margin:14px 0;box-shadow:0 1px 0 rgba(0,0,0,.02)}
+h2{font-size:21px;margin:0 0 8px;color:var(--accent);font-weight:700}
+p{margin:0 0 12px;text-align:justify}
+p:last-child{margin-bottom:0}
+.lead{font-size:18px;color:#4a463c}
+.box{background:#f3ecdc;border-radius:12px;padding:14px 16px;margin:14px 0}
+.box h3{margin:0 0 6px;font-size:16px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#6b4a1f}
+.box p{font-size:17px}
+details{margin-top:10px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;color:#5a5647}
+summary{cursor:pointer;color:var(--accent);font-weight:600}
+ul,ol{margin:6px 0 0;padding-left:22px}
+li{margin:4px 0}
+.map{margin:0;padding-left:0;list-style:none;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:16px}
+.map li{margin:6px 0}
+.map .now{color:var(--accent);font-weight:700}
+.quote{font-size:17px;color:#5a5647;border-left:3px solid var(--accent);padding:2px 0 2px 12px;margin:14px 0}
+.foot{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
+.q{background:#fff4e8;border:1px solid #f0d3b5;border-radius:12px;padding:14px 16px;margin-top:14px}
+.q h3{margin:0 0 6px;font-size:16px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#8a4a1c}
+.fs-btn{position:fixed;top:14px;right:14px;z-index:9;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);cursor:pointer}
+/* ==== 划词批注 ==== */
+mark.anno{background:#ffe98a;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+[hidden]{display:none!important}
+.anno-fab{position:fixed;z-index:30;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:15px;padding:8px 14px;border-radius:999px;background:var(--accent);color:#fff;border:none;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.anno-listbtn{position:fixed;left:14px;bottom:14px;z-index:20;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;padding:6px 10px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--muted)}
+.anno-mask{position:fixed;inset:0;background:rgba(0,0,0,.25);z-index:40}
+.anno-sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--card);border-radius:16px 16px 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));box-shadow:0 -4px 20px rgba(0,0,0,.15);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;display:flex;flex-direction:column;gap:10px;max-height:72vh}
+.anno-q{font-size:14px;color:#6b4a1f;background:#f3ecdc;border-radius:8px;padding:8px 10px;max-height:84px;overflow:auto}
+#annoText{width:100%;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:10px;padding:8px 10px;resize:vertical;background:#fff}
+.anno-actions{display:flex;gap:10px;justify-content:flex-end}
+.anno-actions button{font-size:15px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.anno-actions button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.anno-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;color:var(--accent);font-weight:600}
+.anno-head button{background:none;border:none;font-size:18px;color:var(--muted)}
+.anno-list{overflow:auto;display:flex;flex-direction:column;gap:10px}
+.anno-item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fff}
+.anno-item.focus{border-color:var(--accent);box-shadow:0 0 0 2px rgba(180,85,45,.15)}
+.anno-item .aq{font-size:13px;color:#6b4a1f;background:#fff4e8;border-radius:6px;padding:4px 8px;margin-bottom:6px}
+.anno-item .ac{font-size:15px;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+.anno-item .am{font-size:12px;color:var(--muted);margin-top:6px;display:flex;justify-content:space-between;align-items:center}
+.anno-item .am button{color:var(--accent);background:none;border:none;font-size:13px;padding:2px 4px}
+.anno-toast{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);z-index:60;background:rgba(43,42,38,.9);color:#fff;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;padding:8px 14px;border-radius:999px;white-space:nowrap}
+</style></head><body>
+<button id="fsBtn" class="fs-btn" type="button" aria-label="全屏">⛶ 全屏</button>
+<div class="wrap">
+
+<section class="card hero" id="s0">
+  <div class="kicker">今日阅读 · 2027-01-01</div>
+  <h1>无限学习的七个简单习惯（前三个）</h1>
+  <div class="meta">《无限可能》第 12 章「如何有效学习」· 印刷页 164–167 ｜ 本节：无限学习的七个简单习惯 · 习惯1–3</div>
+</section>
+
+<section class="card" id="smap">
+  <h2>先看全图：你在哪</h2>
+  <ul class="map">
+    <li>🟢 第 9 章 把任务切成小块（S3 小步走）</li>
+    <li>🟢 第 10 章 心流（四阶段、五种方法）</li>
+    <li>🟢 第 11 章 如何做到专注（训练注意力、平静思维、小结）</li>
+    <li>🟢 第 12 章 四个能力层次（上一节：四层＋第五层）</li>
+    <li class="now">🔴 第 12 章 无限学习的七个简单习惯 ← 你现在在这（今天读前三个）</li>
+    <li>⚪ 第 12 章 下一节：习惯4–7（嗅觉、音乐、听、做笔记）</li>
+  </ul>
+  <p style="font-size:16px;margin-top:8px">这一节给的是能马上上手的动作：七个简单习惯，今天先拿前三个往自己身上套。</p>
+</section>
+
+<section class="card" id="s1">
+  <h2>开场：作者先说了什么</h2>
+  <p class="lead">作者多年帮人们学得更快、更好，他推荐自己最喜欢的 7 个简单习惯，说它们能帮你进入「无限可能」的境界。今天先读前 3 个：主动回忆、间隔重复、管理你的状态。</p>
+</section>
+
+<section class="card" id="s2">
+  <h2>原文骨架：前三个习惯</h2>
+  <div class="box">
+    <h3>习惯 1：主动回忆</h3>
+    <p>回顾学习材料、立刻检验自己记住多少——它让你从「简单识别」（认得页面上的字）进阶到「能回忆出来」（让内容变成你记忆里活跃的一部分）。</p>
+    <p style="margin:0">三步做法：</p>
+    <ul>
+      <li>① 复习你正在学的材料</li>
+      <li>② 合上书本或关掉视频，写下／背诵你刚刚复习的全部内容</li>
+      <li>③ 再打开材料看一遍：你记住了多少？</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>习惯 2：间隔重复（spaced repetition）</h3>
+    <p>填鸭式突击学习缺点很多。换种方式：每隔一段时间复习一次，把更多注意力放在「没记住」的信息上。</p>
+    <p style="margin:0">作者引在线学习平台 Synap 的詹姆斯·古普塔：</p>
+    <ul>
+      <li>它像刻意侵入你大脑的黑客——强制学习变得高效</li>
+      <li>就像肌肉：复习之间留出间隔，每次都在加强神经细胞之间的联系，从而产生持久的记忆</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>习惯 3：管理你的状态</h3>
+    <p>不管做什么，你当时的状态决定最终成败。学习时的姿势会影响思维状态：</p>
+    <ul>
+      <li>端正坐好，仿佛要学的是能改变人生的重要信息</li>
+      <li>腰背笔直还能让呼吸顺畅，保证大脑和身体供氧充足</li>
+      <li>弯腰甚至瘫坐：呼吸受阻 → 容易疲倦</li>
+    </ul>
+    <p style="margin:0">作者的小实验：弯腰低头、呼吸急促、眉头紧锁，感受一下动力和工作效率；再坐正、笑一笑，是不是好多了？</p>
+  </div>
+</section>
+
+<section class="card" id="s3">
+  <h2>人话版：三个动作对上日常</h2>
+  <div class="box">
+    <h3>用学习书里的一节来对一下</h3>
+    <ul>
+      <li>主动回忆：看完一节别急着翻下一页，先合上，凭脑子把刚看的要点默一遍——「认得字」不算会，「合上书能说出来」才算</li>
+      <li>间隔重复：别在一天里猛灌；今天看、明天抽 5 分钟回看、隔几天再看一次，专挑没记住的看</li>
+      <li>管理状态：身子一瘫脑子跟着困；坐直了呼吸顺、人也清醒——学之前先把姿势摆正</li>
+    </ul>
+  </div>
+  <p style="font-size:16px">比喻只是帮你记住；跟人交流时用本体词：主动回忆 / 间隔重复 / 管理状态。另外记住「黑客」那个比喻说的是间隔重复：它像黑进大脑一样，逼着学习变高效。</p>
+</section>
+
+<section class="card" id="s4">
+  <div class="q">
+    <h3>小考（先答再看答案）</h3>
+    <ol style="font-size:17px">
+      <li>主动回忆的三步是哪三步？</li>
+      <li>「主动回忆」比「再读一遍」强在哪一句话上？</li>
+      <li>为什么说间隔重复像肌肉训练？</li>
+      <li>「管理你的状态」里，作者让你弯腰低头皱眉做一次，是想让你体会到什么？</li>
+    </ol>
+    <details><summary>点开看答案</summary>
+      <ul>
+        <li>① 复习材料 ② 合上书/关视频，写下或背诵刚复习的内容 ③ 再看一遍材料，数数记住了多少</li>
+        <li>从「简单识别」（认得字）进阶到「能回忆出来」（成为记忆里活跃的一部分）</li>
+        <li>复习之间留间隔，每次间隔都在加强神经细胞之间的联系 → 产生持久记忆</li>
+        <li>姿势影响状态和效率：瘫坐弯腰→呼吸受阻→累；坐正微笑→感觉好多了</li>
+      </ul>
+    </details>
+  </div>
+  <div class="box">
+    <h3>上节抽查（四个能力层次，还记得吗）</h3>
+    <details><summary>点开看答案</summary>
+      <ul>
+        <li>四层：无意识的无能 → 有意识的无能 → 有意识的能力 → 无意识的能力</li>
+        <li>作者加的第五层：融会贯通（true mastery，精英级水准的第二天性）</li>
+        <li>从第 3 层到第 4 层靠：练习（实践）</li>
+      </ul>
+    </details>
+  </div>
+</section>
+
+<section class="card" id="s2b">
+  <h2>今日应用（读完就用上）</h2>
+  <div class="box">
+    <h3>对照你自己的两件事（摘自事项总表）</h3>
+    <ul>
+      <li>#520 Vibe Coding 动手题＝课堂积分板：「先讲业务逻辑 → 再讲代码逻辑 → 再动手」——每学完一层，合上教程默写一遍刚学的逻辑和接口（主动回忆），隔天讲之前回看没记住的那几条（间隔重复）。</li>
+      <li>#521 搜索方法论闭环：「收集搜索书籍 → 自学 → 自成方法论 → 落机制 → 真实任务试跑」——读完后合上书用自己的话写「它解决什么问题、分几步」（主动回忆），隔一两天只回看没记住的部分（间隔重复）。</li>
+    </ul>
+  </div>
+  <div class="q">
+    <h3>应用题（关联你自己的事，挑着想、回我一句就行）</h3>
+    <ol style="font-size:17px">
+      <li>下一次看书／看教程，你会怎么用主动回忆三步法？说出你的具体动作。</li>
+      <li>你的间隔重复怎么排（当天 → 隔天 → 一周？）？拿哪件事先试？</li>
+      <li>你平时学习／看电脑时姿势怎样——弯腰瘫坐多还是坐直多？试一次坐直学 10 分钟感受下。</li>
+    </ol>
+  </div>
+</section>
+
+<section class="card" id="s5">
+  <div class="q">
+    <h3>今天的小问题</h3>
+    <p style="font-size:17px;margin:0">前三个习惯（主动回忆、间隔重复、管理你的状态）里，你已经用过哪个？最想试哪个？打算怎么用在最近在学的事上？读完回我一句。</p>
+  </div>
+</section>
+
+<div class="foot">《无限可能：从脑力觉醒到终身学习》扩展版 · 第 12 章「如何有效学习」· 无限学习的七个简单习惯（1–3）</div>
+</div>
+
+<div id="annoUi">
+  <button id="annoBtn" class="anno-fab" type="button" hidden>✍️ 批注</button>
+  <button id="annoListBtn" class="anno-listbtn" type="button">📝 批注 <span id="annoCount">0</span></button>
+  <div id="annoMask" class="anno-mask" hidden></div>
+  <div id="annoEditor" class="anno-sheet" hidden>
+    <div class="anno-q" id="annoQuote"></div>
+    <textarea id="annoText" rows="3" placeholder="写下你的想法、疑问、联想…"></textarea>
+    <div class="anno-actions">
+      <button id="annoCancel" type="button">取消</button>
+      <button id="annoSave" type="button" class="primary">保存批注</button>
+    </div>
+  </div>
+  <div id="annoPanel" class="anno-sheet" hidden>
+    <div class="anno-head"><span>本页批注</span><button id="annoClose" type="button">✕</button></div>
+    <div id="annoList" class="anno-list"></div>
+    <div class="anno-actions">
+      <button id="annoExport" type="button">导出复制</button>
+      <button id="annoSync" type="button" class="primary">同步到电脑</button>
+    </div>
+    <textarea id="annoExportBox" rows="2" hidden readonly></textarea>
+  </div>
+  <div id="annoToast" class="anno-toast" hidden></div>
+</div>
+
+<script>
+(function(){var b=document.getElementById('fsBtn');if(!b)return;
+b.addEventListener('click',function(){if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}else{if(document.exitFullscreen)document.exitFullscreen();}});
+document.addEventListener('fullscreenchange',function(){b.textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏';});
+})();
+</script>
+<script>
+(function(){
+var ROOT=document.querySelector('.wrap');
+if(!ROOT)return;
+var LOCAL_API='http://127.0.0.1:5174/api/reading-annos'; /* 本机工作台小接口：把批注写进库里的 数据/中转站/阅读批注/日期.md */
+var KEY='readAnno::'+location.pathname;
+var annos=[];
+try{annos=JSON.parse(localStorage.getItem(KEY)||'[]')||[];}catch(e){annos=[];}
+function $(id){return document.getElementById(id);}
+var btn=$('annoBtn'),mask=$('annoMask'),editor=$('annoEditor'),panel=$('annoPanel');
+var quoteEl=$('annoQuote'),textEl=$('annoText'),listEl=$('annoList'),countEl=$('annoCount'),toastEl=$('annoToast'),exportBox=$('annoExportBox');
+var pending=null,editingId=null,selTimer=null;
+
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(annos));}catch(e){}updateCount();}
+function toast(msg){toastEl.textContent=msg;toastEl.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(function(){toastEl.hidden=true;},2200);}
+function fmtTime(ts){var d=new Date(ts);function p(n){return (n<10?'0':'')+n;}return (d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());}
+
+/* ---------- 文本定位（把选中文字记成「第几个字到第几个字」） ---------- */
+function textNodes(){
+  var out=[],w=document.createTreeWalker(ROOT,4,null,false),n;
+  while((n=w.nextNode())){if(n.nodeValue)out.push(n);}
+  return out;
+}
+function indexMap(){
+  var pos=0,arr=[];
+  textNodes().forEach(function(n){var len=n.nodeValue.length;arr.push({node:n,st:pos,en:pos+len});pos+=len;});
+  return arr;
+}
+function wrapOffsets(s,e,id){
+  indexMap().forEach(function(t){
+    if(t.en<=s||t.st>=e)return;
+    var a=Math.max(s,t.st)-t.st,b=Math.min(e,t.en)-t.st;
+    var node=t.node,target=node;
+    if(b<node.nodeValue.length)node.splitText(b);
+    if(a>0)target=node.splitText(a);
+    var m=document.createElement('mark');m.className='anno';m.setAttribute('data-id',String(id));
+    target.parentNode.insertBefore(m,target);m.appendChild(target);
+  });
+}
+function selInfo(){
+  var sel=window.getSelection();
+  if(!sel||sel.rangeCount===0)return null;
+  var r=sel.getRangeAt(0);if(r.collapsed)return null;
+  if(!ROOT.contains(r.commonAncestorContainer))return null;
+  var raw=r.toString();
+  var lead=raw.length-raw.replace(/^\s+/,'').length;
+  var text=raw.trim();if(!text)return null;
+  var pre=document.createRange();pre.setStart(ROOT,0);pre.setEnd(r.startContainer,r.startOffset);
+  var s=pre.toString().length+lead;
+  return {s:s,e:s+text.length,text:text};
+}
+
+/* ---------- 浮出「批注」按钮 ---------- */
+function updateFab(){
+  if(!editor.hidden||!panel.hidden){btn.hidden=true;return;}
+  var info=selInfo();
+  if(!info){btn.hidden=true;return;}
+  var sel=window.getSelection();
+  var rect=sel.getRangeAt(0).getBoundingClientRect();
+  if(!rect||(rect.width===0&&rect.height===0)){btn.hidden=true;return;}
+  var left=rect.left+rect.width/2-48;
+  left=Math.max(8,Math.min(window.innerWidth-104,left));
+  var top=rect.bottom+10;
+  if(top>window.innerHeight-70)top=Math.max(10,rect.top-50);
+  btn.style.left=Math.max(8,Math.min(window.innerWidth-104,left))+'px';
+  btn.style.top=top+'px';btn.hidden=false;
+}
+document.addEventListener('selectionchange',function(){clearTimeout(selTimer);selTimer=setTimeout(updateFab,220);});
+
+/* ---------- 同步到电脑（本机工作台接口 127.0.0.1:5174） ---------- */
+var syncState='idle';
+function pageDate(){
+  var k=document.querySelector('.kicker');
+  var m=k&&k.textContent.match(/(\d{4}-\d{2}-\d{2})/);
+  if(m)return m[1];
+  var d=new Date();function p(n){return (n<10?'0':'')+n;}
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+function syncLocal(silent){
+  var sorted=annos.slice().sort(function(a,b){return a.s-b.s;});
+  var payload={title:document.title,date:pageDate(),page:location.pathname,
+    annos:sorted.map(function(a){return {text:a.text,comment:a.comment,time:a.time};})};
+  fetch(LOCAL_API,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
+    .then(function(r){if(!r.ok)throw new Error('http '+r.status);return r.json();})
+    .then(function(){syncState='ok';updateSyncBadge();if(!silent)toast('已保存并送到电脑');})
+    .catch(function(){syncState='fail';updateSyncBadge();if(!silent)toast('电脑上的工作台没连上，批注已存浏览器，稍后点「同步到电脑」重发');});
+}
+function updateSyncBadge(){
+  var b=$('annoSync');
+  if(!b)return;
+  b.textContent=syncState==='fail'?'⚠️ 上次没同步上 · 点我重发':'同步到电脑';
+}
+
+/* ---------- 弹层开关 ---------- */
+function openSheet(el){mask.hidden=false;editor.hidden=true;panel.hidden=true;btn.hidden=true;el.hidden=false;}
+function closeSheets(){mask.hidden=true;editor.hidden=true;panel.hidden=true;}
+mask.addEventListener('click',closeSheets);
+$('annoCancel').addEventListener('click',closeSheets);
+$('annoClose').addEventListener('click',closeSheets);
+
+/* ---------- 选中 → 写批注 ---------- */
+btn.addEventListener('pointerdown',function(e){e.preventDefault();});
+btn.addEventListener('mousedown',function(e){e.preventDefault();});
+btn.addEventListener('click',function(){
+  var info=selInfo();if(!info){btn.hidden=true;return;}
+  pending=info;editingId=null;
+  quoteEl.textContent='「'+info.text+'」';
+  textEl.value='';
+  openSheet(editor);
+  try{window.getSelection().removeAllRanges();}catch(e){}
+  setTimeout(function(){textEl.focus();},60);
+});
+
+$('annoSave').addEventListener('click',function(){
+  var c=textEl.value.trim();
+  if(!c){toast('先写点内容再保存');return;}
+  if(editingId!==null){
+    var a=annos.filter(function(x){return String(x.id)===String(editingId);})[0];
+    if(a){a.comment=c;persist();syncLocal(false);}
+    closeSheets();
+  }else if(pending){
+    var item={id:String(Date.now())+Math.floor(Math.random()*900+100),s:pending.s,e:pending.e,text:pending.text,comment:c,time:Date.now()};
+    annos.push(item);persist();wrapOffsets(item.s,item.e,item.id);syncLocal(false);
+    closeSheets();
+  }
+  pending=null;editingId=null;
+});
+
+/* ---------- 批注列表 / 查看 / 修改 / 删除 ---------- */
+function updateCount(){countEl.textContent=String(annos.length);}
+function removeAnno(id){
+  annos=annos.filter(function(a){return String(a.id)!==String(id);});
+  persist();
+  var marks=ROOT.querySelectorAll('mark.anno[data-id="'+id+'"]');
+  for(var i=0;i<marks.length;i++){var m=marks[i],p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();}
+  renderList(null);syncLocal(false);
+}
+function renderList(focusId){
+  listEl.innerHTML='';
+  var sorted=annos.slice().sort(function(a,b){return a.s-b.s;});
+  if(!sorted.length){listEl.innerHTML='<div style="font-size:14px;color:#8a8577">还没有批注。选中一段文字→点「✍️ 批注」就行。</div>';return;}
+  sorted.forEach(function(a){
+    var div=document.createElement('div');
+    div.className='anno-item'+(String(a.id)===String(focusId)?' focus':'');
+    var q=document.createElement('div');q.className='aq';q.textContent='「'+a.text+'」';
+    var c=document.createElement('div');c.className='ac';c.textContent=a.comment;
+    var m=document.createElement('div');m.className='am';
+    var t=document.createElement('span');t.textContent=fmtTime(a.time);
+    var btns=document.createElement('span');
+    var ed=document.createElement('button');ed.type='button';ed.textContent='修改';
+    ed.addEventListener('click',function(){editingId=a.id;pending=null;quoteEl.textContent='「'+a.text+'」';textEl.value=a.comment;openSheet(editor);setTimeout(function(){textEl.focus();},60);});
+    var del=document.createElement('button');del.type='button';del.textContent='删除';
+    del.addEventListener('click',function(){if(!window.confirm('删除这条批注？'))return;removeAnno(a.id);});
+    btns.appendChild(ed);btns.appendChild(del);
+    m.appendChild(t);m.appendChild(btns);
+    div.appendChild(q);div.appendChild(c);div.appendChild(m);
+    listEl.appendChild(div);
+  });
+  var f=listEl.querySelector('.focus');if(f&&f.scrollIntoView)try{f.scrollIntoView({block:'center'});}catch(e){}
+}
+function openPanel(focusId){renderList(focusId);openSheet(panel);}
+$('annoListBtn').addEventListener('click',function(){openPanel(null);});
+ROOT.addEventListener('click',function(e){
+  var t=e.target;
+  while(t&&t!==ROOT){
+    if(t.nodeName==='MARK'&&t.className&&t.className.indexOf('anno')>=0){openPanel(t.getAttribute('data-id'));return;}
+    t=t.parentNode;
+  }
+});
+
+/* ---------- 导出（备用） / 重发 ---------- */
+function exportText(){
+  var sorted=annos.slice().sort(function(a,b){return a.s-b.s;});
+  var lines=['【阅读批注】'+document.title];
+  sorted.forEach(function(a,i){
+    lines.push((i+1)+'. 原文：「'+a.text.replace(/\s+/g,' ')+'」');
+    lines.push('   批注：'+a.comment.replace(/\n/g,' / ')+'（'+fmtTime(a.time)+'）');
+  });
+  return lines.join('\n');
+}
+$('annoExport').addEventListener('click',function(){
+  if(!annos.length){toast('还没有批注');return;}
+  var txt=exportText();
+  function fallback(){exportBox.hidden=false;exportBox.value=txt;exportBox.select();exportBox.focus();toast('已放到下面文本框，长按全选复制');}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(function(){toast('已复制，去聊天里粘贴');},fallback);
+  }else fallback();
+});
+$('annoSync').addEventListener('click',function(){syncLocal(false);});
+updateSyncBadge();
+
+/* ---------- 启动：恢复上次的批注底色 ---------- */
+function restore(){
+  var T=ROOT.textContent;
+  var changed=false;
+  annos.forEach(function(a){
+    if(T.slice(a.s,a.e)!==a.text){
+      var i=T.indexOf(a.text),best=-1;
+      if(i>=0){
+        best=i;var bestd=Math.abs(i-a.s);
+        while((i=T.indexOf(a.text,i+1))>=0){var d=Math.abs(i-a.s);if(d<bestd){best=i;bestd=d;}}
+      }
+      if(best<0){a._lost=true;return;}
+      a.s=best;a.e=best+a.text.length;changed=true;
+    }
+    wrapOffsets(a.s,a.e,a.id);
+  });
+  if(changed)persist();
+  if(annos.length)syncLocal(true);
+}
+restore();
+updateCount();
+})();
+</script>
+</body></html>
