@@ -30,7 +30,9 @@ li{margin:4px 0}
 .foot{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:13px;color:var(--muted);margin-top:16px;text-align:center}
 .q{background:#fff4e8;border:1px solid #f0d3b5;border-radius:12px;padding:14px 16px;margin-top:14px}
 .q h3{margin:0 0 6px;font-size:16px;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:#8a4a1c}
-.fs-btn{position:fixed;top:14px;right:14px;z-index:9;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);cursor:pointer}
+.reading-tools{position:fixed;top:14px;right:14px;z-index:9;display:flex;gap:6px}
+@media(max-width:1120px){.wrap{padding-top:60px}}
+.fs-btn{line-height:1.2;text-decoration:none;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);cursor:pointer}
 /* ==== 划词批注 ==== */
 mark.anno{background:#ffe98a;border-radius:2px;padding:0 1px;cursor:pointer;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 [hidden]{display:none!important}
@@ -56,7 +58,11 @@ mark.anno{background:#ffe98a;border-radius:2px;padding:0 1px;cursor:pointer;-web
 .src h3{font-size:19px;margin:20px 0 8px;color:#6b4a1f;font-weight:700}
 .src .pg{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;font-size:12px;color:var(--muted);letter-spacing:.08em;margin:18px 0 4px}
 </style></head><body>
+<div class="reading-tools">
+<a id="musicLink" class="fs-btn" href="https://music.163.com/playlist?id=522718951" target="_blank" rel="noopener noreferrer" title="在新标签页打开巴洛克歌单">♫ 音乐</a>
+<a id="musicBackup" class="fs-btn" href="https://music.163.com/playlist?id=2765105163" target="_blank" rel="noopener noreferrer" title="主歌单打不开时，试试这份歌单" hidden>备用</a>
 <button id="fsBtn" class="fs-btn" type="button" aria-label="全屏">⛶ 全屏</button>
+</div>
 <div class="wrap">
 
 <section class="card hero" id="s0">
@@ -283,6 +289,15 @@ mark.anno{background:#ffe98a;border-radius:2px;padding:0 1px;cursor:pointer;-web
 </div>
 
 <script>
+document.querySelector('.reading-tools').addEventListener('click',function(event){
+  if(!event.target.closest('a'))return;
+  if(!navigator.onLine){
+    event.preventDefault();
+    window.alert('当前没有网络，请联网后再打开歌单。');
+    return;
+  }
+  document.getElementById('musicBackup').hidden=false;
+});
 (function(){var b=document.getElementById('fsBtn');if(!b)return;
 b.addEventListener('click',function(){if(!document.fullscreenElement){if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();}else{if(document.exitFullscreen)document.exitFullscreen();}});
 document.addEventListener('fullscreenchange',function(){b.textContent=document.fullscreenElement?'⛶ 退出全屏':'⛶ 全屏';});
